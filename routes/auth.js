@@ -1,8 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
 const { db, logActivity } = require('../db');
-const { computeSubscriptionStatus, isOwnerRole, resolveTrialStatus } = require('../utils/subscriptionGate');
-const { TRIAL_STATUS } = require('../utils/trialConfig');
+const { computeSubscriptionStatus, isOwnerRole } = require('../utils/subscriptionGate');
 // Single source of truth for creating a restaurant + owner. Shared with
 // routes/admin.js so every onboarding door produces an identical account.
 const { createRestaurantAccount } = require('../utils/onboardingService');
@@ -49,19 +48,7 @@ function publicUser(user) {
     queued_plans: user.queued_plans || [],
     selected_plan: user.selected_plan || 'pro',
     selected_period: user.selected_period || 'annual',
-    preferred_currency: user.preferred_currency || 'INR',
-    // Trial fields.
-    // BUG FIX: `user.trial_status || null` sent `null` for every account
-    // created before the trial feature existed. The portal then had no idea
-    // whether to show "Start your trial", "Trial ended" or the renewal
-    // paywall, and defaulted to the paywall — the broken activation page for
-    // existing accounts. `resolveTrialStatus()` derives a sensible status
-    // from the rest of the document instead of leaking null to the client.
-    trial_status: resolveTrialStatus(user),
-    trial_start_date: user.trial_start_date || null,
-    trial_end_date: user.trial_end_date || null,
-    autopay_enabled: user.autopay_enabled === true,
-    trial_activation_paid: user.trial_activation_paid === true
+    preferred_currency: user.preferred_currency || 'INR'
   };
 }
 
@@ -149,6 +136,38 @@ router.post('/login', async (req, res) => {
   }
 });
 
+router.post('/validate-menu-link', async (req, res) => {
+  try {
+    const { url, swiggyUrl, zomatoUrl } = req.body || {};
+    const menuLinkImporter = require('../utils/menuLinkImporter');
+
+    if (swiggyUrl && zomatoUrl) {
+      const merged = await menuLinkImporter.fetchAndMergeMenuLinks({ swiggyUrl, zomatoUrl });
+      if (merged && merged.success) {
+        const categories = merged.categories || (merged.menuData && merged.menuData.categories) || [];
+        let itemCount = 0;
+        categories.forEach(c => { itemCount += (c.items || []).length; });
+        return res.json({
+          valid: true,
+          provider: 'swiggy+zomato',
+          categoriesCount: categories.length,
+          itemsCount: itemCount,
+          sampleCategories: categories.slice(0, 3)
+        });
+      }
+    }
+
+    const targetUrl = url || swiggyUrl || zomatoUrl;
+    if (!targetUrl || typeof targetUrl !== 'string' || !targetUrl.trim()) {
+      return res.status(400).json({ valid: false, error: 'URL is required', message: 'Please provide a Swiggy or Zomato restaurant link.' });
+    }
+    const result = await menuLinkImporter.validateMenuLink(targetUrl.trim());
+    return res.json(result);
+  } catch (err) {
+    return res.status(200).json({ valid: false, error: err.message, message: 'Could not validate the link. You can still continue.' });
+  }
+});
+
 // ── POST /api/auth/register ───────────────────────────────────────────────
 //
 // SELF-SERVE ONBOARDING (doors 1–3: homepage trial CTA, pricing Buy Now, and
@@ -179,7 +198,9 @@ router.post('/register', async (req, res) => {
         tagline: req.body.tagline,
         address: req.body.address,
         hours: req.body.hours,
-        website: req.body.website
+        website: req.body.website,
+        swiggyUrl: req.body.swiggyUrl,
+        zomatoUrl: req.body.zomatoUrl
       },
       { source: 'self_serve', ip: req.ip, requirePhone: true, sendWelcomeEmail: true }
     );
@@ -191,24 +212,19 @@ router.post('/register', async (req, res) => {
       }
       req.session.userId = result.userId;
       req.session.save(() => {
-        // The account exists and the user is authenticated, but nothing is
-        // active yet. 200 + needsTrialStart tells the portal to show the
-        // activation screen (trial or paywall, per `intent`).
         const subscriptionStatus = {
-          active: false,
-          needsPayment: true,
-          needsTrialStart: true,
-          trialStatus: TRIAL_STATUS.PENDING_START,
-          pendingStart: true
+          active: true,
+          needsPayment: false,
+          needsTrialStart: false
         };
         syncSubscriptionSession(req, subscriptionStatus);
         return res.status(200).json({
           user: publicUser(result.user),
           restaurant: result.restaurant,
           subscriptionStatus,
-          needsTrialStart: true,
-          // Echo the canonical intent so the client doesn't have to rely on
-          // localStorage (which is unavailable in private mode / webviews).
+          needsTrialStart: false,
+          menuImported: result.menuImported || false,
+          menuSource: result.menuSource || null,
           intent: result.intent
         });
       });

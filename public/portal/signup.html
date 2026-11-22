@@ -3,14 +3,12 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up | DineWaves</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1WKKLXP3HJ"></script>
     <script>
-        fetch("/api/auth/me", {credentials: "include"}).then(r => {
-            if(r.ok) { window.location.href = "/portal"; }
-        }).catch(e=>{});
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
@@ -372,46 +370,140 @@
             font-weight: 500;
         }
 
+        /* ── Unified Form Classes (Supporting both native and f-* shorthands) ── */
+        .f-group { margin-bottom: 1.25rem; }
+        .f-lbl {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+        .f-inp {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: #fff;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+        .f-inp:focus {
+            outline: none;
+            border-color: #94a3b8;
+            box-shadow: 0 0 0 4px var(--ring);
+        }
+        .f-hint {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin: 6px 0 0;
+            line-height: 1.4;
+        }
+        .f-opt {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-left: 4px;
+        }
+
+        /* ── Menu Importer Section Container & Header ── */
+        .menu-import-box {
+            margin: 1.5rem 0 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border);
+        }
+        .menu-import-header {
+            margin-bottom: 1rem;
+        }
+        .menu-import-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .menu-import-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        /* ── Inline Spinner ── */
+        .input-spinner, .val-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid #cbd5e1;
+            border-top-color: #0f172a;
+            border-radius: 50%;
+            animation: val-spin 0.75s linear infinite;
+            flex-shrink: 0;
+        }
+        @keyframes val-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ── Live Validation Status Feedback Container ── */
+        .feedback-container, .val-status {
+            display: none;
+            margin-top: 0.5rem;
+            padding: 0.65rem 0.85rem;
+            border-radius: 0.625rem;
+            font-size: 0.8125rem;
+            line-height: 1.45;
+            transition: all 0.2s ease-in-out;
+            animation: val-fade 0.2s ease-in-out;
+        }
+        @keyframes val-fade {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-badge {
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-start;
+        }
+
+        /* State 1: Validating */
+        .feedback-container.validating, .val-status.validating {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        /* State 2: Valid / Success */
+        .feedback-container.feedback-success, .feedback-success, .val-status.valid {
+            display: flex;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        /* State 3: Invalid / Warning */
+        .feedback-container.feedback-warning, .feedback-warning, .val-status.invalid {
+            display: flex;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+        }
+
         @media (max-width: 960px) {
-            .auth-wrap { grid-template-columns: minmax(0, 1fr); }
+            .auth-wrap { grid-template-columns: 1fr; }
             .brand-panel { display: none; }
             .logo { display: flex; }
             .signup-card { padding: 2rem 1.5rem; border-radius: 1rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
             .form-panel { padding: 1rem; }
-        }
-
-        /* ── Mobile hardening ──────────────────────────────────────────────
-           The signup page had a single 960px breakpoint and no phone-specific
-           rules, so on a 360–390px screen the 2-up field grid, the country
-           <select> and the time inputs overflowed horizontally. */
-        html, body { max-width: 100%; overflow-x: clip; }
-        .auth-wrap, .form-panel, .signup-card { max-width: 100%; min-width: 0; }
-        .signup-card input, .signup-card select, .signup-card textarea { max-width: 100%; }
-
-        @media (max-width: 600px) {
-            .form-panel { padding: 0.75rem; }
-            .signup-card { padding: 1.5rem 1.15rem; margin: 0; }
-            /* Collapse any 2-column field rows to a single column. */
-            .signup-card .row,
-            .signup-card .grid-2,
-            .signup-card .field-row { grid-template-columns: minmax(0, 1fr) !important; display: grid !important; }
-            /* 16px prevents iOS from zooming the viewport on focus — that zoom
-               is what left the page horizontally scrollable after tapping a
-               field and never scrolling back. */
-            .signup-card input,
-            .signup-card select,
-            .signup-card textarea { font-size: 16px !important; }
-            .title { font-size: 1.5rem; }
-            .subtitle { max-width: 100%; }
-            /* Full-width, thumb-sized primary actions. */
-            #submit-btn,
-            #wiz-next-btn,
-            #wiz-back-btn { width: 100%; min-height: 48px; }
-        }
-
-        /* Respect the iOS home indicator / Chrome bottom bar. */
-        @supports (padding: max(0px)) {
-            .form-panel { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
         }
     </style>
 </head>
@@ -466,12 +558,6 @@
         </div>
 
         <form id="signup-form" novalidate>
-            <!-- Honeypot. Real users never see or fill this; bots fill every
-                 field they find. The server rejects any submission carrying a
-                 value. Kept out of the tab order and hidden from a11y tools. -->
-            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
-                <label>Company website<input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label>
-            </div>
             <!-- ── Step 1: Restaurant details ────────────────────────── -->
             <section class="wiz-step" data-step="1">
                 <p style="font-size:0.72rem;font-weight:800;letter-spacing:0.12em;color:var(--text-muted);text-transform:uppercase;margin:0 0 0.75rem;">About your restaurant</p>
@@ -519,6 +605,43 @@
                     <input type="url" id="website" class="input" placeholder="https://www.yourrestaurant.com">
                 </div>
 
+                <!-- ── Instant Menu Import (Optional) ── -->
+                <div class="menu-import-box">
+                    <div class="menu-import-header">
+                        <div class="menu-import-title">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                            <span>Auto-Import Your Menu (Optional)</span>
+                        </div>
+                        <p class="menu-import-sub">Paste your Zomato or Swiggy link to instantly seed your menu categories, items, and photos.</p>
+                    </div>
+
+                    <div class="form-group f-group">
+                        <label class="label f-lbl" for="zomatoUrl">
+                            Zomato Link <span class="f-opt">(Optional - Auto-import menu)</span>
+                        </label>
+                        <div style="position:relative;display:flex;align-items:center;">
+                            <input type="url" id="zomatoUrl" name="zomatoUrl" class="input f-inp" placeholder="https://www.zomato.com/city/restaurant-name/order" autocomplete="off" spellcheck="false" style="padding-right:2.5rem;">
+                            <span id="zomato-spinner" class="input-spinner val-spinner" style="display:none;position:absolute;right:0.75rem;" aria-hidden="true"></span>
+                        </div>
+                        <p class="f-hint">Provide your Zomato listing to automatically populate your dishes and categories.</p>
+                        <div id="zomato-feedback" class="feedback-container val-status" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-group f-group">
+                        <label class="label f-lbl" for="swiggyUrl">
+                            Swiggy Link <span class="f-opt">(Optional - Auto-import menu)</span>
+                        </label>
+                        <div style="position:relative;display:flex;align-items:center;">
+                            <input type="url" id="swiggyUrl" name="swiggyUrl" class="input f-inp" placeholder="https://www.swiggy.com/restaurants/restaurant-name-city-id" autocomplete="off" spellcheck="false" style="padding-right:2.5rem;">
+                            <span id="swiggy-spinner" class="input-spinner val-spinner" style="display:none;position:absolute;right:0.75rem;" aria-hidden="true"></span>
+                        </div>
+                        <p class="f-hint">Provide your Swiggy listing to auto-import or merge with Zomato without duplicates.</p>
+                        <div id="swiggy-feedback" class="feedback-container val-status" aria-live="polite"></div>
+                    </div>
+                </div>
+
                 <button type="button" id="wiz-next-btn" class="btn" style="margin-top:0.75rem;">Continue &rarr;</button>
             </section>
 
@@ -540,14 +663,14 @@
             <div class="form-group">
                 <label class="label">Password</label>
                 <div class="input-wrap">
-                    <input type="password" id="password" class="input" placeholder="••••••••" required minlength="8" autocomplete="new-password">
+                    <input type="password" id="password" class="input" placeholder="••••••••" required minlength="6">
                     <button type="button" class="pw-toggle" data-target="password" aria-label="Show password">Show</button>
                 </div>
             </div>
             <div class="form-group">
                 <label class="label">Confirm Password</label>
                 <div class="input-wrap">
-                    <input type="password" id="confirm-password" class="input" placeholder="••••••••" required minlength="8">
+                    <input type="password" id="confirm-password" class="input" placeholder="••••••••" required minlength="6">
                     <button type="button" class="pw-toggle" data-target="confirm-password" aria-label="Show password">Show</button>
                 </div>
                 <span id="pw-match-hint" style="font-size:0.8rem;margin-top:4px;display:none;"></span>
@@ -577,9 +700,6 @@
   </div>
 
     <script>
-        fetch("/api/auth/me", {credentials: "include"}).then(r => {
-            if(r.ok) { window.location.href = "/portal"; }
-        }).catch(e=>{});
         // Password show/hide toggles
         document.querySelectorAll('.pw-toggle').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -637,127 +757,312 @@
             wizGoto(1);
         });
 
-        // ── Canonical onboarding contract ───────────────────────────────
-        // Every CTA in the product links here with the same four params:
-        //   ?plan=<standard|pro|premium>
-        //   &period=<monthly|quarterly|halfyearly|annual>
-        //   &currency=<INR|USD|GBP|EUR|AED|SGD>
-        //   &intent=<trial|buy>
-        // The URL is the source of truth; localStorage is only a fallback for
-        // visitors who arrive without params (e.g. a bare /portal/signup link).
-        const VALID_PLANS = ['standard', 'pro', 'premium'];
-        const VALID_PERIODS = ['monthly', 'quarterly', 'halfyearly', 'annual'];
-        const VALID_CURRENCIES = ['INR', 'USD', 'GBP', 'EUR', 'AED', 'SGD'];
-
-        // localStorage throws in Safari private mode / in-app webviews. Every
-        // bare call below used to be able to abort this script and leave the
-        // signup form completely unwired.
-        function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-        function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
-
+        // Pre-fill plan if provided in URL
         const urlParams = new URLSearchParams(window.location.search);
-        const pick = (param, key, allowed, fallback) => {
-            let v = (urlParams.get(param) || lsGet(key) || '').toString().trim();
-            if (param === 'currency') v = v.toUpperCase(); else v = v.toLowerCase();
-            if (v === 'yearly') v = 'annual';
-            return allowed.includes(v) ? v : fallback;
-        };
-
-        const plan = pick('plan', 'selectedPlan', VALID_PLANS, 'pro');
-        const period = pick('period', 'selectedBillingPeriod', VALID_PERIODS, 'annual');
-        const curr = pick('currency', 'selectedCurrency', VALID_CURRENCIES, 'INR');
-        const intent = 'buy';
-
-        lsSet('signupIntent', intent);
-
-        // Reflect the chosen intent in the heading + button copy so the user
-        // knows whether they're starting a trial or buying directly.
+        const plan = urlParams.get('plan');
+        const curr = urlParams.get('currency');
+        const period = urlParams.get('period');
         const titleEl = document.querySelector('.title');
         const subtitleEl = document.querySelector('.subtitle');
         const submitBtnEl = document.getElementById('submit-btn');
-        if (titleEl) titleEl.textContent = 'Create your account';
-            if (subtitleEl) subtitleEl.textContent = 'Set up your account, then complete payment to activate instantly.';
-            if (submitBtnEl) submitBtnEl.textContent = 'Continue to Payment →';
+        if (titleEl) titleEl.textContent = 'Create your restaurant account';
+        if (subtitleEl) subtitleEl.textContent = 'Set up your account and launch your interactive digital menu instantly.';
+        if (submitBtnEl) submitBtnEl.textContent = 'Create Account & Continue →';
 
-        lsSet('selectedPlan', plan);
-        lsSet('selectedBillingPeriod', period);
-        lsSet('selectedCurrency', curr);
-        const countrySelect = document.getElementById('country');
-        if (countrySelect && [...countrySelect.options].some(o => o.value === curr)) {
-            countrySelect.value = curr;
+        if (plan) localStorage.setItem('selectedPlan', plan);
+        if (curr) {
+            localStorage.setItem('selectedCurrency', curr);
+            const select = document.getElementById('country');
+            if ([...select.options].some(o => o.value === curr)) {
+                select.value = curr;
+            }
         }
+        if (period) localStorage.setItem('selectedBillingPeriod', period);
+
+        // ── Menu Auto-Import Live Validation Controller ─────────────
+        (function() {
+            const DEBOUNCE_MS = 500;
+
+            const linkConfigs = {
+                zomato: {
+                    inputId: 'zomatoUrl',
+                    spinnerId: 'zomato-spinner',
+                    feedbackId: 'zomato-feedback',
+                    lastUrl: '',
+                    timer: null,
+                    abortCtrl: null,
+                    reqId: 0
+                },
+                swiggy: {
+                    inputId: 'swiggyUrl',
+                    spinnerId: 'swiggy-spinner',
+                    feedbackId: 'swiggy-feedback',
+                    lastUrl: '',
+                    timer: null,
+                    abortCtrl: null,
+                    reqId: 0
+                }
+            };
+
+            function escapeHtml(str) {
+                if (!str) return '';
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function resetFeedback(config) {
+                if (config.timer) {
+                    clearTimeout(config.timer);
+                    config.timer = null;
+                }
+                if (config.abortCtrl) {
+                    config.abortCtrl.abort();
+                    config.abortCtrl = null;
+                }
+                config.reqId++; // Invalidate any in-flight or delayed responses
+                config.lastUrl = '';
+                const spinner = document.getElementById(config.spinnerId);
+                if (spinner) spinner.style.display = 'none';
+
+                const fb = document.getElementById(config.feedbackId);
+                if (fb) {
+                    fb.className = 'feedback-container val-status';
+                    fb.innerHTML = '';
+                    fb.style.display = 'none';
+                }
+            }
+
+            function renderValidating(config) {
+                const spinner = document.getElementById(config.spinnerId);
+                if (spinner) spinner.style.display = 'block';
+
+                const fb = document.getElementById(config.feedbackId);
+                if (fb) {
+                    fb.className = 'feedback-container val-status validating';
+                    fb.innerHTML = '<span class="validating-text" style="font-size:0.75rem;color:var(--text-muted);display:flex;align-items:center;gap:6px;">Checking menu link...</span>';
+                    fb.style.display = 'flex';
+                }
+            }
+
+            function renderSuccess(config, data, type) {
+                const spinner = document.getElementById(config.spinnerId);
+                if (spinner) spinner.style.display = 'none';
+
+                const fb = document.getElementById(config.feedbackId);
+                if (!fb) return;
+
+                fb.className = 'feedback-container feedback-badge feedback-success val-status valid';
+                fb.style.display = 'flex';
+
+                const provider = escapeHtml((data.provider || type).toUpperCase());
+                const restName = data.restaurantName ? `<strong>${escapeHtml(data.restaurantName)}</strong> &bull; ` : '';
+                const items = typeof data.itemsCount === 'number' ? data.itemsCount : 0;
+                const cats = typeof data.categoriesCount === 'number' ? data.categoriesCount : 0;
+
+                let sampleText = '';
+                if (Array.isArray(data.sampleCategories) && data.sampleCategories.length > 0) {
+                    const names = data.sampleCategories.map(c => escapeHtml(c.name)).filter(Boolean).slice(0, 3).join(', ');
+                    if (names) {
+                        sampleText = `<div class="feedback-subtext" style="font-size:0.72rem;color:#15803d;opacity:0.9;margin-top:2px;">Categories: ${names}</div>`;
+                    }
+                }
+
+                fb.innerHTML = `
+                    <svg class="feedback-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" style="color:#15803d;flex-shrink:0;margin-top:2px;">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    <div style="flex:1;">
+                        <div><span class="provider-pill" style="background:#dcfce7;color:#15803d;font-weight:700;font-size:0.68rem;text-transform:uppercase;padding:1px 6px;border-radius:4px;">${provider}</span> <span style="font-size:0.78rem;font-weight:600;color:#166534;">Menu verified</span></div>
+                        <div class="feedback-detail" style="font-size:0.78rem;color:#166534;margin-top:2px;">${restName}${items} items in ${cats} categories detected</div>
+                        ${sampleText}
+                    </div>
+                `;
+            }
+
+            function renderWarning(config, data, type) {
+                const spinner = document.getElementById(config.spinnerId);
+                if (spinner) spinner.style.display = 'none';
+
+                const fb = document.getElementById(config.feedbackId);
+                if (!fb) return;
+
+                fb.className = 'feedback-container feedback-badge feedback-warning val-status invalid';
+                fb.style.display = 'flex';
+
+                const provider = escapeHtml((data.provider || type).toUpperCase());
+                const errorMsg = escapeHtml(data.error || 'Could not validate link.');
+                const suggestion = escapeHtml(data.suggestion || 'Please check the URL or continue with our default starter menu.');
+
+                fb.innerHTML = `
+                    <svg class="feedback-icon feedback-warning-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" style="color:#d97706;flex-shrink:0;margin-top:2px;">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    <div class="feedback-warning-content" style="flex:1;">
+                        <div><span class="provider-pill" style="background:#fef3c7;color:#b45309;font-weight:700;font-size:0.68rem;text-transform:uppercase;padding:1px 6px;border-radius:4px;">${provider}</span> <span style="font-size:0.78rem;font-weight:600;color:#92400e;">Notice</span></div>
+                        <div class="feedback-detail feedback-warning-detail" style="font-size:0.78rem;color:#92400e;margin-top:2px;">${errorMsg}</div>
+                        <div class="feedback-subtext feedback-warning-subtext" style="font-size:0.72rem;color:#78350f;opacity:0.9;margin-top:2px;">${suggestion} &bull; <em>Optional: you can proceed without this link.</em></div>
+                    </div>
+                `;
+            }
+
+            async function validateLink(type, url) {
+                const config = linkConfigs[type];
+                if (!config) return;
+
+                const cleanUrl = url.trim();
+                if (!cleanUrl) {
+                    resetFeedback(config);
+                    return;
+                }
+
+                if (config.abortCtrl) {
+                    config.abortCtrl.abort();
+                }
+                config.abortCtrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const currentReqId = ++config.reqId;
+                config.lastUrl = cleanUrl;
+
+                renderValidating(config);
+
+                try {
+                    const fetchOpts = {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ url: cleanUrl })
+                    };
+                    if (config.abortCtrl) {
+                        fetchOpts.signal = config.abortCtrl.signal;
+                    }
+
+                    const res = await fetch('/api/auth/validate-menu-link', fetchOpts);
+                    if (currentReqId !== config.reqId) return;
+
+                    const data = await res.json();
+                    if (currentReqId !== config.reqId) return;
+
+                    if (data && data.valid) {
+                        renderSuccess(config, data, type);
+                    } else {
+                        renderWarning(config, data || {}, type);
+                    }
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                    if (currentReqId !== config.reqId) return;
+
+                    renderWarning(config, {
+                        error: 'Could not validate link. Unable to reach validation service.',
+                        suggestion: 'You can check your connection or continue with our starter menu.'
+                    }, type);
+                }
+            }
+
+            function setupLinkListeners(type) {
+                const config = linkConfigs[type];
+                const input = document.getElementById(config.inputId);
+                if (!input) return;
+
+                input.addEventListener('input', () => {
+                    const val = input.value.trim();
+
+                    if (config.timer) {
+                        clearTimeout(config.timer);
+                        config.timer = null;
+                    }
+
+                    if (!val) {
+                        resetFeedback(config);
+                        return;
+                    }
+
+                    if (val === config.lastUrl) return;
+
+                    config.timer = setTimeout(() => {
+                        validateLink(type, val);
+                    }, DEBOUNCE_MS);
+                });
+
+                input.addEventListener('blur', () => {
+                    const val = input.value.trim();
+                    if (config.timer) {
+                        clearTimeout(config.timer);
+                        config.timer = null;
+                    }
+                    if (!val) {
+                        resetFeedback(config);
+                        return;
+                    }
+                    if (val !== config.lastUrl) {
+                        validateLink(type, val);
+                    }
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => {
+                    setupLinkListeners('zomato');
+                    setupLinkListeners('swiggy');
+                });
+            } else {
+                setupLinkListeners('zomato');
+                setupLinkListeners('swiggy');
+            }
+        })();
 
         document.getElementById('signup-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             const errEl = document.getElementById('err');
             const btn = document.getElementById('submit-btn');
 
-            const val = (id) => {
-                const el = document.getElementById(id);
-                return el ? el.value.trim() : '';
-            };
+            const restaurantName = document.getElementById('restaurantName').value;
+            const cuisineType   = document.getElementById('cuisineType').value;
+            const tagline       = document.getElementById('tagline').value;
+            const address       = document.getElementById('address').value;
+            const hours         = document.getElementById('hours')?.value || '';
+            const website       = document.getElementById('website').value;
+            const zomatoUrlEl   = document.getElementById('zomatoUrl');
+            const swiggyUrlEl   = document.getElementById('swiggyUrl');
+            const zomatoUrl     = zomatoUrlEl ? zomatoUrlEl.value.trim() : '';
+            const swiggyUrl     = swiggyUrlEl ? swiggyUrlEl.value.trim() : '';
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const currency = document.getElementById('country').value;
 
-            const restaurantName = val('restaurantName');
-            const cuisineType    = val('cuisineType');
-            const tagline        = val('tagline');
-            const address        = val('address');
-            const hOpen          = val('hours_open');
-            const hClose         = val('hours_close');
-            const hours          = (hOpen && hClose) ? `${hOpen} to ${hClose}` : '';
-            const website        = val('website');
-            const name           = val('name');
-            const phone          = val('phone');
-            const email          = val('email');
-            const password       = document.getElementById('password').value;
-            const confirmPassword= document.getElementById('confirm-password').value;
-            const currency       = val('country') || curr;
-            const honeypot       = val('company_website'); // bot trap, see markup
+            if (!cuisineType) {
+                errEl.textContent = 'Please pick a cuisine type — we use it to pre-build your starter menu.';
+                errEl.style.display = 'block';
+                return;
+            }
 
-            // `intent` was resolved once at page load from the URL (with a
-            // localStorage fallback). Re-reading localStorage here meant a
-            // private-mode visitor always fell back to 'trial' even when they
-            // had clicked "Buy now".
-            const intentNow = intent;
-            const defaultBtnLabel = 'Continue to Payment →';
+            const defaultBtnLabel = 'Create Account & Continue →';
 
-            const fail = (msg) => {
-                errEl.textContent = msg;
+            // Client-side password match validation
+            if (password !== confirmPassword) {
+                errEl.textContent = 'Passwords do not match. Please try again.';
                 errEl.style.display = 'block';
                 btn.disabled = false;
                 btn.textContent = defaultBtnLabel;
-                errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            };
-
-            // ── Client-side validation mirrors utils/onboardingService.js ──
-            // Keep these rules in sync with the server so a field can never be
-            // accepted here and rejected there (or vice versa).
-            if (!restaurantName) return fail('Please enter your restaurant name.');
-            if (!cuisineType)    return fail('Please pick a cuisine type — we use it to pre-build your starter menu.');
-            if (!name)           return fail('Please enter your full name.');
-            if (!phone)          return fail('Please enter a phone number.');
-            if (!/^\+?[0-9]{7,15}$/.test(phone.replace(/[\s\-()]/g, ''))) {
-                return fail('Please enter a valid phone number (7–15 digits).');
+                return;
             }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                return fail('Please enter a valid email address.');
-            }
-            // 8 chars — matches MIN_PASSWORD_LENGTH on the server. The form
-            // previously enforced nothing, so users hit a server-side rejection
-            // only AFTER filling in the entire two-step wizard.
-            if (password.length < 8) return fail('Password must be at least 8 characters.');
-            if (password !== confirmPassword) return fail('Passwords do not match. Please try again.');
-
-            lsSet('selectedCurrency', currency);
+            
+            // Persist the selection locally as a fallback
+            localStorage.setItem('selectedCurrency', currency);
 
             errEl.style.display = 'none';
-            // Guard against double-submit — a double-tap on a slow connection
-            // fired register twice and the second call returned
-            // "Email already in use" for an account that had just been created.
-            if (btn.disabled) return;
             btn.disabled = true;
-            btn.textContent = 'Creating account…';
+            btn.textContent = 'Creating account...';
 
             try {
+                // Fetch saved plan and period from localStorage (which is safe and covers edge cases)
+                const savedPlan = localStorage.getItem('selectedPlan') || 'pro';
+                const savedPeriod = localStorage.getItem('selectedBillingPeriod') || 'annual';
+
                 const res = await fetch('/api/auth/register', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -769,51 +1074,42 @@
                         restaurantName,
                         phone,
                         currency,
-                        plan,          // normalized at page load
-                        period,        // normalized at page load
-                        intent: intentNow,
+                        plan: savedPlan,
+                        period: savedPeriod,
                         cuisineType,
                         tagline,
                         address,
                         hours,
                         website,
-                        honeypot
+                        zomatoUrl,
+                        swiggyUrl
                     })
                 });
 
-                const data = await res.json().catch(() => ({}));
+                const data = await res.json();
 
-                // Account created returns 200 + needsTrialStart. A legacy
-                // deployment may still answer 403 SUBSCRIPTION_INACTIVE; both
-                // mean "the account exists", so continue to the portal, which
-                // shows the correct activation screen for the chosen intent.
-                const accountCreated =
-                    (res.ok && (data.needsTrialStart || data.user)) ||
-                    (res.status === 403 && data.code === 'SUBSCRIPTION_INACTIVE');
+                const accountCreated = res.ok && data.user;
 
                 if (accountCreated) {
-                    try {
-                        if (typeof gtag === 'function') {
-                            gtag('event', 'sign_up', {
-                                method: 'restaurant_signup',
-                                selected_plan: plan,
-                                billing_period: period,
-                                checkout_intent: intentNow,
-                                currency
-                            });
-                        }
-                    } catch (_) { /* analytics must never block the funnel */ }
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'sign_up', {
+                            method: 'restaurant_signup',
+                            selected_plan: savedPlan,
+                            currency
+                        });
+                    }
                     window.location.href = '/portal';
                     return;
                 }
 
-                throw new Error(data.error || 'Signup failed. Please try again.');
+                if (!res.ok) throw new Error(data.error || 'Signup failed');
+
+                window.location.href = '/portal';
             } catch (err) {
-                // A network failure has no `.message` worth showing the user.
-                const msg = (err && err.message && err.message !== 'Failed to fetch')
-                    ? err.message
-                    : 'We could not reach the server. Please check your connection and try again.';
-                fail(msg);
+                errEl.textContent = err.message;
+                errEl.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = defaultBtnLabel;
             }
         });
     </script>

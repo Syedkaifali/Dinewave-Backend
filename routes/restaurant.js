@@ -6,17 +6,7 @@ const busboy = require('busboy');
 const path = require('path');
 const { db, logActivity } = require('../db');
 const { requireAuth, requireRestaurantAccess } = require('../middleware/auth');
-// Two starter-menu catalogues existed and disagreed:
-//   • templates.js          → 4 keys  (fine_dining, casual, indian, cafe)
-//   • utils/menuTemplates.js → cuisine-aware set used by signup seeding
-// A user who signed up (seeded from menuTemplates) and then used the portal's
-// "apply template" picker (served from templates.js) got a completely
-// different menu structure. Merge both so every key resolves, whichever door
-// the user arrived through. menuTemplates wins on key collisions because it is
-// the set signup actually seeds.
-const { TEMPLATES: LEGACY_TEMPLATES } = require('../templates');
-const { TEMPLATES: CUISINE_TEMPLATES, getTemplateForCuisine } = require('../utils/menuTemplates');
-const TEMPLATES = Object.assign({}, LEGACY_TEMPLATES, CUISINE_TEMPLATES);
+const { TEMPLATES } = require('../templates');
 const https = require('https');
 const http = require('http');
 
@@ -27,7 +17,12 @@ const PROXY_IMAGE_ALLOWED_HOSTS = new Set([
   'storage.googleapis.com',
   'firebasestorage.googleapis.com',
   'images.unsplash.com',
-  'lh3.googleusercontent.com'
+  'lh3.googleusercontent.com',
+  'media-assets.swiggy.com',
+  'images.swiggy.com',
+  'res.cloudinary.com',
+  'b.zmtcdn.com',
+  'im1.dineout.co.in'
 ]);
 
 /** Reject private, loopback, link-local, and reserved IP literals to prevent SSRF to internal services. */
@@ -62,7 +57,19 @@ function isAllowedProxyUrl(candidate) {
   // opens a downgrade / internal-plaintext-service vector.
   if (parsed.protocol !== 'https:') return false;
   if (isPrivateOrReservedHost(parsed.hostname)) return false;
-  return PROXY_IMAGE_ALLOWED_HOSTS.has(parsed.hostname.toLowerCase());
+  const h = parsed.hostname.toLowerCase();
+  if (PROXY_IMAGE_ALLOWED_HOSTS.has(h)) return true;
+  if (
+    h.endsWith('.zmtcdn.com') ||
+    h.endsWith('.swiggy.com') ||
+    h.endsWith('.cloudinary.com') ||
+    h.endsWith('.googleusercontent.com') ||
+    h.endsWith('.dineout.co.in') ||
+    h.endsWith('.unsplash.com')
+  ) {
+    return true;
+  }
+  return false;
 }
 
 function fetchImage(targetUrl, res, depth = 0) {
@@ -884,12 +891,8 @@ router.post('/:id/apply-template', restaurantAccess, async (req, res) => {
     const { id } = req.params;
     const { template } = req.body;
 
-    // Accept an exact key from either catalogue, and fall back to the
-    // cuisine-alias resolver so values like "North Indian" or "Cafe & Coffee"
-    // (which is what the signup dropdown sends) also work here.
-    const chosenTemplate = TEMPLATES[template]
-      || (template ? getTemplateForCuisine(template) : null);
-    if (!chosenTemplate || !Array.isArray(chosenTemplate.categories)) {
+    const chosenTemplate = TEMPLATES[template];
+    if (!chosenTemplate) {
       return res.status(400).json({ error: 'Invalid or missing template name' });
     }
 
@@ -965,6 +968,67 @@ router.post('/:id/apply-template', restaurantAccess, async (req, res) => {
     res.json({ success: true, message: `Successfully imported the ${chosenTemplate.name} template!` });
   } catch (err) {
     console.error('Error applying menu template:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// ==========================================
+// MENU LINK IMPORT POC (Swiggy / Zomato)
+// ==========================================
+const {
+  fetchMenuFromUrl,
+  parseSwiggyData,
+  parseZomatoData,
+  applyMenuToRestaurant
+} = require('../utils/menuLinkImporter');
+
+// 1. Fetch & parse menu without applying (Preview)
+router.post('/:id/import-menu-link/fetch', restaurantAccess, async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!canEditRestaurant(req, res)) return;
+
+    const { url, rawContent, provider } = req.body;
+
+    if (rawContent) {
+      const p = provider || 'swiggy';
+      const result = p === 'zomato' ? parseZomatoData(rawContent) : parseSwiggyData(rawContent);
+      return res.json(result);
+    }
+
+    if (!url) {
+      return res.status(400).json({ error: 'Please provide a valid Swiggy or Zomato restaurant link' });
+    }
+
+    const result = await fetchMenuFromUrl(url);
+    res.json(result);
+  } catch (err) {
+    console.error('[Menu Link Import Fetch Error]:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// 2. Commit parsed menu to restaurant database
+router.post('/:id/import-menu-link/apply', restaurantAccess, async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!canEditRestaurant(req, res)) return;
+
+    const { menu, clearExisting = false, priceMultiplier = 1.0 } = req.body;
+
+    if (!menu || !Array.isArray(menu.categories) || menu.categories.length === 0) {
+      return res.status(400).json({ error: 'Valid menu data with at least one category is required' });
+    }
+
+    const result = await applyMenuToRestaurant(id, menu, {
+      clearExisting: clearExisting === true,
+      priceMultiplier: Number(priceMultiplier) || 1.0,
+      userId: req.user ? req.user.id : 'system'
+    });
+
+    res.json(result);
+  } catch (err) {
+    console.error('[Menu Link Import Apply Error]:', err);
     res.status(500).json({ error: err.message });
   }
 });

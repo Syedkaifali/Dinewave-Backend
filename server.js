@@ -65,7 +65,12 @@ app.use(helmet({
         "https://images.unsplash.com",
         "https://*.razorpay.com",
         "https://www.google-analytics.com",
-        "https://www.googletagmanager.com"
+        "https://www.googletagmanager.com",
+        "https://*.zmtcdn.com",
+        "https://*.swiggy.com",
+        "https://*.cloudinary.com",
+        "https://firebasestorage.googleapis.com",
+        "https://lh3.googleusercontent.com"
       ],
       connectSrc: [
         "'self'",
@@ -252,10 +257,11 @@ const adminRoutes = require('./routes/admin');
 const restaurantRoutes = require('./routes/restaurant');
 const menuRoutes = require('./routes/menu');
 const paymentRoutes = require('./routes/payment');
-const trialRoutes = require('./routes/trial');
 const cronRoutes = require('./routes/cron');
 const teamRoutes = require('./routes/team');
 const tableOrderingRoutes = require('./routes/tableOrdering');
+const samplePreviewRoutes = require('./routes/samplePreviews');
+const menuLinkImporter = require('./utils/menuLinkImporter');
 
 const subGate = requireSubscription(db);
 
@@ -323,11 +329,21 @@ app.use('/api/restaurants', subGate, restaurantRoutes);
 app.use('/api/team', subGate, teamRoutes);
 
 app.use('/api/admin', adminRoutes);
-// Trial + simulated-payment endpoints share the /api/payments namespace.
-// Mounted BEFORE paymentRoutes so trial-specific paths take precedence.
-app.use('/api/payments', trialRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/cron', cronRoutes);
+app.use('/api/sample-previews', samplePreviewRoutes);
+app.post('/api/menu-links/validate', async (req, res) => {
+  try {
+    const { url } = req.body || {};
+    if (!url || typeof url !== 'string' || !url.trim()) {
+      return res.status(400).json({ valid: false, error: 'URL is required', message: 'Please provide a Swiggy or Zomato restaurant link.' });
+    }
+    const result = await menuLinkImporter.validateMenuLink(url.trim());
+    return res.json(result);
+  } catch (err) {
+    return res.status(200).json({ valid: false, error: err.message, message: 'Could not validate the link. You can still continue.' });
+  }
+});
 app.get('/api/pricing', (req, res) => res.json(require('./utils/pricing').getAllPricing()));
 app.use('/api/menu', menuPageLimiter, menuRoutes);
 app.use('/menu', menuPageLimiter, menuRoutes);
@@ -650,15 +666,6 @@ if (require.main === module) {
     await require("./utils/pricing").loadPricingFromDB();
     app.listen(PORT, () => {
       console.log(`DineWaves backend running on http://localhost:${PORT}`);
-      // Start the in-process trial scheduler (reminders + auto-convert/expire).
-      // Local only — in production this would be a Cloud Scheduler job.
-      try {
-        const { startLocalScheduler } = require('./utils/trialSweep');
-        const { CRON_INTERVAL_MINUTES } = require('./utils/trialConfig');
-        startLocalScheduler(CRON_INTERVAL_MINUTES);
-      } catch (e) {
-        console.error('Failed to start local trial scheduler:', e.message);
-      }
     });
   }).catch(err => {
     console.error('Failed to initialize database:', err);

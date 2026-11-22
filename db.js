@@ -1,4 +1,13 @@
-const useMockDB = process.env.USE_LOCAL_MOCK_DB === 'true';
+// In Firebase Cloud Functions (production), NEVER use the local mock database
+// regardless of what .env says. This prevents dev settings from accidentally
+// shadowing production Firestore data when deployed.
+const isFirebaseFunctions = !!(
+  process.env.FUNCTION_TARGET ||
+  process.env.K_SERVICE ||
+  process.env.GOOGLE_CLOUD_PROJECT ||
+  process.env.FIREBASE_CONFIG
+);
+const useMockDB = !isFirebaseFunctions && process.env.USE_LOCAL_MOCK_DB === 'true';
 
 let admin;
 if (useMockDB) {

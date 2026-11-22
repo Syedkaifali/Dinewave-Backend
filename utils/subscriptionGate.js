@@ -1,10 +1,4 @@
 const { db } = require('../db');
-const {
-  TRIAL_STATUS,
-  TRIAL_LENGTH_DAYS,
-  TRIAL_ACTIVATION_AMOUNT_PAISE,
-  MS_PER_DAY
-} = require('./trialConfig');
 
 // Single source of truth for role taxonomy shared across the app.
 // OWNER_ROLES = restaurant-scoped roles that are subject to the subscription gate.
@@ -14,6 +8,26 @@ const ALL_ROLES = new Set(['super_admin', 'owner', 'manager', 'staff']);
 
 function isOwnerRole(role) {
   return OWNER_ROLES.has(role);
+}
+
+function resolveTrialStatus(user) {
+  return null;
+}
+
+function computeTrialInfo(user) {
+  return {
+    isTrial: false,
+    trialStatus: null,
+    trialDaysRemaining: null,
+    trialEndDate: null,
+    autopayEnabled: false,
+    willAutoCharge: false,
+    activationAmountPaise: 0,
+    trialLengthDays: 0,
+    isExpired: false,
+    isCanceled: false,
+    pendingStart: false
+  };
 }
 
 async function evaluateAndPromoteSubscription(user, userId, db) {
@@ -78,82 +92,7 @@ function isSubscriptionActive(user) {
   return true;
 }
 
-/**
- * Resolve the effective trial status for a user document.
- *
- * BUG FIX — "the account activation page breaks for existing accounts":
- * accounts created BEFORE the 14-day-trial feature shipped have no
- * `trial_status` field at all. `computeTrialInfo()` therefore reported
- * `trialStatus: null`, `sendSessionAuthPayload()` computed
- * `needsTrialStart === false`, and the portal fell through to the *renewal*
- * paywall — a screen that offers no way to start the trial these users were
- * promised, and which renders from plan/period/currency fields that legacy
- * rows often don't have either.
- *
- * We now derive the status instead of trusting the raw field:
- *   • explicit value present                → use it
- *   • subscription currently active/paid    → ACTIVE
- *   • has an end date in the past (lapsed)  → EXPIRED
- *   • never subscribed, never trialed       → PENDING_START (offer the trial)
- *
- * This is a read-time derivation only — it never writes to the document, so
- * it is safe to apply to every legacy row without a migration.
- */
-function resolveTrialStatus(user) {
-  if (!user) return null;
-  const explicit = user.trial_status;
-  if (explicit) return explicit;
 
-  const sub = String(user.subscription_status || '').toLowerCase();
-  if (sub === 'active' || sub === 'trialing') return TRIAL_STATUS.ACTIVE;
-
-  // Previously paid but the term has run out → treat as an expired trial so
-  // the user lands on the "reactivate" screen, not the first-run trial offer.
-  if (user.subscription_end_date) {
-    const end = new Date(user.subscription_end_date);
-    if (!Number.isNaN(end.getTime())) return TRIAL_STATUS.EXPIRED;
-  }
-  if (user.razorpay_payment_id || user.plan || user.trial_activation_paid === true) {
-    return TRIAL_STATUS.EXPIRED;
-  }
-
-  // Brand-new or legacy-never-activated account → eligible for the trial.
-  return TRIAL_STATUS.PENDING_START;
-}
-
-/**
- * Derive human-friendly trial details from an owner user document.
- * Safe for users with no trial fields (returns isTrial:false).
- */
-function computeTrialInfo(user) {
-  const status = resolveTrialStatus(user);
-  const info = {
-    isTrial: false,
-    trialStatus: status,
-    trialDaysRemaining: null,
-    trialEndDate: user?.trial_end_date || null,
-    autopayEnabled: user?.autopay_enabled === true,
-    willAutoCharge: false,
-    activationAmountPaise: TRIAL_ACTIVATION_AMOUNT_PAISE,
-    trialLengthDays: TRIAL_LENGTH_DAYS,
-    isExpired: status === TRIAL_STATUS.EXPIRED,
-    isCanceled: status === TRIAL_STATUS.CANCELED,
-    pendingStart: status === TRIAL_STATUS.PENDING_START
-  };
-
-  if (status === TRIAL_STATUS.TRIALING && user.trial_end_date) {
-    const end = new Date(user.trial_end_date).getTime();
-    if (!Number.isNaN(end)) {
-      info.isTrial = true;
-      const now = Date.now();
-      info.trialDaysRemaining = Math.max(0, Math.ceil((end - now) / MS_PER_DAY));
-      // If autopay was consciously enabled, the plan will be charged at trial end.
-      info.willAutoCharge = user.autopay_enabled === true;
-    }
-  }
-
-  return info;
-}
 
 async function computeSubscriptionStatus(user, userId = null) {
   if (!isOwnerRole(user.role)) {

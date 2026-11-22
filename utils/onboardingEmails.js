@@ -12,7 +12,6 @@
  */
 
 const { sendEmail } = require('./mailer');
-const { TRIAL_LENGTH_DAYS, TRIAL_ACTIVATION_AMOUNT_PAISE } = require('./trialConfig');
 
 const PORTAL_URL = process.env.PUBLIC_BASE_URL
   ? `${String(process.env.PUBLIC_BASE_URL).replace(/\/+$/, '')}/portal`
@@ -56,19 +55,13 @@ async function sendWelcomeEmail(user, meta = {}) {
   const createdByAdmin = meta.createdByAdmin === true;
   const ref = Date.now().toString(36).toUpperCase();
 
-  const subject = isBuy
-    ? `Welcome to DineWaves — activate ${subjectSafe(restaurantName)} 🍽️ [Ref: #${ref}]`
-    : `Welcome to DineWaves! Start your ${TRIAL_LENGTH_DAYS}-day free trial 🍽️ [Ref: #${ref}]`;
+  const subject = `Welcome to DineWaves! Your restaurant menu is live 🍽️ [Ref: #${ref}]`;
 
-  const ctaLabel = isBuy ? 'Complete Activation →' : 'Start My Free Trial →';
+  const ctaLabel = 'Open Your Menu Dashboard →';
 
-  const leadParagraph = isBuy
-    ? `We're thrilled to welcome <strong>${esc(restaurantName)}</strong> to DineWaves! Your account is ready — just complete payment to activate your premium digital QR menu.`
-    : `We're absolutely thrilled to welcome you and <strong>${esc(restaurantName)}</strong> to the DineWaves family! Your <strong>${TRIAL_LENGTH_DAYS}-day free trial</strong> is ready — activate it to launch a premium, interactive digital QR menu.`;
+  const leadParagraph = `We're thrilled to welcome <strong>${esc(restaurantName)}</strong> to DineWaves! Your account and digital menu are now active.`;
 
-  const firstStep = isBuy
-    ? 'Sign in and complete your plan payment to go live.'
-    : `Activate your ${TRIAL_LENGTH_DAYS}-day free trial (a one-time ${activationAmountLabel()} card verification).`;
+  const firstStep = 'Sign in to customize your menu items, categories, and branding.';
 
   const adminNote = createdByAdmin
     ? `<div style="background-color:#eff6ff;border:1px solid #bfdbfe;padding:14px 16px;border-radius:8px;margin:20px 0;color:#1e40af;font-size:14px;line-height:1.55;">

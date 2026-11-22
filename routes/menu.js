@@ -119,13 +119,23 @@ function normalizeDietaryType(value) {
 }
 
 function safeImageUrl(value) {
-  const url = String(value || '').trim();
+  let url = String(value || '').trim();
   if (!url) return '';
+  if (url.startsWith('//')) url = 'https:' + url;
   if (url.startsWith('/') && !url.startsWith('//')) return url;
   try {
     const parsed = new URL(url);
-    const allowedHosts = new Set(['images.unsplash.com', 'storage.googleapis.com']);
-    return parsed.protocol === 'https:' && allowedHosts.has(parsed.hostname) ? parsed.href : '';
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+    const h = parsed.hostname.toLowerCase();
+    const isAllowed =
+      h === 'images.unsplash.com' || h.endsWith('.unsplash.com') ||
+      h === 'storage.googleapis.com' || h === 'firebasestorage.googleapis.com' ||
+      h === 'lh3.googleusercontent.com' || h.endsWith('.googleusercontent.com') ||
+      h === 'media-assets.swiggy.com' || h === 'images.swiggy.com' || h.endsWith('.swiggy.com') || h === 'swiggy.com' ||
+      h === 'res.cloudinary.com' || h.endsWith('.cloudinary.com') || h === 'cloudinary.com' ||
+      h === 'b.zmtcdn.com' || h.endsWith('.zmtcdn.com') || h === 'zmtcdn.com' ||
+      h === 'im1.dineout.co.in' || h.endsWith('.dineout.co.in');
+    return isAllowed ? parsed.href : '';
   } catch (_) {
     return '';
   }
@@ -196,7 +206,7 @@ function safeColor(value) {
 
 function isRestaurantOpen(hoursStr, referenceTime = new Date(), timeZone = 'Asia/Kolkata') {
   if (!hoursStr) return true;
-  const cleanHours = hoursStr.trim().toLowerCase().replace(/[–—]/g, '-').replace(/\s+to\s+/g, '-');
+  const cleanHours = hoursStr.trim().toLowerCase().replace(/[–—]/g, '-');
   if (cleanHours === 'closed' || cleanHours === 'none') return false;
 
   // Try to parse range: e.g. "11:00 AM - 10:00 PM" or "09:00 - 23:00"
@@ -405,7 +415,29 @@ router.get('/:slug', async (req, res) => {
     const previewVenue = Object.prototype.hasOwnProperty.call(HOMEPAGE_PREVIEW_MENUS, requestedVenue) ? requestedVenue : 'restaurant';
     let categories;
 
-    if (isHomepagePreview) {
+    if (isOutreachSample && Array.isArray(sampleData?.categories) && sampleData.categories.length > 0) {
+      categories = sampleData.categories.map((cat, catIdx) => {
+        const catId = cat.id || `sample-cat-${catIdx}`;
+        return {
+          id: catId,
+          name: cat.name || 'Category',
+          sort_order: cat.sort_order ?? catIdx,
+          items: (cat.items || []).map((item, itemIdx) => ({
+            ...item,
+            id: item.id || `sample-item-${catIdx}-${itemIdx}`,
+            category_id: catId,
+            name: item.name || 'Dish',
+            description: item.description || '',
+            price: Number(item.price) || 0,
+            badge: item.badge || '',
+            dietary_type: item.dietary_type || 'unknown',
+            image_url: item.image_url || '',
+            sort_order: item.sort_order ?? itemIdx,
+            is_available: item.is_available !== false
+          }))
+        };
+      });
+    } else if (isHomepagePreview) {
       categories = getHomepagePreviewCategories(previewVenue);
     } else {
       const categoriesSnap = await db.collection('categories').where('restaurant_id', '==', restaurant.id).orderBy('sort_order').get();
@@ -828,6 +860,7 @@ router.get('/:slug', async (req, res) => {
 <head>
   ${analyticsHead}
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(restaurant.name)} - Digital Menu | Powered by DineWaves</title>
   <meta name="description" content="View the digital menu for ${escapeHtml(restaurant.name)}. Browse dishes, prices, and photos. Powered by DineWaves — premium digital QR menus for restaurants." />

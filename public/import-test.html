@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DineWaves — Menu Link Importer POC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #C8411A;
+      --primary-hover: #A83312;
+      --navy: #1A2240;
+      --cream: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --border: #E8E2D9;
+      --text: #2D3748;
+      --text-muted: #718096;
+      --success: #10B981;
+      --veg: #22C55E;
+      --nonveg: #EF4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 32px 16px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .logo-badge {
+      background: var(--primary);
+      color: white;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    p.sub {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="url"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+    .sample-chips {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      background: #F1EFEA;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--navy);
+      transition: all 0.2s;
+    }
+    .chip:hover {
+      background: #E5E1D8;
+    }
+    .chip.primary {
+      background: #FDE8E1;
+      border-color: #F8B4A0;
+      color: var(--primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: #EDEAE3;
+      color: var(--navy);
+    }
+    .btn-secondary:hover {
+      background: #E0DBD2;
+    }
+    .btn-full {
+      width: 100%;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      display: inline-block;
+      background: #EBF8FF;
+      color: #2B6CB0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+    .cat-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #FAFAFA;
+    }
+    .cat-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #ECECEC;
+      font-size: 13.5px;
+    }
+    .item-row:last-child {
+      border-bottom: none;
+    }
+    .item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .diet-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      border: 1.5px solid;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .diet-dot.veg { border-color: var(--veg); }
+    .diet-dot.veg::after { content: ''; width: 6px; height: 6px; background: var(--veg); border-radius: 50%; }
+    .diet-dot.non_veg { border-color: var(--nonveg); }
+    .diet-dot.non_veg::after { content: ''; width: 6px; height: 6px; background: var(--nonveg); border-radius: 50%; }
+    .diet-dot.unknown { border-color: #A0AEC0; }
+    .item-badge {
+      font-size: 10px;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #B45309;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+    .item-price {
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .alert {
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+    .alert-error {
+      background: #FEE2E2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+    }
+    .alert-success {
+      background: #D1FAE5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+    }
+    .alert-info {
+      background: #E0F2FE;
+      border: 1px solid #BAE6FD;
+      color: #0369A1;
+    }
+    .hidden { display: none !important; }
+    .spinner {
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top: 3px solid white;
+      width: 16px;
+      height: 16px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <a href="/portal/" class="logo">
+      <span>DineWaves</span>
+      <span class="logo-badge">POC IMPORTER</span>
+    </a>
+    <a href="/portal/" class="btn btn-secondary">← Back to Portal</a>
+  </div>
+
+  <div class="card">
+    <h1>Import Menu from Link</h1>
+    <p class="sub">Provide your restaurant's Swiggy or Zomato link. We will fetch and build your live DineWaves digital menu automatically.</p>
+
+    <div id="status-msg"></div>
+
+    <div class="form-group">
+      <label for="restaurant-select">Target Restaurant</label>
+      <select id="restaurant-select">
+        <option value="">Loading restaurants...</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="menu-url">Restaurant Link (Swiggy / Zomato)</label>
+      <input type="text" id="menu-url" placeholder="e.g. https://www.swiggy.com/restaurants/truffles-st-marks-road-bangalore-219" value="mock://swiggy">
+      <div class="sample-chips">
+        <span class="chip primary" onclick="setSample('mock://swiggy')">🧪 Sample Swiggy Menu</span>
+        <span class="chip primary" onclick="setSample('mock://zomato')">🧪 Sample Zomato Menu</span>
+        <span class="chip" onclick="setSample('https://www.swiggy.com/restaurants/truffles-st-marks-road-bangalore-219')">Live Swiggy Sample</span>
+        <span class="chip" onclick="toggleRawInput()">Toggle Raw Source Input</span>
+      </div>
+    </div>
+
+    <div class="form-group hidden" id="raw-input-group">
+      <label for="raw-content">Paste Page HTML or JSON (Optional fallback if aggregator blocks IP)</label>
+      <textarea id="raw-content" rows="4" placeholder="Paste __NEXT_DATA__ or Swiggy JSON payload here..."></textarea>
+    </div>
+
+    <button id="btn-fetch" class="btn btn-primary btn-full" onclick="fetchMenu()">
+      <span id="btn-fetch-text">Fetch & Preview Menu</span>
+      <div id="btn-fetch-spinner" class="spinner hidden"></div>
+    </button>
+  </div>
+
+  <!-- Preview Card -->
+  <div class="card hidden" id="preview-card">
+    <div class="preview-header">
+      <div>
+        <h2 style="font-size: 20px; font-weight: 800; color: var(--navy);" id="preview-rest-name">Restaurant Menu Preview</h2>
+        <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">
+          Provider: <strong id="preview-provider" style="text-transform: uppercase;"></strong> •
+          <span id="preview-cat-count">0</span> Categories •
+          <span id="preview-item-count">0</span> Dishes
+        </div>
+      </div>
+      <span class="stat-pill" id="preview-status-pill">Ready to Import</span>
+    </div>
+
+    <!-- Import Settings -->
+    <div style="background: #F8F6F0; border-radius: 12px; padding: 16px; margin-bottom: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div>
+        <label for="price-discount">Dine-in Price Adjustment</label>
+        <select id="price-discount" onchange="recalculatePrices()">
+          <option value="1.0">Keep original delivery prices (0% change)</option>
+          <option value="0.90">Reduce by 10% (compensate aggregator markup)</option>
+          <option value="0.85" selected>Reduce by 15% (recommended for Dine-In)</option>
+          <option value="0.80">Reduce by 20%</option>
+        </select>
+        <span style="font-size: 11px; color: var(--text-muted);">Swiggy/Zomato prices usually include a 15-20% commission markup.</span>
+      </div>
+
+      <div>
+        <label for="clear-existing">Existing Menu Action</label>
+        <select id="clear-existing">
+          <option value="true" selected>Replace entire current menu</option>
+          <option value="false">Append to existing menu</option>
+        </select>
+        <span style="font-size: 11px; color: var(--text-muted);">Replacing avoids duplicate items.</span>
+      </div>
+    </div>
+
+    <!-- Category Accordion / List -->
+    <div id="categories-container" style="max-height: 480px; overflow-y: auto; margin-bottom: 20px; padding-right: 6px;"></div>
+
+    <button id="btn-apply" class="btn btn-primary btn-full" onclick="applyMenu()">
+      <span id="btn-apply-text">✓ Import This Menu to DineWaves</span>
+      <div id="btn-apply-spinner" class="spinner hidden"></div>
+    </button>
+  </div>
+
+  <!-- Success Card -->
+  <div class="card hidden" id="success-card">
+    <div class="alert alert-success">
+      <h3 style="font-weight: 800; font-size: 18px; margin-bottom: 6px;">🎉 Menu Created Successfully!</h3>
+      <p id="success-details" style="font-size: 14px; margin-bottom: 12px;"></p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a id="link-live-menu" href="#" target="_blank" class="btn btn-primary">📱 View Live Customer Menu</a>
+        <a href="/portal/" class="btn btn-secondary">⚙️ Open Restaurant Portal</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentExtractedMenu = null;
+  let restaurants = [];
+
+  async function init() {
+    try {
+      const res = await fetch('/api/restaurants');
+      const data = await res.json();
+      const select = document.getElementById('restaurant-select');
+      select.innerHTML = '';
+
+      const restList = Array.isArray(data) ? data : (data.restaurants || []);
+      restaurants = restList;
+
+      if (restList.length === 0) {
+        select.innerHTML = '<option value="">No restaurants found (Create one in portal)</option>';
+        return;
+      }
+
+      restList.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.id;
+        opt.textContent = `${r.name} (${r.slug || r.id.slice(0, 8)})`;
+        select.appendChild(opt);
+      });
+    } catch (err) {
+      console.warn('Failed to load restaurants list:', err);
+      const select = document.getElementById('restaurant-select');
+      select.innerHTML = '<option value="df485814-6c2c-4a9c-b1c0-8a68713458f0">The Golden Fork (Default)</option>';
+    }
+  }
+
+  function setSample(url) {
+    document.getElementById('menu-url').value = url;
+  }
+
+  function toggleRawInput() {
+    const el = document.getElementById('raw-input-group');
+    el.classList.toggle('hidden');
+  }
+
+  function showMsg(html, type = 'error') {
+    const el = document.getElementById('status-msg');
+    el.innerHTML = `<div class="alert alert-${type}">${html}</div>`;
+  }
+
+  function clearMsg() {
+    document.getElementById('status-msg').innerHTML = '';
+  }
+
+  async function fetchMenu() {
+    clearMsg();
+    const restId = document.getElementById('restaurant-select').value;
+    const url = document.getElementById('menu-url').value.trim();
+    const rawContent = document.getElementById('raw-content').value.trim();
+
+    if (!restId) {
+      showMsg('Please select a target restaurant.', 'error');
+      return;
+    }
+
+    if (!url && !rawContent) {
+      showMsg('Please provide a restaurant link or paste raw page source.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('btn-fetch');
+    const btnText = document.getElementById('btn-fetch-text');
+    const spinner = document.getElementById('btn-fetch-spinner');
+    btn.disabled = true;
+    btnText.textContent = 'Extracting menu...';
+    spinner.classList.remove('hidden');
+
+    try {
+      const resp = await fetch(`/api/restaurants/${restId}/import-menu-link/fetch`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url, rawContent })
+      });
+
+      const data = await resp.json();
+
+      if (!resp.ok || !data.success) {
+        let msg = data.error || 'Failed to fetch menu.';
+        if (data.suggestion) {
+          msg += `<br><br><strong>Tip:</strong> ${data.suggestion}`;
+        }
+        showMsg(msg, 'error');
+        return;
+      }
+
+      currentExtractedMenu = data;
+      renderPreview(data);
+    } catch (err) {
+      showMsg(`Error connecting to server: ${err.message}`, 'error');
+    } finally {
+      btn.disabled = false;
+      btnText.textContent = 'Fetch & Preview Menu';
+      spinner.classList.add('hidden');
+    }
+  }
+
+  function renderPreview(data) {
+    document.getElementById('preview-card').classList.remove('hidden');
+    document.getElementById('success-card').classList.add('hidden');
+
+    document.getElementById('preview-rest-name').textContent = data.restaurant?.name || 'Extracted Restaurant Menu';
+    document.getElementById('preview-provider').textContent = data.provider || 'LINK';
+    document.getElementById('preview-cat-count').textContent = data.categoriesCount || data.categories.length;
+    document.getElementById('preview-item-count').textContent = data.itemsCount || 0;
+
+    recalculatePrices();
+  }
+
+  function recalculatePrices() {
+    if (!currentExtractedMenu) return;
+
+    const multiplier = parseFloat(document.getElementById('price-discount').value) || 1.0;
+    const container = document.getElementById('categories-container');
+    container.innerHTML = '';
+
+    currentExtractedMenu.categories.forEach((cat, cIdx) => {
+      const catBox = document.createElement('div');
+      catBox.className = 'cat-box';
+
+      const itemsHtml = cat.items.map(item => {
+        const adjustedPrice = Math.max(1, Math.round(item.price * multiplier));
+        const badgeHtml = item.badge ? `<span class="item-badge">${escapeHtml(item.badge)}</span>` : '';
+        const dietClass = item.dietary_type === 'veg' ? 'veg' : (item.dietary_type === 'non_veg' ? 'non_veg' : 'unknown');
+        const imgHtml = item.image_url
+          ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" style="width:42px; height:42px; border-radius:8px; object-fit:cover; flex-shrink:0; border:1px solid #e2e8f0;" onerror="this.style.display='none'">`
+          : '';
+
+        return `
+          <div class="item-row" style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid #ECECEC;">
+            <div class="item-info" style="display:flex; align-items:center; gap:10px; flex:1;">
+              ${imgHtml}
+              <span class="diet-dot ${dietClass}"></span>
+              <div>
+                <strong>${escapeHtml(item.name)}</strong> ${badgeHtml}
+                ${item.description ? `<div style="font-size:12px; color:var(--text-muted);">${escapeHtml(item.description)}</div>` : ''}
+              </div>
+            </div>
+            <div class="item-price" style="font-weight:700; color:var(--navy); flex-shrink:0;">₹${adjustedPrice}</div>
+          </div>
+        `;
+      }).join('');
+
+      catBox.innerHTML = `
+        <div class="cat-title">
+          <span>📂 ${escapeHtml(cat.name)}</span>
+          <span style="font-size:12px; color:var(--text-muted);">${cat.items.length} items</span>
+        </div>
+        <div>${itemsHtml}</div>
+      `;
+
+      container.appendChild(catBox);
+    });
+  }
+
+  async function applyMenu() {
+    if (!currentExtractedMenu) return;
+
+    const restId = document.getElementById('restaurant-select').value;
+    const clearExisting = document.getElementById('clear-existing').value === 'true';
+    const priceMultiplier = parseFloat(document.getElementById('price-discount').value) || 1.0;
+
+    const btn = document.getElementById('btn-apply');
+    const btnText = document.getElementById('btn-apply-text');
+    const spinner = document.getElementById('btn-apply-spinner');
+    btn.disabled = true;
+    btnText.textContent = 'Writing to database...';
+    spinner.classList.remove('hidden');
+
+    try {
+      const resp = await fetch(`/api/restaurants/${restId}/import-menu-link/apply`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          menu: currentExtractedMenu,
+          clearExisting,
+          priceMultiplier
+        })
+      });
+
+      const data = await resp.json();
+
+      if (!resp.ok || !data.success) {
+        showMsg(data.error || 'Failed to save menu.', 'error');
+        return;
+      }
+
+      // Success
+      document.getElementById('preview-card').classList.add('hidden');
+      document.getElementById('success-card').classList.remove('hidden');
+      document.getElementById('success-details').textContent = 
+        `Successfully imported ${data.categoriesCount} categories and ${data.itemsCount} dishes into your restaurant!`;
+
+      document.getElementById('link-live-menu').href = `/r/${restId}`;
+
+      // Smooth scroll to success
+      document.getElementById('success-card').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) {
+      showMsg(`Error saving menu: ${err.message}`, 'error');
+    } finally {
+      btn.disabled = false;
+      btnText.textContent = '✓ Import This Menu to DineWaves';
+      spinner.classList.add('hidden');
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  window.addEventListener('DOMContentLoaded', init);
+</script>
+
+</body>
+</html>

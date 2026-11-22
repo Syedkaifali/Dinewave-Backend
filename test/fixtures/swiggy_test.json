@@ -1,0 +1,87 @@
+{
+  "data": {
+    "cards": [
+      {
+        "card": {
+          "card": {
+            "@type": "type.googleapis.com/swiggy.presentation.food.v2.Restaurant",
+            "info": {
+              "id": "78910",
+              "name": "Nawabi Dastarkhwan",
+              "city": "Lucknow",
+              "cuisines": ["Awadhi", "Mughlai"]
+            }
+          }
+        }
+      },
+      {
+        "groupedCard": {
+          "cardGroupMap": {
+            "REGULAR": {
+              "cards": [
+                {
+                  "card": {
+                    "card": {
+                      "@type": "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory",
+                      "title": "Awadhi Kebabs",
+                      "description": "Authentic Royal Awadhi starters",
+                      "itemCards": [
+                        {
+                          "card": {
+                            "info": {
+                              "id": "item-101",
+                              "name": "Kakori Kebab",
+                              "description": "Finest lamb minced kebab with aromatic saffron and rose petals",
+                              "price": 38000,
+                              "isVeg": 0,
+                              "ribbon": { "text": "Royal Specialty" },
+                              "imageId": "sample_kakori_123"
+                            }
+                          }
+                        },
+                        {
+                          "card": {
+                            "info": {
+                              "id": "item-102",
+                              "name": "Veg Shammi Kebab",
+                              "description": "Chana dal and spiced yam patties shallow fried in desi ghee",
+                              "price": 24000,
+                              "isVeg": 1,
+                              "ribbon": { "text": "Bestseller" }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "card": {
+                    "card": {
+                      "@type": "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory",
+                      "title": "Royal Biryani & Curries",
+                      "itemCards": [
+                        {
+                          "card": {
+                            "info": {
+                              "id": "item-103",
+                              "name": "Awadhi Dum Gosht Biryani",
+                              "description": "Slow cooked lamb biryani cooked under seal with ittar and kewra water",
+                              "price": 45000,
+                              "isVeg": 0,
+                              "ribbon": { "text": "Must Try" }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

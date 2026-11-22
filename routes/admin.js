@@ -207,7 +207,9 @@ router.post('/restaurants', async (req, res) => {
         plan: req.body.plan,
         period: req.body.period,
         currency: req.body.currency,
-        intent: req.body.intent || 'trial'
+        swiggyUrl: req.body.swiggyUrl || req.body.swiggy_url,
+        zomatoUrl: req.body.zomatoUrl || req.body.zomato_url,
+        intent: req.body.intent || 'buy'
       },
       {
         source: 'admin',

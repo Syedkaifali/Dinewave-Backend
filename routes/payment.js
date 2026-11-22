@@ -357,21 +357,7 @@ router.post('/create-order', async (req, res) => {
           customer_notify: 1,
           notes: { userId, planId, billingPeriod }
         };
-        if (isTrial) {
-          // Keep the delay in sync with the configured trial length instead of
-          // hardcoding 14 — TRIAL_LENGTH_DAYS is env-tunable, so a shortened
-          // trial would still have billed on day 15.
-          const { TRIAL_LENGTH_DAYS, TRIAL_ACTIVATION_AMOUNT_PAISE } = require('../utils/trialConfig');
-          subPayload.start_at = Math.floor(Date.now() / 1000) + (TRIAL_LENGTH_DAYS * 24 * 60 * 60);
-          subPayload.addons = [{
-            item: {
-              name: 'Trial Activation',
-              amount: TRIAL_ACTIVATION_AMOUNT_PAISE,
-              currency: 'INR'
-            }
-          }];
-        }
-        const subscription = await rzp.subscriptions.create(subPayload); // Replaced inline object
+        const subscription = await rzp.subscriptions.create(subPayload);
 
         // Store pending subscription record
         await db.collection('pending_orders').doc(subscription.id).set({
@@ -379,9 +365,9 @@ router.post('/create-order', async (req, res) => {
           planId,
           billingPeriod,
           autopay: true,
-          isTrial,
+          isTrial: false,
           subscriptionId: subscription.id,
-          amount: isTrial ? 100 : amountSubunits,
+          amount: amountSubunits,
           currency: plan.currency,
           status: 'created',
           createdAt: admin.firestore.Timestamp.now()
@@ -404,7 +390,7 @@ router.post('/create-order', async (req, res) => {
     const receiptStr = `rcpt_${shortUserId}_${Date.now()}`.substring(0, 40);
     
     const order = await rzp.orders.create({
-      amount: isTrial ? 100 : amountSubunits,
+      amount: amountSubunits,
       currency: plan.currency,
       receipt: receiptStr,
       notes: {
@@ -421,8 +407,8 @@ router.post('/create-order', async (req, res) => {
       planId,
       billingPeriod,
       autopay,
-      isTrial,
-      amount: isTrial ? 100 : amountSubunits,
+      isTrial: false,
+      amount: amountSubunits,
       currency: plan.currency,
       status: 'created',
       createdAt: admin.firestore.Timestamp.now()
@@ -504,30 +490,16 @@ router.post('/verify', async (req, res) => {
 
     let result;
     try {
-      if (order.isTrial) {
-        const { startTrial } = require('../utils/trialService');
-        result = await startTrial({
-          userId: order.userId,
-          autopay: order.autopay === true,
-          plan: order.planId,
-          period: order.billingPeriod || 'annual',
-          currency: order.currency,
-          ip: req.ip,
-          paymentId: razorpay_payment_id,
-          subscriptionId: razorpay_subscription_id || null
-        });
-      } else {
-        result = await activateSubscription({
-          userId: order.userId,
-          planId: order.planId,
-          billingPeriod: order.billingPeriod || 'annual',
-          paymentId: razorpay_payment_id,
-          subscriptionId: razorpay_subscription_id || null,
-          amountPaise: order.amount,
-          currency: order.currency,
-          autopay: order.autopay === true
-        });
-      }
+      result = await activateSubscription({
+        userId: order.userId,
+        planId: order.planId,
+        billingPeriod: order.billingPeriod || 'annual',
+        paymentId: razorpay_payment_id,
+        subscriptionId: razorpay_subscription_id || null,
+        amountPaise: order.amount,
+        currency: order.currency,
+        autopay: order.autopay === true
+      });
     } catch (activationErr) {
       // Release the claim so the user (or the webhook) can retry, otherwise a
       // transient Firestore blip would strand a real payment in 'processing'

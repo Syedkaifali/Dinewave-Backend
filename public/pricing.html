@@ -147,50 +147,29 @@
                 <a class="text-xs uppercase font-bold tracking-[0.15em] text-slate-500 hover:text-primary transition-colors duration-200" href="/blog/">Blog</a>
                 <a class="text-xs uppercase font-bold tracking-[0.15em] text-slate-500 hover:text-primary transition-colors duration-200" href="/portal">Login</a>
             </nav>
-            <a href="/portal/signup?intent=buy" class="bg-slate-900 text-white text-[11px] uppercase tracking-[0.15em] font-bold px-6 py-2.5 rounded-xl active:scale-95 transition-all duration-200 hover:bg-primary text-center">Get Started</a>
+            <a href="/portal" class="bg-slate-900 text-white text-[11px] uppercase tracking-[0.15em] font-bold px-6 py-2.5 rounded-xl active:scale-95 transition-all duration-200 hover:bg-primary text-center">Get Started</a>
         </div>
     </header>
 
     <main class="pt-32 pb-24">
         <div class="max-w-7xl mx-auto px-6">
 
-            <!-- Big Poster Launch Offer Banner -->
-            <div class="reveal mb-10 max-w-4xl mx-auto">
-                <div class="relative overflow-hidden bg-gradient-to-r from-slate-950 via-[#161f2f] to-[#2d1208] border-2 border-amber-400/40 rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 text-white text-left">
-                    <div class="flex items-center gap-4">
-                        <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0 text-amber-400 shadow-inner">
-                            <span class="material-symbols-outlined text-3xl">local_fire_department</span>
-                        </div>
-                        <div>
-                            <div class="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-amber-300 mb-1">
-                                <span class="bg-amber-400/20 px-2 py-0.5 rounded-full border border-amber-400/30">🔥 Special Digital Service Rate</span>
-                                <span>Zero Commission · Instant Deployment</span>
-                            </div>
-                            <h2 class="text-xl sm:text-2xl font-black font-serif text-white">Complete Digital Restaurant Service from &#8377;20/day only!</h2>
-                            <p class="text-slate-300 text-xs sm:text-sm mt-0.5">Cheaper than 1 cup of cutting chai (₹20/day). Save up to 40% on annual billing. Deploy in 10 minutes.</p>
-                        </div>
-                    </div>
-                    <div class="shrink-0 flex items-center gap-3 w-full md:w-auto">
-                        <a href="/portal/signup?plan=standard&intent=buy" class="w-full md:w-auto text-center bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-black text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-orange-500/20 whitespace-nowrap">
-                            Deploy Now →
-                        </a>
+            <!-- Launch Offer Banner -->
+            <div class="reveal mb-10 max-w-3xl mx-auto">
+                <div class="relative overflow-hidden bg-gradient-to-r from-primary via-[#c8411a] to-[#e0662f] rounded-2xl px-6 py-5 text-center shadow-xl shadow-primary/20">
+                    <div class="absolute inset-0 bg-[radial-gradient(#fff_0.75px,transparent_0.75px)] [background-size:18px_18px] opacity-[0.08]"></div>
+                    <div class="relative flex flex-col sm:flex-row items-center justify-center gap-x-3 gap-y-1 text-white">
+                        <span class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest">
+                            <span class="material-symbols-outlined text-[15px]">rocket_launch</span> Launch Offer
+                        </span>
+                        <p class="text-sm md:text-base font-bold">Save up to <span class="underline decoration-white/60 decoration-2 underline-offset-2">40% OFF</span> list price + <span class="underline decoration-white/60 decoration-2 underline-offset-2">14 days free</span>. Activate for just &#8377;1.</p>
                     </div>
                 </div>
             </div>
 
             <div class="text-center mb-12 reveal">
                 <h1 class="font-display text-4xl md:text-6xl font-bold mb-6">Simple, Transparent Pricing</h1>
-                <p class="text-xl text-on-surface-variant max-w-2xl mx-auto mb-6">Choose the plan that fits your restaurant. Buy now and go live instantly.</p>
-                <div class="flex flex-wrap justify-center gap-3 mb-10">
-                    <div class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200 px-5 py-2.5 rounded-full">
-                        <span class="material-symbols-outlined text-[20px]">check_circle</span>
-                        <span class="text-sm font-bold">Instant Setup · Go live in minutes</span>
-                    </div>
-                    <div class="inline-flex items-center gap-2 bg-primary/10 text-primary border border-primary/20 px-5 py-2.5 rounded-full">
-                        <span class="material-symbols-outlined text-[20px]">bolt</span>
-                        <span class="text-sm font-bold">Secure Online Payment</span>
-                    </div>
-                </div>
+                <p class="text-xl text-on-surface-variant max-w-2xl mx-auto mb-10">Choose the plan that fits your restaurant. Set up your account and go live instantly.</p>
                 
                 <!-- Currency Selector -->
                 <div class="inline-flex items-center gap-4 bg-white p-2 rounded-2xl border border-gray-200 shadow-sm mb-10">
@@ -231,24 +210,16 @@
                                 <span class="price-amount text-5xl font-bold text-on-surface" id="price-standard">&#8377;600</span>
                                 <span class="text-gray-400 text-sm font-medium">/mo</span>
                             </div>
-                            <div class="mt-2 text-left">
-                                <span class="inline-flex items-center gap-1 bg-amber-500/15 text-amber-900 border border-amber-300/60 px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider">⚡ Just &#8377;20 / day</span>
-                            </div>
                             <p class="text-xs text-gray-400 mt-2 italic hidden" id="billed-standard"></p>
                         </div>
                     </div>
                     <ul class="space-y-4 mb-10 text-sm">
                         <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> 1 Digital Menu Page</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Up to 100 Menu Items</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Up to 50 Menu Items</li>
                         <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> QR Code Generator</li>
                         <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Basic Analytics</li>
                     </ul>
-                    <!-- CTA ORDER: trial-first, matching the homepage and every
-                         other surface. pricing.html previously led with "Buy Now"
-                         while index.html led with "Start Free Trial" — the same
-                         plan offered the opposite primary action depending on
-                         which page you landed on. -->
-                    <button onclick="initiateCheckout('standard','buy')" class="w-full py-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold transition-all inline-flex items-center justify-center gap-2">Choose Standard <span class="material-symbols-outlined text-base">arrow_forward</span></button>
+                    <button onclick="initiateCheckout('standard')" class="w-full py-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold transition-all inline-flex items-center justify-center gap-2">Choose Plan <span class="material-symbols-outlined text-base">arrow_forward</span></button>
                 </div>
 
                 <!-- Pro Plan -->
@@ -266,9 +237,6 @@
                                 <span class="price-amount text-5xl font-bold text-white" id="price-pro">&#8377;800</span>
                                 <span class="text-gray-300 text-sm font-medium">/mo</span>
                             </div>
-                            <div class="mt-2 text-left">
-                                <span class="inline-flex items-center gap-1 bg-amber-400/25 text-amber-200 border border-amber-300/40 px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider">⚡ Just &#8377;26 / day</span>
-                            </div>
                             <p class="text-xs text-gray-300 mt-2 italic hidden" id="billed-pro"></p>
                         </div>
                     </div>
@@ -283,7 +251,7 @@
                         <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Customer CRM & Analytics</li>
                         <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Kitchen Display System (KDS)</li>
                     </ul>
-                    <button onclick="initiateCheckout('pro','buy')" class="w-full py-4 rounded-xl bg-primary text-white font-bold hover:shadow-lg hover:scale-[1.02] transition-all inline-flex items-center justify-center gap-2">Choose Pro <span class="material-symbols-outlined text-base">arrow_forward</span></button>
+                    <button onclick="initiateCheckout('pro')" class="w-full py-4 rounded-xl bg-primary text-white font-bold hover:shadow-lg hover:scale-[1.02] transition-all inline-flex items-center justify-center gap-2">Choose Plan <span class="material-symbols-outlined text-base">arrow_forward</span></button>
                 </div>
 
                 <!-- Premium Plan -->
@@ -300,9 +268,6 @@
                                 <span class="price-amount text-5xl font-bold text-on-surface" id="price-premium">&#8377;1,200</span>
                                 <span class="text-gray-400 text-sm font-medium">/mo</span>
                             </div>
-                            <div class="mt-2 text-left">
-                                <span class="inline-flex items-center gap-1 bg-amber-500/15 text-amber-900 border border-amber-300/60 px-2.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider">⚡ Just &#8377;40 / day</span>
-                            </div>
                             <p class="text-xs text-gray-400 mt-2 italic hidden" id="billed-premium"></p>
                         </div>
                     </div>
@@ -315,7 +280,7 @@
                         <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Activity Logs & Audit Trail</li>
                         <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Priority Support</li>
                     </ul>
-                    <button onclick="initiateCheckout('premium','buy')" class="w-full py-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold transition-all inline-flex items-center justify-center gap-2">Choose Premium <span class="material-symbols-outlined text-base">arrow_forward</span></button>
+                    <button onclick="initiateCheckout('premium')" class="w-full py-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold transition-all inline-flex items-center justify-center gap-2">Choose Plan <span class="material-symbols-outlined text-base">arrow_forward</span></button>
                 </div>
             </div>
 
@@ -390,7 +355,7 @@
                     <h5 class="text-[10px] font-black uppercase tracking-[0.15em] text-slate-900 mb-5">Product</h5>
                     <ul class="space-y-3.5 text-sm">
                         <li><a class="text-slate-500 hover:text-primary transition-colors" href="/pricing">Pricing</a></li>
-                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/portal/signup">Sign Up</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/portal/signup.html">Sign Up</a></li>
                         <li><a class="text-slate-500 hover:text-primary transition-colors" href="/menu/the-golden-fork" target="_blank">Sample Menu</a></li>
                         <li><a class="text-slate-500 hover:text-primary transition-colors" href="/features">Features</a></li>
                     </ul>
@@ -629,42 +594,20 @@
 
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        function initiateCheckout(planId, intent) {
-            // intent: 'trial' (default) → 14-day free trial, or 'buy' → straight to payment.
-            intent = 'buy';
+        function initiateCheckout(planId) {
+            // Store selected plan in localStorage for the portal to pick up
+            localStorage.setItem('selectedPlan', planId);
             const currency = document.getElementById('currencySelector').value || 'INR';
-
-            // localStorage is a *fallback only* — the URL query string is the
-            // contract. Safari private mode and in-app webviews throw on
-            // setItem, which used to abort this function before the redirect
-            // ever ran: the pricing buttons simply did nothing for those users.
-            try {
-                localStorage.setItem('selectedPlan', planId);
-                localStorage.setItem('selectedCurrency', currency);
-                localStorage.setItem('selectedBillingPeriod', currentPeriod);
-                localStorage.setItem('signupIntent', intent);
-            } catch (e) { /* non-fatal — the URL carries everything */ }
-
-            try {
-                if (typeof gtag === 'function') {
-                    gtag('event', 'begin_checkout', {
-                        currency,
-                        items: [{ item_id: planId, item_name: planId, item_category: 'subscription', quantity: 1 }],
-                        billing_period: currentPeriod,
-                        checkout_intent: intent
-                    });
-                }
-            } catch (e) { /* analytics must never block the funnel */ }
-
-            // Canonical signup URL (no .html — see server.js). Params are
-            // encoded so a currency/period value can never break the query.
-            const qs = new URLSearchParams({
-                plan: planId,
-                currency: currency,
-                period: currentPeriod,
-                intent: intent
-            });
-            window.location.href = '/portal/signup?' + qs.toString();
+            localStorage.setItem('selectedCurrency', currency);
+            localStorage.setItem('selectedBillingPeriod', currentPeriod);
+            if (typeof gtag === 'function') {
+                gtag('event', 'begin_checkout', {
+                    currency,
+                    items: [{ item_id: planId, item_name: planId, item_category: 'subscription', quantity: 1 }],
+                    billing_period: currentPeriod
+                });
+            }
+            window.location.href = `/portal/signup.html?plan=${planId}&currency=${currency}&period=${currentPeriod}`;
         }
     </script>
     <script src="/js/dw-whatsapp.js?v=1785119059028" defer></script>

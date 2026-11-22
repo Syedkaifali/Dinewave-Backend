@@ -48,7 +48,6 @@
 const bcrypt = require('bcrypt');
 const { v4: uuidv4 } = require('uuid');
 const { db, logActivity, uniqueSlug } = require('../db');
-const { TRIAL_STATUS } = require('./trialConfig');
 const { getTemplateForCuisine } = require('./menuTemplates');
 const { normPeriod } = require('./pricing');
 
@@ -170,7 +169,9 @@ function validateAndNormalize(input = {}, { requirePhone = true } = {}) {
     tagline: cleanText(input.tagline, 255),
     address: cleanText(input.address, 255),
     hours: cleanText(input.hours, 120),
-    website: cleanText(input.website, 255)
+    website: cleanText(input.website, 255),
+    swiggyUrl: cleanText(input.swiggyUrl, 500),
+    zomatoUrl: cleanText(input.zomatoUrl, 500)
   };
 }
 
@@ -227,6 +228,7 @@ async function seedStarterMenu(restaurantId, cuisineType) {
           image_url: it.image_url || '',
           sort_order: iIdx,
           active: 1,
+          is_available: true,
           created_at: now
         });
         stats.items++;
@@ -305,9 +307,8 @@ async function createRestaurantAccount(input, options = {}) {
     slug,
     owner_id: userId,
 
-    // ALWAYS inactive until activation. The admin path used to hardcode
-    // `active: 1`, publishing a public menu for an unpaid account.
-    active: 0,
+    // Active immediately — trial removed.
+    active: 1,
 
     type: data.cuisineType,
     tagline: data.tagline || template.tagline || '',
@@ -320,14 +321,49 @@ async function createRestaurantAccount(input, options = {}) {
     preferred_currency: data.currency,
     brand_color: '#a62900',
     theme: template.theme || 'classic',
+    menu_type: 'digital',
 
     created_at: now,
     created_via: source
   };
   await db.collection('restaurants').doc(restId).set(restaurant);
 
-  // ── Starter menu ───────────────────────────────────────────────────────
-  const seed = await seedStarterMenu(restId, data.cuisineType);
+  // ── Starter menu / Menu Link Importer ─────────────────────────────────
+  let seed = { categories: 0, items: 0, seeded: false };
+  let menuImported = false;
+  let menuSource = null;
+
+  if (data.swiggyUrl || data.zomatoUrl) {
+    try {
+      const menuLinkImporter = require('./menuLinkImporter');
+      const importResult = await menuLinkImporter.fetchAndMergeMenuLinks({
+        swiggyUrl: data.swiggyUrl,
+        zomatoUrl: data.zomatoUrl
+      });
+
+      const categories = importResult.categories || (importResult.menuData && importResult.menuData.categories) || [];
+      if (importResult && importResult.success && categories.length > 0) {
+        await menuLinkImporter.applyMenuToRestaurant(restId, categories, { clearExisting: true });
+        let itemCount = 0;
+        categories.forEach(c => { itemCount += (c.items || []).length; });
+        seed = {
+          categories: categories.length,
+          items: itemCount,
+          seeded: true,
+          theme: 'classic',
+          tagline: ''
+        };
+        menuImported = true;
+        menuSource = importResult.source || importResult.providerSummary || (importResult.menuData && importResult.menuData.provider) || 'imported';
+      }
+    } catch (importErr) {
+      console.warn('[ONBOARDING] Menu link import fallback to cuisine template:', importErr.message);
+    }
+  }
+
+  if (!seed.seeded) {
+    seed = await seedStarterMenu(restId, data.cuisineType);
+  }
 
   // ── Owner document ─────────────────────────────────────────────────────
   const user = {
@@ -339,10 +375,10 @@ async function createRestaurantAccount(input, options = {}) {
     restaurant_id: restId,
     active: 1,
 
-    // Subscription + trial lifecycle — identical for every door.
-    subscription_status: 'inactive',
+    // Subscription active immediately — trial removed.
+    subscription_status: 'active',
     subscription_end_date: null,
-    plan: null,
+    plan: data.plan || 'pro',
     queued_plans: [],
     trial_status: null,
     trial_start_date: null,
@@ -351,7 +387,7 @@ async function createRestaurantAccount(input, options = {}) {
     autopay_enabled: false,
     reminders_sent: {},
 
-    // What they picked before signing up; drives the activation screen.
+    // What they picked before signing up.
     selected_plan: data.plan,
     selected_period: data.period,
     preferred_currency: data.currency,
@@ -390,6 +426,8 @@ async function createRestaurantAccount(input, options = {}) {
     user: { ...user, id: userId },
     restaurant: { ...restaurant, id: restId },
     seed,
+    menuImported,
+    menuSource,
     intent: data.intent
   };
 }

@@ -51,30 +51,6 @@
   };
 })();
 /* ════════════════════════════════════════
-   GLOBAL ERROR SAFETY NET
-
-   Many inline `onclick="someAsyncFn()"` handlers in index.html have no
-   .catch(). Before this, a rejected promise produced an invisible
-   "Uncaught (in promise)" in the console and the button simply appeared
-   dead to the user — the root cause of most "the activate button doesn't
-   work" reports. Surface a toast so failures are always visible, and log
-   out cleanly if the session has expired underneath us.
-════════════════════════════════════════ */
-window.addEventListener('unhandledrejection', (event) => {
-  const err = event && event.reason;
-  if (!err) return;
-  console.error('[Unhandled]', err);
-  // A dead session should bounce to login rather than spam toasts.
-  if (err.status === 401) {
-    if (typeof show === 'function') show('login');
-    return;
-  }
-  if (typeof toast === 'function') {
-    toast(err.message || 'Something went wrong. Please try again.', 'err');
-  }
-});
-
-/* ════════════════════════════════════════
    STATE
 ════════════════════════════════════════ */
 let ME = null;
@@ -186,35 +162,20 @@ async function boot() {
     ME = r.user;
     RESTAURANT = r.restaurant;
 
+    // Check if we should start in signup mode based on URL
+    if (window.location.pathname.endsWith('/signup')) {
+      if (!isSignupMode) toggleAuth();
+    }
+
     routeByRole();
   } catch (e) {
     if (e.status === 403 && e.code === 'SUBSCRIPTION_INACTIVE') {
       ME = e.data?.user || null;
       RESTAURANT = e.data?.restaurant || null;
-      // Shared trial-aware routing — see routeInactiveOwner().
-      routeInactiveOwner(ME, RESTAURANT, e.data?.trialStatus, e.data?.needsTrialStart === true);
+      showPaywall(ME, RESTAURANT);
       return;
     }
-    // Any other failure (401 not-logged-in, network error, 5xx) → login.
     show('login');
-    // Only surface a message for genuinely unexpected failures; a plain 401
-    // just means "not signed in yet", which is the normal first-visit path.
-    if (e && e.status && e.status !== 401 && e.status !== 403) {
-      console.error('[Boot] Unexpected error:', e);
-      toast('We could not reach the server. Please check your connection.', 'err');
-    }
-
-    // /portal/signup is a real, separate page (public/portal/signup.html) —
-    // the single canonical signup form. If a stale link or a Hosting rewrite
-    // lands that path on the SPA shell instead, forward to the real page
-    // rather than silently showing a sign-in box the visitor didn't ask for.
-    try {
-      const p = window.location.pathname.replace(/\/+$/, '');
-      if (p.endsWith('/signup')) {
-        window.location.replace(buildSignupUrl());
-        return;
-      }
-    } catch (_) { }
   } finally {
     // Always remove the loading screen, even if an error occurred
     loadingEl.remove();
@@ -248,11 +209,6 @@ function routeByRole() {
 
   // Update status UI
   updateStatusUI();
-
-  // Show the trial countdown banner if the owner is currently trialing.
-  if (typeof renderTrialBanner === 'function') {
-    renderTrialBanner().catch(() => {});
-  }
 }
 
 function updateStatusUI() {
@@ -317,74 +273,27 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('section[id$="-view"]').forEach(s => s.classList.add('hidden'));
 
-  // Any open mobile drawer belongs to the screen we're leaving.
-  if (typeof closeAllMenus === 'function') closeAllMenus();
-
   const el = document.getElementById('screen-' + id);
   if (el) {
     el.classList.add('active');
-  } else {
-    console.warn('[Router] Unknown screen:', id);
-  }
-  // Always start a new screen at the top — without this, switching from a
-  // long scrolled dashboard to the paywall landed the user mid-page.
-  window.scrollTo(0, 0);
-
-  // The trial banner belongs to the dashboard only; it must not linger over
-  // the login / paywall / start-trial screens.
-  if (id !== 'restaurant') {
-    const banner = document.getElementById('dw-trial-banner');
-    if (banner) banner.remove();
   }
 }
 
 /* ════════════════════════════════════════
    AUTH
-
-   The portal screen is SIGN-IN ONLY. Account creation lives exclusively at
-   /portal/signup, which is the one form that collects the full onboarding
-   context (cuisine, address, hours, plan, billing period, currency).
-
-   `isSignupMode` is retained as a permanently-false constant so any stale
-   reference elsewhere in the file (or in a cached HTML page still calling
-   `toggleAuth()`) degrades gracefully instead of throwing.
 ════════════════════════════════════════ */
-const isSignupMode = false;
+let isSignupMode = false;
 
-/**
- * Legacy shim. The portal used to toggle an inline signup form here; that
- * form is gone (see the comment in index.html). Anything still calling this
- * is redirected to the canonical signup page, preserving any plan/currency
- * selection the visitor made on the pricing page.
- */
 function toggleAuth() {
-  window.location.href = buildSignupUrl();
+  isSignupMode = !isSignupMode;
+  g('auth-title').textContent = isSignupMode ? 'Create Account' : 'Welcome back';
+  g('auth-sub').textContent = isSignupMode ? 'Get started with your instant access' : 'Sign in to your DineWaves account';
+  g('auth-btn').textContent = isSignupMode ? 'Sign Up →' : 'Sign In →';
+  g('auth-toggle-text').textContent = isSignupMode ? 'Already have an account?' : "Don't have an account?";
+  g('auth-toggle-btn').textContent = isSignupMode ? 'Sign In' : 'Create Account';
+  g('signup-fields').classList.toggle('hidden', !isSignupMode);
+  g('login-err').style.display = 'none';
 }
-
-/**
- * Build the canonical signup URL, carrying forward whatever the visitor
- * already chose (plan / billing period / currency / intent).
- *
- * Every CTA in the product resolves to this same URL shape:
- *   /portal/signup?plan=<standard|pro|premium>
- *                 &period=<monthly|quarterly|halfyearly|annual>
- *                 &currency=<INR|USD|GBP|EUR|AED|SGD>
- *                 &intent=<trial|buy>
- */
-function buildSignupUrl(overrides) {
-  const o = overrides || {};
-  const params = new URLSearchParams();
-  const plan = o.plan || safeLocal('selectedPlan');
-  const period = o.period || safeLocal('selectedBillingPeriod');
-  const currency = o.currency || safeLocal('selectedCurrency');
-  const intent = o.intent || safeLocal('signupIntent') || 'trial';
-  if (plan) params.set('plan', plan);
-  if (period) params.set('period', period);
-  if (currency) params.set('currency', currency);
-  params.set('intent', intent === 'buy' ? 'buy' : 'trial');
-  return '/portal/signup?' + params.toString();
-}
-window.buildSignupUrl = buildSignupUrl;
 
 // async function doAuth() {
 //   const email = v('l-email').trim();
@@ -445,106 +354,91 @@ window.buildSignupUrl = buildSignupUrl;
 //   }
 // }
 
-/**
- * Decide which activation screen an inactive owner belongs on.
- *
- * SINGLE SOURCE OF TRUTH for this decision — it was previously duplicated in
- * four places (boot(), doAuth() success, doAuth() catch, loadRestaurant())
- * and the four copies disagreed: two honoured `signupIntent`, one didn't, and
- * one ignored the expired/canceled states entirely. That inconsistency is
- * exactly why the same account could land on a different screen depending on
- * whether you refreshed, logged in, or arrived from signup.
- *
- * @param {object} user
- * @param {object} restaurant
- * @param {string|null} trialStatus  Server-resolved status, if provided.
- * @param {boolean} needsTrialStart  Server hint.
- */
-function routeInactiveOwner(user, restaurant, trialStatus, needsTrialStart) {
-  showPaywall(user, restaurant);
+function validatePhoneNumber(phone) {
+  if (!phone) return false;
+  const clean = phone.replace(/[\s\-\(\)]/g, '');
+  return /^\+?[0-9]{7,15}$/.test(clean);
 }
 
-/**
- * Sign in. (Account creation lives at /portal/signup — see toggleAuth().)
- */
 async function doAuth() {
   const email = v('l-email').trim();
   const pass = v('l-pass');
   const errEl = g('login-err');
-  const btn = g('auth-btn');
-  if (errEl) errEl.style.display = 'none';
-
-  const fail = (msg) => {
-    if (errEl) { errEl.style.display = 'block'; errEl.textContent = msg; }
-    else toast(msg, 'err');
-  };
-
-  if (!email || !pass) return fail('Please enter your email and password.');
-
-  // Guard against double-submit: a double-tap on a slow mobile connection
-  // used to fire the request twice.
-  if (btn && btn.disabled) return;
-  if (btn) { btn.disabled = true; btn.textContent = 'Signing in…'; }
+  errEl.style.display = 'none';
 
   try {
-    const r = await api('POST', '/api/auth/login', { email, password: pass });
+    let r;
+
+    if (isSignupMode) {
+      const name = v('l-name');
+      const restaurantName = v('l-rest-name');
+      const phone = v('l-rest-phone');
+
+      if (!name || !email || !pass || !restaurantName || !phone) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'Please fill all fields';
+        return;
+      }
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'Please enter a valid email address';
+        return;
+      }
+
+      if (!validatePhoneNumber(phone)) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'Please enter a valid phone number (7-15 digits)';
+        return;
+      }
+
+      const honeypot = g('l-honeypot') ? g('l-honeypot').value : '';
+      r = await api('POST', '/api/auth/register', { name, email, password: pass, restaurantName, phone, honeypot });
+    } else {
+      if (!email || !pass) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'Please fill all fields';
+        return;
+      }
+
+      r = await api('POST', '/api/auth/login', { email, password: pass });
+    }
 
     ME = r.user;
     RESTAURANT = r.restaurant || null;
 
     if (r.needsTrialStart || (r.subscriptionStatus && r.subscriptionStatus.needsTrialStart)) {
-      routeInactiveOwner(ME, RESTAURANT, r.trialStatus, true);
+      routeByRole();
       return;
     }
     routeByRole();
 
   } catch (e) {
-    // Login returns 403 + SUBSCRIPTION_INACTIVE when the account exists but
-    // has not been activated. Route via the shared helper so this path can
-    // never disagree with boot() / loadRestaurant().
     if (e.status === 403 && e.code === 'SUBSCRIPTION_INACTIVE') {
       ME = e.data?.user || null;
       RESTAURANT = e.data?.restaurant || null;
-      routeInactiveOwner(ME, RESTAURANT, e.data?.trialStatus, e.data?.needsTrialStart === true);
+      showPaywall(ME, RESTAURANT);
       return;
     }
-    fail(e.message || 'Authentication failed');
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = 'Sign In →'; }
+    errEl.style.display = 'block';
+    errEl.textContent = e.message || 'Authentication failed';
   }
 }
 
 function quickLogin(email, pass) {
-  const emailEl = g('l-email'), passEl = g('l-pass');
-  if (emailEl) emailEl.value = email;
-  if (passEl) passEl.value = pass;
+  g('l-email').value = email;
+  g('l-pass').value = pass;
+  if (isSignupMode) toggleAuth(); // Switch back to login for quick login
   doAuth();
 }
 
-/**
- * Sign out.
- *
- * BUG FIX: the old implementation only swapped the visible `.screen` back to
- * login. Everything else survived — the open mobile drawer, the body scroll
- * lock, the dynamically-injected #screen-paywall / #screen-start-trial nodes,
- * the trial banner, the 10s order-polling interval, and all cached ME /
- * RESTAURANT data still in memory. Users reported "I can't sign out": the
- * click appeared to do nothing because a stale injected screen was still
- * stacked on top. A full navigation guarantees a clean slate and matches
- * `logout()`, which the trial/paywall screens already call.
- */
 async function doLogout() {
-  try { await api('POST', '/api/auth/logout'); } catch (_) { }
+  await api('POST', '/api/auth/logout').catch(() => { });
   ME = null; RESTAURANT = null;
-  safeLocalRemove('pendingPayment');
-  try { sessionStorage.removeItem('dw-trial-banner-dismissed'); } catch (_) { }
-  if (typeof ordersPollingInterval !== 'undefined' && ordersPollingInterval) {
-    clearInterval(ordersPollingInterval);
-    ordersPollingInterval = null;
-  }
-  closeAllMenus();
-  setBodyScrollLock(false);
-  window.location.replace('/portal');
+  localStorage.removeItem('pendingPayment');
+  show('login');
+  toast('Signed out');
 }
 
 /* ════════════════════════════════════════
@@ -574,10 +468,9 @@ function openPaymentPrompt() {
 async function proceedToPayment() {
   const restId = v('payment-rest-id');
   if (!restId) return toast('Restaurant not found', 'err');
-  if (!ME || !ME.id) return toast('Your session expired. Please sign in again.', 'err');
 
   // Use Razorpay inline — trigger the existing payment flow
-  const plan = safeLocal('selectedPlan') || 'pro';
+  const plan = localStorage.getItem('selectedPlan') || 'pro';
   const btn = document.querySelector('#screen-payment-prompt button');
   if (btn) { btn.disabled = true; btn.textContent = 'Preparing Payment...'; }
 
@@ -611,25 +504,15 @@ async function proceedToPayment() {
           toast('Payment captured. Unlocking your account...', 'ok');
           await verifyRazorpayPayment(response);
           toast('Account unlocked. Welcome to DineWaves.', 'ok');
-          safeLocalRemove('pendingPayment');
+          localStorage.removeItem('pendingPayment');
           setTimeout(() => window.location.href = '/portal', 800);
         } catch (e) {
           toast(friendlyPaymentError(e), 'err');
-          if (btn) { btn.disabled = false; btn.textContent = '💳 Unlock Now'; }
         }
       },
       prefill: { name: ME.name, email: ME.email },
       notes: { userId: ME.id, planId: plan },
-      theme: { color: '#a62900' },
-      // BUG FIX: `rzp.on('modal.closed', ...)` is NOT a Razorpay event — the
-      // correct hook is the `modal.ondismiss` option. The old listener never
-      // fired, so closing the checkout sheet left "Preparing Payment..."
-      // disabled forever and the Unlock button appeared permanently broken.
-      modal: {
-        ondismiss: function () {
-          if (btn) { btn.disabled = false; btn.textContent = '💳 Unlock Now'; }
-        }
-      }
+      theme: { color: '#a62900' }
     });
 
     if (typeof Razorpay === 'undefined') {
@@ -637,8 +520,11 @@ async function proceedToPayment() {
     }
     const rzp = new Razorpay(options);
     rzp.on('payment.failed', function (response) {
-      const desc = (response && response.error && response.error.description) || 'Payment was declined.';
+      const desc = response?.error?.description || 'Payment was declined.';
       toast('Payment failed: ' + desc + ' Please try a different card or payment method.', 'err');
+      if (btn) { btn.disabled = false; btn.textContent = '💳 Unlock Now'; }
+    });
+    rzp.on('modal.closed', function () {
       if (btn) { btn.disabled = false; btn.textContent = '💳 Unlock Now'; }
     });
     rzp.open();
@@ -649,155 +535,81 @@ async function proceedToPayment() {
 }
 
 function skipPaymentForNow() {
-  safeLocalRemove('pendingPayment');
-  doLogout();
+  localStorage.removeItem('pendingPayment');
+  ME = null; RESTAURANT = null;
+  show('login');
+  toast('Please complete payment to access dashboard', 'err');
 }
 
 document.addEventListener('keydown', e => {
-  // Guard: #screen-login may not exist yet while the boot loader is up.
-  const login = g('screen-login');
-  if (e.key === 'Enter' && login && login.classList.contains('active')) doAuth();
+  if (e.key === 'Enter' && g('screen-login').classList.contains('active')) doAuth();
 });
 
 /* ════════════════════════════════════════
    MOBILE MENU
-
-   The drawer is only a drawer below the 768px breakpoint. Above it the
-   sidebar is a static column, so we must never toggle `open` or lock body
-   scroll on desktop.
 ════════════════════════════════════════ */
-const MOBILE_NAV_QUERY = '(max-width: 768px)';
-
-function isMobileNav() {
-  return window.matchMedia(MOBILE_NAV_QUERY).matches;
-}
-
-/** Prevent the page behind an open drawer from scrolling (iOS rubber-banding). */
-function setBodyScrollLock(locked) {
-  document.body.style.overflow = locked ? 'hidden' : '';
-}
-
-function anySidebarOpen() {
-  return !!document.querySelector('.adm-sidebar.open, .rs-sidebar.open');
-}
-
-function setSidebar(selector, open) {
-  const sidebar = document.querySelector(selector);
-  if (!sidebar) return;
-  sidebar.classList.toggle('open', open);
-  // Keep the hamburger's a11y state in sync.
-  const screen = sidebar.closest('.screen');
-  const btn = screen ? screen.querySelector('.mobile-menu-btn') : null;
-  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  setBodyScrollLock(isMobileNav() && anySidebarOpen());
-}
-
 function toggleAdminMenu() {
   const sidebar = document.querySelector('#screen-admin .adm-sidebar');
-  setSidebar('#screen-admin .adm-sidebar', !(sidebar && sidebar.classList.contains('open')));
+  if (sidebar) sidebar.classList.toggle('open');
 }
 
 function toggleRestaurantMenu() {
   const sidebar = document.querySelector('#screen-restaurant .rs-sidebar');
-  setSidebar('#screen-restaurant .rs-sidebar', !(sidebar && sidebar.classList.contains('open')));
+  if (sidebar) sidebar.classList.toggle('open');
 }
 
 function closeAdminMenu() {
-  setSidebar('#screen-admin .adm-sidebar', false);
+  const sidebar = document.querySelector('#screen-admin .adm-sidebar');
+  if (sidebar) sidebar.classList.remove('open');
 }
 
 function closeRestaurantMenu() {
-  setSidebar('#screen-restaurant .rs-sidebar', false);
+  const sidebar = document.querySelector('#screen-restaurant .rs-sidebar');
+  if (sidebar) sidebar.classList.remove('open');
 }
 
-function closeAllMenus() {
-  closeAdminMenu();
-  closeRestaurantMenu();
-}
+/* Close menu when clicking menu items */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#screen-admin .nb').forEach(btn => {
+    btn.addEventListener('click', closeAdminMenu);
+  });
+  document.querySelectorAll('#screen-restaurant .nb').forEach(btn => {
+    btn.addEventListener('click', closeRestaurantMenu);
+  });
+});
 
-/* Close the drawer after a nav item is tapped.
-   Delegated so it also covers buttons rendered after DOMContentLoaded. */
+/* Close menu when clicking outside */
 document.addEventListener('click', (e) => {
-  if (!isMobileNav()) return;
-  const nav = e.target.closest ? e.target.closest('.adm-nav .nb, .adm-sidebar-btm .nb') : null;
-  if (!nav) return;
-  // Let the nav handler run first, then slide the drawer away.
-  setTimeout(closeAllMenus, 0);
-});
+  const adminSidebar = document.querySelector('#screen-admin .adm-sidebar');
+  const restaurantSidebar = document.querySelector('#screen-restaurant .rs-sidebar');
+  const adminBtn = document.querySelector('#screen-admin .mobile-menu-btn');
+  const restaurantBtn = document.querySelector('#screen-restaurant .mobile-menu-btn');
 
-/* Close the drawer when tapping outside it.
-
-   BUG FIX: the previous version ran on every document click with no
-   "is it open?" and no "are we on mobile?" guard, and — critically — the
-   hamburger's own onclick fired BEFORE this listener during the same event.
-   The result was open→immediately-close, i.e. the sidebar looked like it
-   never opened (or flickered). We now bail out early unless a drawer is
-   actually open on a mobile viewport, and ignore clicks originating from the
-   toggle button itself. */
-document.addEventListener('click', (e) => {
-  if (!isMobileNav()) return;
-  if (!anySidebarOpen()) return;
-  if (e.target.closest && e.target.closest('.mobile-menu-btn')) return;
-  if (e.target.closest && e.target.closest('.adm-sidebar, .rs-sidebar')) return;
-  closeAllMenus();
-});
-
-/* Escape closes the drawer. */
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && anySidebarOpen()) closeAllMenus();
-});
-
-/* If the viewport grows past the breakpoint (rotation / desktop resize), drop
-   the drawer state and the scroll lock so the static sidebar renders normally. */
-window.addEventListener('resize', () => {
-  if (!isMobileNav() && anySidebarOpen()) closeAllMenus();
-  setBodyScrollLock(isMobileNav() && anySidebarOpen());
+  if (adminSidebar && adminBtn && !adminSidebar.contains(e.target) && !adminBtn.contains(e.target)) {
+    adminSidebar.classList.remove('open');
+  }
+  if (restaurantSidebar && restaurantBtn && !restaurantSidebar.contains(e.target) && !restaurantBtn.contains(e.target)) {
+    restaurantSidebar.classList.remove('open');
+  }
 });
 
 /* ════════════════════════════════════════
    ADMIN
 ════════════════════════════════════════ */
-/**
- * Load every admin panel.
- *
- * BUG FIX: this used `Promise.all`, which rejects on the FIRST failure. A
- * single failing endpoint (e.g. /api/admin/activity needing a Firestore
- * composite index) aborted the others, so the whole admin console rendered
- * blank — no stats, no restaurants, no users — with only an unhandled
- * rejection in the console. `allSettled` keeps every panel independent and
- * surfaces which one broke.
- */
 async function loadAdmin() {
-  const uname = g('adm-uname');
-  if (uname) uname.textContent = (ME && (ME.name || ME.email)) || 'Admin';
-
-  const tasks = [
-    ['stats', loadAdminStats],
-    ['restaurants', loadRestaurants],
-    ['users', loadUsers],
-    ['activity', loadActivity],
-    ['samples', loadSamplePreviews]
-  ];
-  const results = await Promise.allSettled(tasks.map(([, fn]) => fn()));
-  results.forEach((r, i) => {
-    if (r.status === 'rejected') {
-      const name = tasks[i][0];
-      console.error(`[Admin] "${name}" failed to load:`, r.reason);
-      toast(`Could not load ${name}. ${(r.reason && r.reason.message) || ''}`.trim(), 'err');
-    }
-  });
+  g('adm-uname').textContent = ME.name || ME.email;
+  await Promise.all([loadAdminStats(), loadRestaurants(), loadUsers(), loadActivity(), loadSamplePreviews()]);
 }
 
 async function loadAdminStats() {
   const s = await api('GET', '/api/admin/stats');
-  const setTxt = (id, val) => { const el = g(id); if (el) el.textContent = val; };
-  setTxt('ov-rests', s.totalRestaurants ?? 0);
-  setTxt('ov-active', s.activeRestaurants ?? 0);
-  setTxt('ov-users', s.totalUsers ?? 0);
-  setTxt('ov-earnings', `₹${Number(s.totalEarnings || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
-  setTxt('ov-items', s.totalItems ?? 0);
-  setTxt('anb-r-cnt', s.totalRestaurants ?? 0);
-  setTxt('anb-u-cnt', s.totalUsers ?? 0);
+  g('ov-rests').textContent = s.totalRestaurants;
+  g('ov-active').textContent = s.activeRestaurants;
+  g('ov-users').textContent = s.totalUsers;
+  g('ov-earnings').textContent = `₹${(s.totalEarnings || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  g('ov-items').textContent = s.totalItems;
+  g('anb-r-cnt').textContent = s.totalRestaurants;
+  g('anb-u-cnt').textContent = s.totalUsers;
 
   const rObj = await api('GET', '/api/admin/restaurants');
   const recent = (rObj.restaurants || []).slice(0, 5);
@@ -812,9 +624,7 @@ async function loadAdminStats() {
       <div class="act-time">${fmtDate(r.created_at)}</div>
     </div>`).join('') || '<p style="font-size:13px;color:var(--muted)">No restaurants yet</p>';
 
-  // `recentActivity` is absent if the activity_log query failed server-side;
-  // `.slice` on undefined threw and blanked the entire Overview tab.
-  g('ov-activity').innerHTML = (s.recentActivity || []).slice(0, 8).map(a => `
+  g('ov-activity').innerHTML = s.recentActivity.slice(0, 8).map(a => `
     <div class="act-item">
       <div class="act-dot" style="background:var(--brand)"></div>
       <div class="act-txt"><strong>${x(a.action)}</strong> ${a.user_name ? 'by ' + x(a.user_name) : ''} ${a.rest_name ? '· ' + x(a.rest_name) : ''}</div>
@@ -862,26 +672,6 @@ function formatValidityCell(status, endDateStr) {
 
 /** Small trial-status badge for the admin restaurant table. */
 function renderTrialBadge(r) {
-  const ts = r.owner_trial_status;
-  if (!ts) return '';
-  const autopay = r.owner_autopay_enabled ? ' · Autopay ON' : '';
-  if (ts === 'trialing') {
-    let daysLeft = '';
-    if (r.owner_trial_end_date) {
-      const d = Math.ceil((new Date(r.owner_trial_end_date) - new Date()) / (1000 * 60 * 60 * 24));
-      daysLeft = d > 0 ? ` · ${d}d left` : '';
-    }
-    return `<div style="margin-top:4px;"><span class="pill pill-blue" style="font-size:10px;">Trial${daysLeft}${autopay}</span></div>`;
-  }
-  if (ts === 'pending_start') {
-    return `<div style="margin-top:4px;"><span class="pill pill-gray" style="font-size:10px;">Trial not started</span></div>`;
-  }
-  if (ts === 'expired') {
-    return `<div style="margin-top:4px;"><span class="pill pill-red" style="font-size:10px;">Trial expired</span></div>`;
-  }
-  if (ts === 'canceled') {
-    return `<div style="margin-top:4px;"><span class="pill pill-red" style="font-size:10px;">Canceled</span></div>`;
-  }
   return '';
 }
 
@@ -901,28 +691,23 @@ function renderRestTable(rows) {
       planPillClass = 'pill-blue';
     }
 
-    // Trial badge (Shopify-style) for the admin overview.
-    const trialBadge = renderTrialBadge(r);
-
-    // `data-label` powers the mobile card layout (see the .tbl responsive
-    // block in styles.css) so admin tables no longer need horizontal scroll.
     return `
     <tr>
-      <td data-label="Restaurant"><div style="font-weight:700;color:var(--navy)">${x(r.name)}</div><div style="font-size:11px;color:var(--muted)">${x(r.slug)}</div></td>
-      <td data-label="Owner"><div style="font-weight:600">${x(r.owner_name || '—')}</div><div style="font-size:11px;color:var(--muted);overflow-wrap:anywhere">${x(r.owner_email || '')}</div></td>
-      <td data-label="Cuisine">${r.type ? `<span class="pill pill-blue">${x(r.type)}</span>` : '—'}</td>
-      <td data-label="Plan"><span class="pill ${planPillClass}">${planLabel}</span>${trialBadge}</td>
-      <td data-label="Validity">${formatValidityCell(r.owner_subscription_status, r.owner_subscription_end_date)}</td>
-      <td data-label="Items"><strong>${r.item_count || 0}</strong> <span style="color:var(--muted);font-size:12px">in ${r.cat_count || 0} cats</span></td>
-      <td data-label="Created">${fmtDate(r.created_at)}</td>
-      <td data-label="Status"><span class="pill ${r.active ? 'pill-green' : 'pill-red'}">${r.active ? 'Active' : 'Inactive'}</span></td>
-      <td data-label="Actions">
+      <td><div style="font-weight:700;color:var(--navy)">${x(r.name)}</div><div style="font-size:11px;color:var(--muted)">${x(r.slug)}</div></td>
+      <td><div style="font-weight:600">${x(r.owner_name || '—')}</div><div style="font-size:11px;color:var(--muted)">${x(r.owner_email || '')}</div></td>
+      <td>${r.type ? `<span class="pill pill-blue">${x(r.type)}</span>` : '—'}</td>
+      <td><span class="pill ${planPillClass}">${planLabel}</span></td>
+      <td>${formatValidityCell(r.owner_subscription_status, r.owner_subscription_end_date, r)}</td>
+      <td><strong>${r.item_count || 0}</strong> <span style="color:var(--muted);font-size:12px">in ${r.cat_count || 0} cats</span></td>
+      <td>${fmtDate(r.created_at)}</td>
+      <td><span class="pill ${r.active ? 'pill-green' : 'pill-red'}">${r.active ? 'Active' : 'Inactive'}</span></td>
+      <td>
         <div class="tbl-actions">
-          <button class="btn btn-sm btn-secondary" onclick="editRest('${xa(r.id)}')">Edit</button>
-          <button class="btn btn-sm ${r.active ? 'btn-danger' : 'btn-success'}" onclick="toggleRest('${xa(r.id)}','${xa(r.name)}')">${r.active ? 'Deactivate' : 'Activate'}</button>
-          <button class="btn btn-sm btn-secondary" onclick="notifyRemaining('${xa(r.id)}','${xa(r.name)}')">Notify</button>
-          <a class="btn btn-sm btn-secondary" href="/menu/${encodeURIComponent(r.slug || '')}" target="_blank" rel="noopener">View Menu</a>
-          <button class="btn btn-sm btn-danger" onclick="deleteRest('${xa(r.id)}','${xa(r.name)}')">Delete</button>
+          <button class="btn btn-sm btn-secondary" onclick="editRest('${r.id}')">Edit</button>
+          <button class="btn btn-sm ${r.active ? 'btn-danger' : 'btn-success'}" onclick="toggleRest('${r.id}','${x(r.name)}')">${r.active ? 'Deactivate' : 'Activate'}</button>
+          <button class="btn btn-sm btn-secondary" onclick="notifyRemaining('${r.id}','${x(r.name)}')">Notify</button>
+          <a href="/menu/${r.slug}" target="_blank"><button class="btn btn-sm btn-secondary">View Menu</button></a>
+          <button class="btn btn-sm btn-danger" onclick="deleteRest('${r.id}','${x(r.name)}')">Delete</button>
         </div>
       </td>
     </tr>`;
@@ -930,16 +715,8 @@ function renderRestTable(rows) {
 }
 
 function filterRestTable(q) {
-  const f = String(q || '').toLowerCase();
-  // `r.name` can legitimately be missing on a partially-created record; the
-  // old `r.name.toLowerCase()` threw a TypeError and killed the whole search.
-  const filtered = ALL_RESTS.filter(r =>
-    String(r.name || '').toLowerCase().includes(f) ||
-    String(r.owner_email || '').toLowerCase().includes(f) ||
-    String(r.owner_name || '').toLowerCase().includes(f) ||
-    String(r.slug || '').toLowerCase().includes(f) ||
-    String(r.type || '').toLowerCase().includes(f)
-  );
+  const f = q.toLowerCase();
+  const filtered = ALL_RESTS.filter(r => r.name.toLowerCase().includes(f) || (r.owner_email || '').toLowerCase().includes(f) || (r.type || '').toLowerCase().includes(f));
   renderRestTable(filtered);
 }
 
@@ -959,17 +736,17 @@ async function loadUsers() {
   const users = r.users || [];
   g('users-tbody').innerHTML = users.map(u => `
     <tr>
-      <td data-label="User"><div style="font-weight:700;color:var(--navy)">${x(u.name || '—')}</div><div style="font-size:11px;color:var(--muted);overflow-wrap:anywhere">${x(u.email)}</div></td>
-      <td data-label="Phone"><div style="font-size:13px;font-weight:600;color:var(--brand)">${x(u.phone || '—')}</div></td>
-      <td data-label="Role"><span class="pill ${u.role === 'super_admin' ? 'pill-red' : u.role === 'owner' ? 'pill-brand' : 'pill-gold'}">${x(u.role)}</span></td>
-      <td data-label="Restaurant">${u.restaurant_name ? `<span style="font-size:13px">${x(u.restaurant_name)}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
-      <td data-label="Last login" style="font-size:12px;color:var(--muted)">${u.last_login ? fmtDate(u.last_login) : 'Never'}</td>
-      <td data-label="Status"><span class="pill ${u.active ? 'pill-green' : 'pill-red'}">${u.active ? 'Active' : 'Inactive'}</span></td>
-      <td data-label="Actions">
+      <td><div style="font-weight:700;color:var(--navy)">${x(u.name || '—')}</div><div style="font-size:11px;color:var(--muted)">${x(u.email)}</div></td>
+      <td><div style="font-size:13px;font-weight:600;color:var(--brand)">${x(u.phone || '—')}</div></td>
+      <td><span class="pill ${u.role === 'super_admin' ? 'pill-red' : u.role === 'owner' ? 'pill-brand' : 'pill-gold'}">${u.role}</span></td>
+      <td>${u.restaurant_name ? `<span style="font-size:13px">${x(u.restaurant_name)}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
+      <td style="font-size:12px;color:var(--muted)">${u.last_login ? fmtDate(u.last_login) : 'Never'}</td>
+      <td><span class="pill ${u.active ? 'pill-green' : 'pill-red'}">${u.active ? 'Active' : 'Inactive'}</span></td>
+      <td>
         <div class="tbl-actions">
-          ${u.role !== 'super_admin' ? `<button class="btn btn-sm ${u.active ? 'btn-danger' : 'btn-success'}" onclick="toggleUser('${xa(u.id)}')">${u.active ? 'Deactivate' : 'Activate'}</button>` : ''}
-          <button class="btn btn-sm btn-secondary" onclick="openResetPw('${xa(u.id)}','${xa(u.email)}')">Reset Pw</button>
-          ${u.role !== 'super_admin' ? `<button class="btn btn-sm btn-danger" onclick="deleteUser('${xa(u.id)}','${xa(u.email)}')">Delete</button>` : ''}
+          ${u.role !== 'super_admin' ? `<button class="btn btn-sm ${u.active ? 'btn-danger' : 'btn-success'}" onclick="toggleUser('${u.id}')">${u.active ? 'Deactivate' : 'Activate'}</button>` : ''}
+          <button class="btn btn-sm btn-secondary" onclick="openResetPw('${u.id}','${x(u.email)}')">Reset Pw</button>
+          ${u.role !== 'super_admin' ? `<button class="btn btn-sm btn-danger" onclick="deleteUser('${u.id}','${x(u.email)}')">Delete</button>` : ''}
         </div>
       </td>
     </tr>`).join('') || `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--muted)">No users found</td></tr>`;
@@ -977,17 +754,14 @@ async function loadUsers() {
 
 async function loadActivity() {
   const rows = await api('GET', '/api/admin/activity');
-  // The endpoint returns a bare array; guard anyway so a shape change can't
-  // throw "rows.map is not a function" and blank the whole admin screen.
-  const list = Array.isArray(rows) ? rows : (rows && rows.activity) || [];
-  g('activity-tbody').innerHTML = list.map(a => `
+  g('activity-tbody').innerHTML = rows.map(a => `
     <tr>
-      <td data-label="When" style="font-size:12px;white-space:nowrap">${fmtDateFull(a.created_at)}</td>
-      <td data-label="User"><div style="font-size:13px;font-weight:600">${x(a.user_name || 'System')}</div><div style="font-size:11px;color:var(--muted);overflow-wrap:anywhere">${x(a.email || '')}</div></td>
-      <td data-label="Restaurant" style="font-size:12px;color:var(--mid)">${x(a.rest_name || '—')}</td>
-      <td data-label="Action"><span class="pill pill-gray" style="font-size:10px">${x(a.action)}</span></td>
-      <td data-label="Details" style="font-size:12px;color:var(--mid);max-width:220px;overflow-wrap:anywhere">${x(a.details || '')}</td>
-      <td data-label="IP" style="font-size:11px;color:var(--muted)">${x(a.ip || '—')}</td>
+      <td style="font-size:12px;white-space:nowrap">${fmtDateFull(a.created_at)}</td>
+      <td><div style="font-size:13px;font-weight:600">${x(a.user_name || 'System')}</div><div style="font-size:11px;color:var(--muted)">${x(a.email || '')}</div></td>
+      <td style="font-size:12px;color:var(--mid)">${x(a.rest_name || '—')}</td>
+      <td><span class="pill pill-gray" style="font-size:10px">${x(a.action)}</span></td>
+      <td style="font-size:12px;color:var(--mid);max-width:160px;overflow:hidden;text-overflow:ellipsis">${x(a.details || '')}</td>
+      <td style="font-size:11px;color:var(--muted)">${x(a.ip || '—')}</td>
     </tr>`).join('') || `<tr><td colspan="6" style="text-align:center;padding:32px;color:var(--muted)">No activity</td></tr>`;
 }
 
@@ -1011,11 +785,11 @@ function renderSamplePreviews() {
     const expired = Date.parse(sample.expires_at) <= Date.now();
     const active = sample.active === true && !expired;
     return `<tr>
-      <td data-label="Prospect"><strong>${x(sample.restaurant_name)}</strong><div style="font-size:11px;color:var(--muted)">${x(sample.tagline || 'No tagline')}</div></td>
-      <td data-label="Design"><span class="pill pill-blue">${x(sample.venue)}</span><div style="font-size:11px;color:var(--muted);margin-top:4px">${x(sample.theme)}</div></td>
-      <td data-label="Expiry">${fmtDate(sample.expires_at)}</td>
-      <td data-label="Status"><span class="pill ${active ? 'pill-green' : 'pill-red'}">${expired ? 'Expired' : active ? 'Active' : 'Disabled'}</span></td>
-      <td data-label="Actions"><div class="tbl-actions"><button class="btn btn-sm btn-secondary" onclick="editSamplePreview('${xa(sample.token)}')">Edit</button><button class="btn btn-sm btn-secondary" onclick="copySampleLink('${xa(sample.token)}')">Copy</button><a class="btn btn-sm btn-secondary" href="${x(sample.url)}" target="_blank" rel="noopener">Open</a><button class="btn btn-sm ${active ? 'btn-danger' : 'btn-success'}" onclick="toggleSamplePreview('${xa(sample.token)}',${active ? 'false' : 'true'})">${active ? 'Disable' : 'Enable'}</button></div></td>
+      <td><strong>${x(sample.restaurant_name)}</strong><div style="font-size:11px;color:var(--muted)">${x(sample.tagline || 'No tagline')}</div></td>
+      <td><span class="pill pill-blue">${x(sample.venue)}</span><div style="font-size:11px;color:var(--muted);margin-top:4px">${x(sample.theme)}</div></td>
+      <td>${fmtDate(sample.expires_at)}</td>
+      <td><span class="pill ${active ? 'pill-green' : 'pill-red'}">${expired ? 'Expired' : active ? 'Active' : 'Disabled'}</span></td>
+      <td><div class="tbl-actions"><button class="btn btn-sm btn-secondary" onclick="editSamplePreview('${sample.token}')">Edit</button><button class="btn btn-sm btn-secondary" onclick="copySampleLink('${sample.token}')">Copy</button><a class="btn btn-sm btn-secondary" href="${x(sample.url)}" target="_blank" rel="noopener">Open</a><button class="btn btn-sm ${active ? 'btn-danger' : 'btn-success'}" onclick="toggleSamplePreview('${sample.token}',${active ? 'false' : 'true'})">${active ? 'Disable' : 'Enable'}</button></div></td>
     </tr>`;
   }).join('') || '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--muted)">No outreach samples yet.</td></tr>';
 }
@@ -1035,6 +809,10 @@ function resetSampleForm() {
   g('sample-form-title').textContent = 'Create 7-day sample';
   g('sample-save-btn').textContent = 'Create sample';
   g('sample-expiry-wrap').style.display = 'none';
+  ['sample-zomato-url', 'sample-swiggy-url'].forEach(id => { const e = g(id); if (e) e.value = ''; });
+  ['sample-zomato-badge', 'sample-swiggy-badge', 'sample-zomato-feedback', 'sample-swiggy-feedback'].forEach(id => {
+    const e = g(id); if (e) { e.style.display = 'none'; e.textContent = ''; }
+  });
 }
 
 function editSamplePreview(token) {
@@ -1046,6 +824,11 @@ function editSamplePreview(token) {
   g('sample-theme').value = sample.theme || 'classic';
   g('sample-color').value = sample.brand_color || '#a62900';
   g('sample-tagline').value = sample.tagline || '';
+  if (g('sample-zomato-url')) g('sample-zomato-url').value = sample.zomato_url || sample.zomatoUrl || '';
+  if (g('sample-swiggy-url')) g('sample-swiggy-url').value = sample.swiggy_url || sample.swiggyUrl || '';
+  ['sample-zomato-badge', 'sample-swiggy-badge', 'sample-zomato-feedback', 'sample-swiggy-feedback'].forEach(id => {
+    const e = g(id); if (e) { e.style.display = 'none'; e.textContent = ''; }
+  });
   g('sample-expiry').value = toSampleDateInput(sample.expires_at);
   g('sample-expiry-wrap').style.display = 'flex';
   g('sample-form-title').textContent = 'Edit outreach sample';
@@ -1056,7 +839,18 @@ function editSamplePreview(token) {
 async function saveSamplePreview(event) {
   event.preventDefault();
   const token = g('sample-token').value;
-  const payload = { restaurantName: g('sample-name').value.trim(), venue: g('sample-venue').value, theme: g('sample-theme').value, brandColor: g('sample-color').value, tagline: g('sample-tagline').value.trim() };
+  const zomatoUrl = v('sample-zomato-url');
+  const swiggyUrl = v('sample-swiggy-url');
+  const payload = {
+    restaurantName: g('sample-name').value.trim(),
+    venue: g('sample-venue').value,
+    theme: g('sample-theme').value,
+    brandColor: g('sample-color').value,
+    tagline: g('sample-tagline').value.trim()
+  };
+  if (zomatoUrl) payload.zomatoUrl = zomatoUrl;
+  if (swiggyUrl) payload.swiggyUrl = swiggyUrl;
+
   if (token && g('sample-expiry').value) payload.expiresAt = new Date(g('sample-expiry').value).toISOString();
   try {
     const response = await api(token ? 'PATCH' : 'POST', token ? `/api/sample-previews/${token}` : '/api/sample-previews', payload);
@@ -1090,38 +884,20 @@ function copySampleLink(token) {
 }
 
 function admSec(id, btn) {
-  const section = g('asec-' + id);
-  if (!section) { console.warn('[Admin] unknown section:', id); return; }
   document.querySelectorAll('.adm-section').forEach(s => s.classList.remove('active'));
-  section.classList.add('active');
-  // BUG FIX: `document.querySelectorAll('.nb')` matched the nav buttons in
-  // BOTH the admin and the restaurant sidebars, so switching an admin tab
-  // also wiped the highlighted item in the restaurant sidebar (and vice
-  // versa). Scope the reset to this screen's own sidebar.
-  if (btn) {
-    document.querySelectorAll('#screen-admin .nb').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
+  g('asec-' + id).classList.add('active');
+  if (btn) { document.querySelectorAll('.nb').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
   const T = { overview: 'Overview', restaurants: 'Restaurants', samples: 'Sample Studio', users: 'Users', activity: 'Activity Log', rbac: 'RBAC Policy' };
-  const bc = g('adm-bc');
-  if (bc) bc.textContent = T[id] || id;
-  // Start each tab at the top instead of inheriting the previous scroll.
-  const body = document.querySelector('#screen-admin .adm-body');
-  if (body) body.scrollTop = 0;
-  if (id === 'samples') loadSamplePreviews().catch(e => toast(e.message || 'Could not load samples', 'err'));
+  g('adm-bc').textContent = T[id] || id;
+  if (id === 'samples') loadSamplePreviews();
 }
 
 /* Admin CRUD */
-// These rules mirror utils/onboardingService.js so the admin form and the
-// self-serve signup form accept exactly the same input. They previously
-// disagreed: the admin form allowed a 6-character password that the server
-// (8-char minimum) then rejected, and its `name` regex rejected perfectly
-// valid restaurant names containing accents or non-Latin scripts.
 const VALIDATION = {
-  name: { regex: /^[^\u0000-\u001F]{2,100}$/, msg: 'Name must be 2–100 characters' },
+  name: { regex: /^[a-zA-Z0-9\s\-&.':,()\/]{2,100}$/, msg: 'Name 2-100 chars (letters, numbers, - & . , () /)' },
   email: { regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/, msg: 'Valid email required' },
-  password: { regex: /^.{8,}$/, msg: 'Password must be at least 8 characters' },
-  phone: { regex: /^\+?[0-9\s\-().]{7,20}$/, msg: 'Valid phone number (7–15 digits)' },
+  password: { regex: /^.{6,}$/, msg: 'Password must be 6+ chars' },
+  phone: { regex: /^[0-9\s\+\-\(\)\.]{7,}$/, msg: 'Valid phone number' },
   price: { regex: /^\d+(\.\d{1,2})?$/, msg: 'Valid price (e.g., 199 or 199.99)' }
 };
 
@@ -1133,142 +909,81 @@ function validateField(value, type) {
   return null;
 }
 
-/**
- * Admin-assisted onboarding (door 4).
- *
- * Hits POST /api/admin/restaurants, which now delegates to the SAME
- * utils/onboardingService.createRestaurantAccount() as self-serve signup —
- * so the resulting account is identical in every field. The owner is created
- * in `pending_start`, the restaurant stays offline until they activate, and
- * they receive the same welcome email.
- */
 async function createRestaurant() {
   const name = v('nr-name'), type = v('nr-type'), tagline = v('nr-tagline'), address = v('nr-address'), phone = v('nr-phone');
   const ownerName = v('nr-oname'), ownerEmail = v('nr-oemail'), ownerPassword = v('nr-opass');
   const template = v('nr-template');
+  const zomatoUrl = v('nr-zomato-url');
+  const swiggyUrl = v('nr-swiggy-url');
   const errEl = g('nr-err');
-  const btn = document.querySelector('#modal-add-rest .btn-primary');
-  if (errEl) errEl.classList.add('hidden');
-
-  const showErr = (msg) => {
-    if (errEl) { errEl.classList.remove('hidden'); errEl.textContent = msg; }
-    else toast(msg, 'err');
-  };
+  errEl.classList.add('hidden');
 
   let err = validateField(name, 'name');
   if (!err && !type) err = 'Cuisine type required';
   if (!err && phone) err = validateField(phone, 'phone');
   if (!err) err = ownerEmail ? validateField(ownerEmail, 'email') : 'Owner email required';
   if (!err) err = ownerPassword ? validateField(ownerPassword, 'password') : 'Owner password required';
-  if (err) return showErr(err);
 
-  // Guard against a double-click creating two restaurants.
-  if (btn && btn.disabled) return;
-  if (btn) { btn.disabled = true; btn.textContent = 'Creating…'; }
+  if (err) {
+    errEl.classList.remove('hidden');
+    errEl.textContent = err;
+    return;
+  }
 
   try {
-    await api('POST', '/api/admin/restaurants', {
-      name,
-      type,
-      tagline,
-      address,
-      phone,
-      owner_name: ownerName,
-      owner_email: ownerEmail,
-      owner_password: ownerPassword,
-      // `type` (cuisine) drives the starter menu; `template` remains supported
-      // as an explicit override from the legacy dropdown.
-      template,
-      // Same canonical defaults the self-serve flow uses, so an
-      // admin-created owner sees the identical activation screen.
-      plan: 'pro',
-      period: 'annual',
-      currency: 'INR',
-      intent: 'trial'
-    });
+    const postData = {
+      name: name.trim(),
+      type: type.trim(),
+      tagline: tagline.trim(),
+      address: address.trim(),
+      phone: phone.trim(),
+      owner_name: ownerName.trim(),
+      owner_email: ownerEmail.trim(),
+      owner_password: ownerPassword.trim(),
+      template: template.trim()
+    };
+    if (zomatoUrl) postData.zomatoUrl = zomatoUrl;
+    if (swiggyUrl) postData.swiggyUrl = swiggyUrl;
+
+    await api('POST', '/api/admin/restaurants', postData);
     closeModal('modal-add-rest');
-    toast('Restaurant created. The owner has been emailed to activate.', 'ok');
-    await loadAdmin();
-    ['nr-name', 'nr-type', 'nr-template', 'nr-tagline', 'nr-address', 'nr-phone', 'nr-oname', 'nr-oemail', 'nr-opass']
-      .forEach(id => { const e = g(id); if (e) e.value = ''; });
+    toast('Restaurant created successfully!', 'ok');
+    loadAdmin();
+    resetAddRestaurantModal();
   } catch (e) {
-    showErr(e.message || 'Error creating restaurant');
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = 'Create Restaurant'; }
+    errEl.classList.remove('hidden');
+    errEl.textContent = e.message || 'Error creating restaurant';
+    return;
   }
 }
 
-/**
- * Open the admin "Edit Restaurant" modal.
- *
- * BUG FIX: this filled in the modal's fields and then called
- * `show('restaurant'); loadRestaurant();` — which navigated the SUPER ADMIN
- * into the *restaurant owner dashboard* instead of opening the modal. Since
- * an admin has no `RESTAURANT` of their own, loadRestaurant() then bailed
- * out and the admin was stranded on an empty dashboard with no way back
- * except a page reload. The Edit button was, effectively, a trap.
- */
 function editRest(id) {
-  const r = ALL_RESTS.find(row => row.id === id);
-  if (!r) return toast('Restaurant not found. Try refreshing.', 'err');
-  const set = (elId, val) => { const el = g(elId); if (el) el.value = val || ''; };
-  set('er-id', r.id);
-  set('er-name', r.name);
-  set('er-type', r.type);
-  set('er-tagline', r.tagline);
-  set('er-address', r.address);
-  set('er-phone', r.phone);
-  set('er-hours', r.hours);
-  set('er-website', r.website);
-  openModal('modal-edit-rest');
+  const r = ALL_RESTS.find(r => r.id === id);
+  if (!r) return;
+  g('er-id').value = r.id; g('er-name').value = r.name || ''; g('er-type').value = r.type || '';
+  g('er-tagline').value = r.tagline || ''; g('er-address').value = r.address || '';
+  g('er-phone').value = r.phone || ''; g('er-hours').value = r.hours || ''; g('er-website').value = r.website || '';
+  show('restaurant');
+  loadRestaurant();
 }
 
 async function saveRestaurant() {
   const id = v('er-id');
-  if (!id) return toast('Nothing to save.', 'err');
-  const name = v('er-name');
-  if (!name) return toast('Restaurant name is required.', 'err');
-  const data = {
-    name, type: v('er-type'), tagline: v('er-tagline'), address: v('er-address'),
-    phone: v('er-phone'), hours: v('er-hours'), website: v('er-website')
-  };
-  try {
-    await api('PUT', '/api/admin/restaurants/' + encodeURIComponent(id), data);
-    closeModal('modal-edit-rest');
-    toast('Saved', 'ok');
-    // BUG FIX: only `loadRestaurants()` ran, so the Overview cards and the
-    // sidebar counters kept showing the old name until a full reload.
-    loadAdmin();
-  } catch (e) {
-    // BUG FIX: no try/catch at all — a failed save silently closed nothing
-    // and showed no error, so the admin believed the edit had been applied.
-    toast(e.message || 'Could not save changes', 'err');
-  }
+  const data = { name: v('er-name'), type: v('er-type'), tagline: v('er-tagline'), address: v('er-address'), phone: v('er-phone'), hours: v('er-hours'), website: v('er-website'), color: '#C8411A', style: 'classic', currency: '₹' };
+  await api('PUT', '/api/admin/restaurants/' + id, data);
+  closeModal('modal-edit-rest'); toast('Saved', 'ok'); loadRestaurants();
 }
 
 async function toggleRest(id, name) {
-  const isActivating = !(ALL_RESTS.find(r => r.id === id) || {}).active;
-  if (!confirm(`${isActivating ? 'Activate' : 'Deactivate'} "${name}"?${isActivating ? '' : '\n\nTheir public QR menu will go offline immediately.'}`)) return;
-  try {
-    const r = await api('PATCH', '/api/admin/restaurants/' + encodeURIComponent(id) + '/status');
-    toast(`Restaurant ${r.active ? 'activated' : 'deactivated'}`, 'ok');
-    await loadAdmin();
-  } catch (e) {
-    // BUG FIX: unhandled rejection — the Activate/Deactivate button appeared
-    // to do nothing at all when the request failed (403/404/500).
-    toast(e.message || 'Could not change status', 'err');
-  }
+  if (!confirm(`Toggle status for "${name}"?`)) return;
+  const r = await api('PATCH', '/api/admin/restaurants/' + id + '/status');
+  toast(`Restaurant ${r.active ? 'activated' : 'deactivated'}`, 'ok'); loadAdmin();
 }
 
 async function deleteRest(id, name) {
   if (!confirm(`Delete "${name}" and ALL its data? This cannot be undone.`)) return;
-  try {
-    await api('DELETE', '/api/admin/restaurants/' + encodeURIComponent(id));
-    toast('Restaurant deleted', 'ok');
-    await loadAdmin();
-  } catch (e) {
-    toast(e.message || 'Could not delete restaurant', 'err');
-  }
+  await api('DELETE', '/api/admin/restaurants/' + id);
+  toast('Restaurant deleted'); loadAdmin();
 }
 
 async function createUser() {
@@ -1284,56 +999,25 @@ async function createUser() {
   }
 }
 
-// Every one of these previously had NO try/catch. Any 4xx/5xx produced an
-// unhandled promise rejection: the button did nothing, showed nothing, and
-// left the admin unable to tell whether the action had worked.
 async function toggleUser(id) {
-  try {
-    await api('PATCH', '/api/admin/users/' + encodeURIComponent(id) + '/status');
-    toast('User status updated', 'ok');
-    await loadUsers();
-  } catch (e) {
-    toast(e.message || 'Could not update user status', 'err');
-  }
+  await api('PATCH', '/api/admin/users/' + id + '/status');
+  toast('User status updated', 'ok'); loadUsers();
 }
 
 async function deleteUser(id, email) {
-  if (!confirm(`Delete user "${email}"? This cannot be undone.`)) return;
-  try {
-    await api('DELETE', '/api/admin/users/' + encodeURIComponent(id));
-    toast('User deleted', 'ok');
-    await loadUsers();
-  } catch (e) {
-    toast(e.message || 'Could not delete user', 'err');
-  }
+  if (!confirm(`Delete user "${email}"?`)) return;
+  await api('DELETE', '/api/admin/users/' + id);
+  toast('User deleted'); loadUsers();
 }
 
 function openResetPw(uid, email) {
-  const idEl = g('rp-uid'), emailEl = g('rp-email'), passEl = g('rp-pass');
-  if (idEl) idEl.value = uid;
-  if (emailEl) emailEl.textContent = email;
-  if (passEl) passEl.value = '';
+  g('rp-uid').value = uid; g('rp-email').textContent = email; g('rp-pass').value = '';
   openModal('modal-reset-pw');
 }
-
 async function resetUserPw() {
   const uid = v('rp-uid'), password = v('rp-pass');
-  if (!uid) return toast('No user selected', 'err');
-  // BUG FIX: the client sent whatever was typed, including an empty string.
-  // The server rejects <8 chars, but the rejection was an unhandled promise
-  // rejection here — the modal just sat there with no feedback.
-  if (password.length < 8) {
-    return toast('Password must be at least 8 characters', 'err');
-  }
-  try {
-    await api('PATCH', '/api/admin/users/' + encodeURIComponent(uid) + '/password', { password });
-    closeModal('modal-reset-pw');
-    toast('Password reset', 'ok');
-    const passEl = g('rp-pass');
-    if (passEl) passEl.value = ''; // don't leave the password in the DOM
-  } catch (e) {
-    toast(e.message || 'Could not reset password', 'err');
-  }
+  await api('PATCH', '/api/admin/users/' + uid + '/password', { password });
+  closeModal('modal-reset-pw'); toast('Password reset', 'ok');
 }
 
 function toggleRestaurantField() {
@@ -1380,20 +1064,10 @@ function playKdsNotificationSound() {
 }
 
 async function loadRestaurant() {
-  if (!ME) { show('login'); return; }
-
-  // Client-side guard (defence in depth — the server gate is authoritative).
-  //
-  // BUG FIX: this used to jump straight to showPaywall() for ANY non-paid
-  // status. That is wrong for two real states:
-  //   • trial_status === 'pending_start'      → belongs on the Start-Trial screen
-  //   • trial_status === 'expired'/'canceled' → belongs on the Trial-Ended screen
-  // Sending those users to the renewal paywall is exactly the "activation page
-  // breaks for existing accounts" report. Route by trial state instead.
+  // If subscription is inactive, show paywall — never load the dashboard
   if (normRole(ME.role) === 'owner' && !clientSubscriptionPaid(ME.subscription_status)) {
-    console.warn('[Access] Dashboard blocked: subscription not active.');
-    // Shared trial-aware routing — see routeInactiveOwner().
-    routeInactiveOwner(ME, RESTAURANT, ME.trial_status, false);
+    console.warn('[Security] Dashboard blocked: Payment required.');
+    showPaywall(ME, RESTAURANT);
     return;
   }
 
@@ -1430,22 +1104,11 @@ function rsSec(id, btn) {
     ordersPollingInterval = null;
   }
 
-  const section = g('rssec-' + id);
-  if (!section) { console.warn('[Dashboard] unknown section:', id); return; }
   document.querySelectorAll('.rs-section').forEach(s => s.classList.remove('active'));
-  section.classList.add('active');
-  // See admSec() — scope the active-state reset to this screen's sidebar.
-  if (btn) {
-    document.querySelectorAll('#screen-restaurant .nb').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-  // 'billing' was missing from the label map, so the breadcrumb showed the
-  // raw id ("billing") instead of a human label.
-  const T = { overview: 'Overview', orders: 'Incoming Orders', 'order-history': 'Order History', menu: 'Edit Menu', info: 'Restaurant Info', qr: 'QR Code', team: 'Team Management', billing: 'Billing & Plan', settings: 'Settings', customers: 'Customers CRM' };
-  const bc = g('rs-bc');
-  if (bc) bc.textContent = T[id] || id;
-  const body = document.querySelector('#screen-restaurant .rs-body');
-  if (body) body.scrollTop = 0;
+  g('rssec-' + id).classList.add('active');
+  if (btn) { document.querySelectorAll('.nb').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  const T = { overview: 'Overview', orders: 'Incoming Orders', 'order-history': 'Order History', menu: 'Edit Menu', info: 'Restaurant Info', qr: 'QR Code', team: 'Team Management', settings: 'Settings', customers: 'Customers CRM' };
+  g('rs-bc').textContent = T[id] || id;
   if (id === 'orders') {
     loadActiveOrders();
     ordersPollingInterval = setInterval(loadActiveOrders, 10000);
@@ -2179,7 +1842,7 @@ function renderPlanDescriptions() {
   
   if (v === 'standard') {
     html = `<strong style="color: var(--brand); font-weight: 700;">Standard Plan Features:</strong><ul style="margin: 8px 0 0 16px; padding: 0;">
-      <li>Up to 100 Menu Items</li>
+      <li>Up to 50 Menu Items</li>
       <li>Standard Digital QR Code</li>
       <li>Basic Theme Customization</li>
       <li>Standard Email Support</li>
@@ -2379,6 +2042,124 @@ window.confirmTemplateImport = async function(templateKey) {
   }
 };
 
+/* ── Menu Link Importer POC (Swiggy / Zomato) ── */
+let currentPortalExtractedMenu = null;
+
+window.openLinkImportModal = function() {
+  currentPortalExtractedMenu = null;
+  const pStatus = g('p-import-status');
+  if (pStatus) pStatus.innerHTML = '';
+  const pPrev = g('p-import-preview');
+  if (pPrev) pPrev.classList.add('hidden');
+  openModal('modal-import-link');
+};
+
+window.portalSetSampleLink = function(url) {
+  const inUrl = g('p-import-url');
+  if (inUrl) inUrl.value = url;
+};
+
+window.portalFetchMenuLink = async function() {
+  const inUrl = g('p-import-url');
+  const url = inUrl ? inUrl.value.trim() : '';
+  const pStatus = g('p-import-status');
+  const pPrev = g('p-import-preview');
+  const btn = g('btn-portal-fetch-link');
+  const btnText = g('btn-portal-fetch-text');
+
+  if (!url) {
+    if (pStatus) pStatus.innerHTML = '<div style="color:var(--danger);font-size:12px;margin-bottom:8px;">Please provide a Swiggy or Zomato link.</div>';
+    return;
+  }
+
+  if (pStatus) pStatus.innerHTML = '';
+  if (btn) btn.disabled = true;
+  if (btnText) btnText.textContent = 'Extracting menu...';
+
+  try {
+    const res = await api('POST', `/api/restaurants/${RESTAURANT.id}/import-menu-link/fetch`, { url });
+    if (!res || !res.success) {
+      let errMsg = res?.error || 'Failed to fetch menu from link.';
+      if (res?.suggestion) errMsg += `<br><small style="color:var(--muted)">${res.suggestion}</small>`;
+      if (pStatus) pStatus.innerHTML = `<div style="color:var(--danger);font-size:12px;margin-bottom:12px;background:#fee2e2;padding:8px 10px;border-radius:6px;">${errMsg}</div>`;
+      return;
+    }
+
+    currentPortalExtractedMenu = res;
+    if (pPrev) pPrev.classList.remove('hidden');
+    const nameEl = g('p-prev-name');
+    if (nameEl) nameEl.textContent = res.restaurant?.name || 'Extracted Restaurant Menu';
+    const provEl = g('p-prev-provider');
+    if (provEl) provEl.textContent = res.provider || 'LINK';
+    const catsEl = g('p-prev-cats');
+    if (catsEl) catsEl.textContent = res.categoriesCount || res.categories.length;
+    const itemsEl = g('p-prev-items');
+    if (itemsEl) itemsEl.textContent = res.itemsCount || 0;
+
+    portalRecalcPrices();
+  } catch (err) {
+    if (pStatus) pStatus.innerHTML = `<div style="color:var(--danger);font-size:12px;margin-bottom:8px;">${x(err.message)}</div>`;
+  } finally {
+    if (btn) btn.disabled = false;
+    if (btnText) btnText.textContent = 'Fetch & Preview Menu';
+  }
+};
+
+window.portalRecalcPrices = function() {
+  if (!currentPortalExtractedMenu) return;
+  const listEl = g('p-prev-list');
+  if (!listEl) return;
+
+  const discEl = g('p-prev-discount');
+  const multiplier = discEl ? parseFloat(discEl.value) || 1.0 : 1.0;
+
+  listEl.innerHTML = currentPortalExtractedMenu.categories.map(cat => {
+    const dishes = cat.items.map(it => {
+      const adjPrice = Math.max(1, Math.round(it.price * multiplier));
+      const badge = it.badge ? ` <span style="background:#fef3c7;color:#b45309;padding:1px 4px;border-radius:3px;font-size:9.5px;">${x(it.badge)}</span>` : '';
+      const dot = it.dietary_type === 'veg' ? '🟢' : (it.dietary_type === 'non_veg' ? '🔴' : '⚪');
+      const img = it.image_url ? `<img src="${x(it.image_url)}" referrerpolicy="no-referrer" style="width:32px;height:32px;border-radius:6px;object-fit:cover;margin-right:6px;flex-shrink:0;" onerror="this.style.display='none'">` : '';
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f0ede6;"><span style="display:flex;align-items:center;">${img}${dot} ${x(it.name)}${badge}</span><strong style="color:var(--navy);flex-shrink:0;">₹${adjPrice}</strong></div>`;
+    }).join('');
+
+    return `<div style="margin-bottom:10px;"><strong style="color:var(--brand);font-size:12.5px;">📂 ${x(cat.name)} (${cat.items.length})</strong><div style="margin-top:4px;">${dishes}</div></div>`;
+  }).join('');
+};
+
+window.portalApplyMenuLink = async function() {
+  if (!currentPortalExtractedMenu) return;
+  const discEl = g('p-prev-discount');
+  const priceMultiplier = discEl ? parseFloat(discEl.value) || 1.0 : 1.0;
+  const clearEl = g('p-prev-clear');
+  const clearExisting = clearEl ? clearEl.value === 'true' : true;
+
+  const btn = g('btn-portal-apply-link');
+  const btnText = g('btn-portal-apply-text');
+  if (btn) btn.disabled = true;
+  if (btnText) btnText.textContent = 'Saving to database...';
+
+  try {
+    const res = await api('POST', `/api/restaurants/${RESTAURANT.id}/import-menu-link/apply`, {
+      menu: currentPortalExtractedMenu,
+      clearExisting,
+      priceMultiplier
+    });
+
+    if (res && res.success) {
+      toast(`Imported ${res.categoriesCount} categories and ${res.itemsCount} dishes! 🎉`, 'ok');
+      closeModal('modal-import-link');
+      loadMenu();
+    } else {
+      throw new Error(res?.error || 'Failed to save imported menu');
+    }
+  } catch (err) {
+    toast(err.message || 'Import failed', 'err');
+  } finally {
+    if (btn) btn.disabled = false;
+    if (btnText) btnText.textContent = '✓ Confirm & Import Menu';
+  }
+};
+
 function buildCatEl(cat) {
   const el = document.createElement('div');
   el.className = 'mec'; el.dataset.cid = cat.id;
@@ -2408,7 +2189,7 @@ function buildItemHTML(catId, item) {
     ['egg', 'Contains Egg']
   ].map(([value, label]) => `<option value="${value}" ${dietaryType === value ? 'selected' : ''}>${label}</option>`).join('');
   const imgHtml = item.image_url ? 
-    `<img src="${x(item.image_url)}" class="mec-item-thumb">` : 
+    `<img src="${x(item.image_url)}" referrerpolicy="no-referrer" class="mec-item-thumb">` : 
     `<span class="mec-item-thumb-placeholder">📷</span>`;
 
   return `<div class="mec-item" data-iid="${item.id}">
@@ -2422,7 +2203,7 @@ function buildItemHTML(catId, item) {
         <select class="iis ii-badge" onchange="updateItem('${catId}','${item.id}','badge',this.value)">${opts}</select>
         <select class="iis ii-dietary" aria-label="Dietary type" onchange="updateItem('${catId}','${item.id}','dietary_type',this.value)">${dietaryOpts}</select>
       </div>
-      <div class="mec-r2" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; align-items:center;">
+      <div class="mec-r2" style="display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 8px; align-items:center;">
         <input class="ii" value="${x(item.description || '')}" placeholder="Description (optional)" onchange="updateItem('${catId}','${item.id}','description',this.value)">
         <input class="ii ii-img-url" value="${x(item.image_url || '')}" placeholder="Image URL (optional)" oninput="updateItemPreview('${item.id}', this.value)" onchange="updateItem('${catId}','${item.id}','image_url',this.value)">
         <label style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--mid);white-space:nowrap"><input type="checkbox" ${item.is_available !== false ? 'checked' : ''} onchange="updateItem('${catId}','${item.id}','is_available',this.checked)"> Available</label>
@@ -3227,44 +3008,45 @@ function confirmTimePickerSelection() {
 /* ════════════════════════════════════════
    MODALS
 ════════════════════════════════════════ */
+let linkValidationTimers = {};
+if (typeof window !== 'undefined') window.linkValidationTimers = linkValidationTimers;
+
+function resetAddRestaurantModal() {
+  const fields = ['nr-name', 'nr-type', 'nr-template', 'nr-tagline', 'nr-address', 'nr-phone', 'nr-oname', 'nr-oemail', 'nr-opass', 'nr-zomato-url', 'nr-swiggy-url'];
+  fields.forEach(id => { const e = g(id); if (e) e.value = ''; });
+  ['nr-zomato-badge', 'nr-swiggy-badge', 'nr-zomato-feedback', 'nr-swiggy-feedback'].forEach(id => {
+    const e = g(id); if (e) { e.style.display = 'none'; e.textContent = ''; }
+  });
+  const err = g('nr-err');
+  if (err) { err.textContent = ''; err.classList.add('hidden'); }
+  if (typeof linkValidationTimers !== 'undefined') {
+    clearTimeout(linkValidationTimers['nr-zomato-url']);
+    clearTimeout(linkValidationTimers['nr-swiggy-url']);
+  }
+}
+if (typeof window !== 'undefined') window.resetAddRestaurantModal = resetAddRestaurantModal;
+
 function openModal(id) {
   const el = g(id);
-  if (!el) { console.warn('[Modal] missing:', id); return; }
-  el.classList.add('open');
-  // Lock the page behind the modal so iOS doesn't scroll the background.
-  document.body.style.overflow = 'hidden';
+  if (el) el.classList.add('open');
   if (id === 'modal-add-user') populateRestDropdown();
-  // Move focus into the dialog for keyboard/screen-reader users.
-  const firstField = el.querySelector('input:not([type=hidden]), select, textarea');
-  if (firstField) setTimeout(() => firstField.focus(), 50);
+  if (id === 'modal-add-rest') resetAddRestaurantModal();
 }
+if (typeof window !== 'undefined') window.openModal = openModal;
 
 function closeModal(id) {
   const el = g(id);
   if (el) el.classList.remove('open');
-  // Only release the scroll lock if nothing else is still open.
-  if (!document.querySelector('.overlay.open') && !anySidebarOpen()) {
-    document.body.style.overflow = '';
-  }
+  if (id === 'modal-add-rest') resetAddRestaurantModal();
 }
+if (typeof window !== 'undefined') window.closeModal = closeModal;
 
-/* Backdrop click closes the modal.
-   BUG FIX: this was a one-shot `querySelectorAll` executed at script-load
-   time, so any overlay added to the DOM later had no close handler at all.
-   Delegated to document instead. It also never released the body scroll
-   lock, which left the dashboard unscrollable after dismissing a modal. */
-document.addEventListener('click', (e) => {
-  if (e.target && e.target.classList && e.target.classList.contains('overlay')) {
-    closeModal(e.target.id);
+document.querySelectorAll('.overlay').forEach(o => o.addEventListener('click', e => {
+  if (e.target === o) {
+    if (o.id) closeModal(o.id);
+    else o.classList.remove('open');
   }
-});
-
-/* Escape closes the top-most modal. */
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  const open = document.querySelectorAll('.overlay.open');
-  if (open.length) closeModal(open[open.length - 1].id);
-});
+}));
 
 /* ════════════════════════════════════════
    TOAST
@@ -3284,36 +3066,13 @@ function toast(msg, type = '') {
 async function api(method, path, body) {
   const opts = { method, headers: { 'Content-Type': 'application/json' }, credentials: 'include' };
   if (body) opts.body = JSON.stringify(body);
-
-  let res;
-  try {
-    res = await fetch(path, opts);
-  } catch (networkErr) {
-    // BUG FIX: a dropped connection (very common on mobile) rejected with a
-    // bare "Failed to fetch" TypeError that had no `.status`, so every caller
-    // branching on `e.status` fell through to a generic failure — and in
-    // boot() it silently bounced the user to the login screen as if they had
-    // been logged out. Give network errors a recognisable shape + message.
-    const err = new Error('Network error — please check your connection and try again.');
-    err.status = 0;
-    err.code = 'NETWORK_ERROR';
-    throw err;
-  }
-
-  // 204 / empty bodies are valid; don't treat them as failures.
+  const res = await fetch(path, opts);
   const data = await res.json().catch(() => ({}));
-
   if (!res.ok) {
     const err = new Error(data.error || `HTTP ${res.status}`);
     err.status = res.status;
     err.code = data.code || null;
     err.data = data;
-
-    // A 402 from requireRestaurantAccess means the subscription lapsed while
-    // the dashboard was open. Normalize it to the code the rest of the app
-    // already understands so paywall routing works from either endpoint.
-    if (res.status === 402 && !err.code) err.code = 'SUBSCRIPTION_INACTIVE';
-
     throw err;
   }
   return data;
@@ -3324,55 +3083,7 @@ async function api(method, path, body) {
 ════════════════════════════════════════ */
 function g(id) { return document.getElementById(id); }
 function v(id) { const e = g(id); return e ? e.value.trim() : ''; }
-
-/**
- * localStorage access that cannot throw.
- *
- * BUG FIX: Safari private mode, iOS "Block All Cookies", and embedded
- * webviews make `localStorage.getItem` throw a SecurityError. Every bare
- * `localStorage.getItem(...)` in the paywall/trial path was therefore capable
- * of aborting `showPaywall()` mid-render and leaving a blank screen.
- */
-function safeLocal(key, fallback = null) {
-  try {
-    const val = localStorage.getItem(key);
-    return val === null ? fallback : val;
-  } catch (_) {
-    return fallback;
-  }
-}
-function safeLocalSet(key, value) {
-  try { localStorage.setItem(key, value); return true; } catch (_) { return false; }
-}
-function safeLocalRemove(key) {
-  try { localStorage.removeItem(key); } catch (_) { }
-}
-/** Escape for HTML *text* nodes. */
-function x(s) { if (!s) return ''; return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-
-/**
- * Escape a value that will be embedded as a **single-quoted JS string literal
- * inside an inline `onclick="..."` attribute.**
- *
- * BUG FIX: the table renderers used `x()` here, which does not escape the
- * apostrophe. A restaurant/user named `Joe's Diner` produced
- *   onclick="toggleRest('id','Joe's Diner')"
- * which is a JavaScript syntax error — so Activate / Deactivate / Delete /
- * Notify / Reset-Pw simply did nothing (silent failure, no console hint for
- * the operator). This escapes backslashes, both quote characters, angle
- * brackets and newlines so the handler is always syntactically valid.
- */
-function xa(s) {
-  if (s === null || s === undefined) return '';
-  return String(s)
-    .replace(/\\/g, '\\\\')
-    .replace(/'/g, "\\'")
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '\\u003C')
-    .replace(/>/g, '\\u003E')
-    .replace(/&/g, '&amp;')
-    .replace(/\r?\n/g, '\\n');
-}
+function x(s) { if (!s) return ''; return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function fmtDate(ts) { if (!ts) return '—'; const d = new Date(ts * 1000); return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }); }
 function fmtDateFull(ts) { if (!ts) return '—'; const d = new Date(ts * 1000); return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
 
@@ -3551,79 +3262,33 @@ const regionalPricing = {
 };
 const symbols = { INR: '₹', USD: '$', AED: 'AED ', GBP: '£', EUR: '€', SGD: 'S$' };
 
-const VALID_PLANS = ['standard', 'pro', 'premium'];
-const VALID_PERIODS = ['monthly', 'quarterly', 'halfyearly', 'annual'];
-const PLAN_IDX_MAP = { standard: 0, pro: 1, premium: 2 };
-
-/**
- * Normalize whatever plan id we received (session, localStorage, legacy DB
- * value like `basic` / `enterprise` / `null`) down to one the pricing tables
- * actually contain.
- *
- * BUG FIX: an unrecognised plan produced `planIdx === undefined`, so
- * `periodData.perMonth[undefined]` was `undefined` and `fmtCurrency()` threw
- * `Cannot read properties of undefined (reading 'toLocaleString')`. That
- * exception escaped `showPaywall()` BEFORE `show('paywall')` ran, leaving the
- * user staring at a blank white screen. This is the main reason the account
- * activation page "broke for existing accounts" — legacy owners frequently
- * have a plan/period value that predates the current three-tier pricing.
- */
-function normalizePlanId(planId) {
-  const p = String(planId || '').trim().toLowerCase();
-  return VALID_PLANS.includes(p) ? p : 'pro';
-}
-
-/** Same idea for the billing period (`yearly` and `6months` were both in the wild). */
-function normalizePeriod(period) {
-  let p = String(period || '').trim().toLowerCase();
-  if (p === 'yearly' || p === 'year' || p === 'yr') p = 'annual';
-  if (p === '6months' || p === 'semiannual' || p === 'half-yearly') p = 'halfyearly';
-  if (p === '3months' || p === 'quarter') p = 'quarterly';
-  if (p === 'month') p = 'monthly';
-  return VALID_PERIODS.includes(p) ? p : 'annual';
-}
-
-/** Normalize a currency code to one we actually have a price table for. */
-function normalizeCurrency(cur) {
-  const c = String(cur || '').trim().toUpperCase();
-  return regionalPricing[c] ? c : 'INR';
-}
-
 let PLANS = [];
 let currentPeriod = 'annual';
-let selectedPlan = 'pro';
+let selectedPlan = null;
 
 function fmtCurrency(currency, amount) {
   const sym = symbols[currency] || '$';
-  const n = Number(amount);
-  // Never throw on a missing/NaN price — show a dash instead of blanking
-  // the whole screen.
-  if (!Number.isFinite(n)) return sym + '—';
-  return sym + n.toLocaleString(currency === 'INR' ? 'en-IN' : 'en-US');
+  if (currency === 'INR') {
+    return sym + amount.toLocaleString('en-IN');
+  }
+  return sym + amount.toLocaleString('en-US');
 }
 
 function idToLabel(planId) {
   return { standard: 'Standard', pro: 'Pro', premium: 'Premium' }[planId] || 'Plan';
 }
 
-/** Resolve the price table for the active currency/period, always defined. */
-function paywallPeriodData(currency) {
-  const data = regionalPricing[normalizeCurrency(currency)] || regionalPricing.INR;
-  return data[normalizePeriod(currentPeriod)] || data.monthly;
-}
-
 function showPaywall(user, restaurant) {
   // Determine currency based on preference or local state
-  const currency = normalizeCurrency(
-    restaurant?.preferred_currency || user?.preferred_currency || safeLocal('selectedCurrency') || 'INR'
-  );
-
-  // Set global variables based on signup choices (normalized — see above).
-  selectedPlan = normalizePlanId(user?.selected_plan || safeLocal('selectedPlan') || 'pro');
-  currentPeriod = normalizePeriod(user?.selected_period || safeLocal('selectedBillingPeriod') || 'annual');
+  const currency = restaurant?.preferred_currency || user?.preferred_currency || localStorage.getItem('selectedCurrency') || 'INR';
+  
+  // Set global variables based on signup choices
+  selectedPlan = user?.selected_plan || localStorage.getItem('selectedPlan') || 'pro';
+  currentPeriod = user?.selected_period || localStorage.getItem('selectedBillingPeriod') || 'annual';
+  if (currentPeriod === 'yearly') currentPeriod = 'annual';
 
   PLANS = [
-    { id: 'standard', label: 'Standard', desc: 'Perfect for getting started', features: ['Digital menu page', 'QR code generator', 'Up to 100 menu items', 'Basic analytics'] },
+    { id: 'standard', label: 'Standard', desc: 'Perfect for getting started', features: ['Digital menu page', 'QR code generator', 'Up to 50 menu items', 'Basic analytics'] },
     { id: 'pro', label: 'Pro', desc: 'Most popular for growing restaurants', features: ['Everything in Standard', 'Unlimited menu items', 'Custom branding & colors', 'Concierge setup assistance', 'Multilingual menu (2 languages)', 'Customer reviews integration'], highlight: true },
     { id: 'premium', label: 'Premium', desc: 'For multiple locations & franchises', features: ['Everything in Pro', 'Multi-location dashboard', 'Priority 24/7 concierge', 'Advanced marketing tools', 'Unlimited languages'] }
   ];
@@ -3666,7 +3331,7 @@ function showPaywall(user, restaurant) {
         50% { transform: scale(1.05); }
       }
     </style>
-    <div style="height:auto;min-height:100vh;background:#0f1016;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px;font-family:'Inter',sans-serif;">
+    <div style="min-height:100vh;background:#0f1016;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px;font-family:'Inter',sans-serif;">
       <div style="width:100%;max-width:960px;">
         <!-- Header -->
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;">
@@ -3753,47 +3418,31 @@ function showPaywall(user, restaurant) {
     </div>
   `;
 
-  // Show the screen FIRST, then paint prices.
-  //
-  // BUG FIX: previously `show('paywall')` was the last statement, so any
-  // exception thrown while rendering prices (unknown plan / currency /
-  // period on a legacy account) left the SPA with no `.screen.active` at all
-  // — the infamous blank "activation page" for existing accounts. The render
-  // is now both ordered-last-resort-safe and wrapped in a try/catch.
+  // Render prices and highlight selections
+  setPaywallPeriod(currentPeriod);
+  selectPlan(selectedPlan);
+
   show('paywall');
-  const screenPW = ensureScreen('paywall');
-  screenPW.style.background = '#0f1016';
-  screenPW.style.overflowY = 'auto';
-  screenPW.style.height = 'auto';
-  screenPW.style.minHeight = '100vh';
-  try {
-    setPaywallPeriod(currentPeriod);
-    selectPlan(selectedPlan);
-  } catch (err) {
-    console.error('[Paywall] price render failed:', err);
-    const btn = document.getElementById('paywall-pay-btn');
-    if (btn) { btn.textContent = 'Activate Plan →'; btn.disabled = false; btn.style.opacity = '1'; btn.style.pointerEvents = 'auto'; }
-  }
 }
 
 function setPaywallPeriod(period) {
-  currentPeriod = normalizePeriod(period);
+  currentPeriod = period;
   document.querySelectorAll('.paywall-period-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.period === currentPeriod);
+    btn.classList.toggle('active', btn.dataset.period === period);
   });
-
+  
   updatePaywallPricing();
-
+  
   if (selectedPlan) {
     selectPlan(selectedPlan);
   }
 }
 
 function updatePaywallPricing() {
-  const currency = normalizeCurrency(ME?.preferred_currency || safeLocal('selectedCurrency') || 'INR');
-  const data = regionalPricing[currency] || regionalPricing.INR;
-  const periodData = data[normalizePeriod(currentPeriod)] || data.monthly;
-  const keys = VALID_PLANS;
+  const currency = ME?.preferred_currency || localStorage.getItem('selectedCurrency') || 'INR';
+  const data = regionalPricing[currency] || regionalPricing['USD'];
+  const periodData = data[currentPeriod];
+  const keys = ['standard', 'pro', 'premium'];
 
   keys.forEach((plan, i) => {
     const priceEl = document.getElementById('pw-price-' + plan);
@@ -3801,8 +3450,8 @@ function updatePaywallPricing() {
     const billedEl = document.getElementById('pw-billed-' + plan);
     const badgeEl = document.getElementById('pw-badge-' + plan);
 
-    if (priceEl) priceEl.textContent = fmtCurrency(currency, periodData.perMonth && periodData.perMonth[i]);
-    if (oldPriceEl) oldPriceEl.textContent = fmtCurrency(currency, data.original && data.original[i]) + '/mo';
+    if (priceEl) priceEl.textContent = fmtCurrency(currency, periodData.perMonth[i]);
+    if (oldPriceEl) oldPriceEl.textContent = fmtCurrency(currency, data.original[i]) + '/mo';
 
     if (billedEl) {
       if (currentPeriod !== 'monthly' && periodData.total) {
@@ -3824,28 +3473,18 @@ function updatePaywallPricing() {
   });
 }
 
-/** Shared label builder so the CTA text can never diverge between
- *  selectPlan() and resetPayBtn(). */
-function paywallPayLabel() {
-  const currency = normalizeCurrency(ME?.preferred_currency || safeLocal('selectedCurrency') || 'INR');
-  const periodData = paywallPeriodData(currency);
-  const planIdx = PLAN_IDX_MAP[normalizePlanId(selectedPlan)];
-  const isMonthly = normalizePeriod(currentPeriod) === 'monthly';
-  const amount = isMonthly
-    ? (periodData.perMonth && periodData.perMonth[planIdx])
-    : (periodData.total && periodData.total[planIdx]);
-  const payFreq = isMonthly ? '/ month' : ` / ${periodData.months} months`;
-  return `Pay ${fmtCurrency(currency, amount)}${payFreq} → Activate`;
-}
-
 function selectPlan(planId) {
-  selectedPlan = normalizePlanId(planId);
+  selectedPlan = planId;
+  const currency = ME?.preferred_currency || localStorage.getItem('selectedCurrency') || 'INR';
+  const data = regionalPricing[currency] || regionalPricing['USD'];
+  const periodData = data[currentPeriod];
+  const planIdx = { standard: 0, pro: 1, premium: 2 }[planId];
 
   // Update card borders
   PLANS.forEach(p => {
     const card = document.getElementById('plan-card-' + p.id);
     if (!card) return;
-    if (p.id === selectedPlan) {
+    if (p.id === planId) {
       card.style.border = '2px solid #a62900';
       card.style.background = 'rgba(166,41,0,0.08)';
       card.style.transform = 'translateY(-6px)';
@@ -3857,36 +3496,29 @@ function selectPlan(planId) {
       card.style.boxShadow = p.highlight ? '0 0 30px rgba(166,41,0,0.1)' : 'none';
     }
   });
-
+  
   // Enable pay button
   const btn = document.getElementById('paywall-pay-btn');
-  if (btn) {
-    btn.textContent = paywallPayLabel();
-    btn.disabled = false;
+  if (btn && periodData) {
+    const payText = currentPeriod === 'monthly' ? fmtCurrency(currency, periodData.perMonth[planIdx]) : fmtCurrency(currency, periodData.total[planIdx]);
+    const payFreq = currentPeriod === 'monthly' ? '/ month' : ` / ${periodData.months} months`;
+    btn.textContent = `Pay ${payText}${payFreq} → Activate`;
     btn.style.opacity = '1';
     btn.style.pointerEvents = 'auto';
   }
 }
 
 async function initiatePayment() {
-  // BUG FIX: `selectedPlan` could be null on a legacy account, which made the
-  // "Activate Plan →" button a no-op with zero feedback. Fall back to the
-  // normalized default instead of silently returning.
-  if (!ME) { toast('Your session expired. Please sign in again.', 'err'); return; }
-  selectedPlan = normalizePlanId(selectedPlan);
-
+  if (!selectedPlan || !ME) return;
   const btn = document.getElementById('paywall-pay-btn');
   const msgEl = document.getElementById('paywall-msg');
-  if (!btn || !msgEl) return;
-  if (btn.disabled) return; // guard against double-submit
-  btn.disabled = true;
   btn.textContent = 'Creating secure order…';
   btn.style.opacity = '.6';
   btn.style.pointerEvents = 'none';
   msgEl.style.display = 'none';
 
   try {
-    const currency = normalizeCurrency(ME?.preferred_currency || safeLocal('selectedCurrency') || 'INR');
+    const currency = ME?.preferred_currency || localStorage.getItem('selectedCurrency') || 'INR';
     const autopayEl = document.getElementById('pw-autopay');
     const isAutopay = autopayEl ? autopayEl.checked : false;
 
@@ -3894,15 +3526,12 @@ async function initiatePayment() {
       planId: selectedPlan,
       userId: ME.id,
       currency: currency,
-      billingPeriod: normalizePeriod(currentPeriod),
+      billingPeriod: currentPeriod,
       autopay: isAutopay
     });
 
     // Load Razorpay script if not already loaded
     await loadRazorpayScript();
-    if (typeof Razorpay === 'undefined') {
-      throw new Error('Payment gateway failed to load. Disable your ad-blocker or try another browser.');
-    }
 
     const options = {
       key: order.keyId,
@@ -3955,13 +3584,6 @@ async function initiatePayment() {
     }
 
     const rzp = new Razorpay(options);
-    // Razorpay reports declines through this event, not the promise chain.
-    rzp.on('payment.failed', function (resp) {
-      msgEl.style.display = 'block';
-      msgEl.style.color = '#dc2626';
-      msgEl.textContent = 'Payment failed: ' + ((resp && resp.error && resp.error.description) || 'Please try another method.');
-      resetPayBtn();
-    });
     rzp.open();
   } catch (e) {
     msgEl.style.display = 'block';
@@ -3972,12 +3594,18 @@ async function initiatePayment() {
 }
 
 function resetPayBtn() {
+  const currency = ME?.preferred_currency || localStorage.getItem('selectedCurrency') || 'INR';
+  const data = regionalPricing[currency] || regionalPricing['USD'];
+  const periodData = data[currentPeriod];
+  const planIdx = { standard: 0, pro: 1, premium: 2 }[selectedPlan];
   const btn = document.getElementById('paywall-pay-btn');
-  if (!btn) return;
-  btn.textContent = paywallPayLabel();
-  btn.disabled = false;
-  btn.style.opacity = '1';
-  btn.style.pointerEvents = 'auto';
+  if (btn && periodData) {
+    const payText = currentPeriod === 'monthly' ? fmtCurrency(currency, periodData.perMonth[planIdx]) : fmtCurrency(currency, periodData.total[planIdx]);
+    const payFreq = currentPeriod === 'monthly' ? '/ month' : ` / ${periodData.months} months`;
+    btn.textContent = `Pay ${payText}${payFreq} → Activate`;
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+  }
 }
 
 function loadRazorpayScript() {
@@ -3986,10 +3614,6 @@ function loadRazorpayScript() {
     const s = document.createElement('script');
     s.src = 'https://checkout.razorpay.com/v1/checkout.js';
     s.onload = resolve;
-    // BUG FIX: without an onerror handler the promise never settled when the
-    // CDN was blocked (ad-blocker / corporate proxy), so "Activate Plan"
-    // hung on "Creating secure order…" forever with no error shown.
-    s.onerror = resolve;
     document.head.appendChild(s);
   });
 }
@@ -4873,7 +4497,7 @@ let TRIAL_CTX = null; // cached /trial/status response
 
 function trialInr(paise) {
   const n = Number(paise);
-  if (!Number.isFinite(n)) return '₹—';
+  if (!Number.isFinite(n)) return '';
   const r = n / 100;
   return '₹' + r.toLocaleString('en-IN', { minimumFractionDigits: r % 1 ? 2 : 0, maximumFractionDigits: 2 });
 }
@@ -4890,548 +4514,34 @@ function ensureScreen(id) {
 }
 
 async function fetchTrialCtx() {
-  try {
-    TRIAL_CTX = await api('GET', '/api/payments/trial/status');
-  } catch (_) {
-    TRIAL_CTX = null;
-  }
-  // BUG FIX: pricing was fetched in the SAME try block, so a transient
-  // /api/pricing failure wiped the already-successful trial context
-  // (TRIAL_CTX = null) and the Start-Trial screen fell back to hardcoded
-  // ₹1 / 14-day / "pro" defaults that may not match the user's real plan.
-  try {
-    const pricing = await api('GET', '/api/pricing');
-    if (pricing && typeof pricing === 'object' && Object.keys(pricing).length > 0) {
-      // Merge rather than replace: the server table only ships INR/USD, but
-      // the client table also carries GBP/EUR/AED/SGD. A bare assignment
-      // deleted those currencies and made stPeriodTotal() return undefined
-      // for e.g. a GBP account → "₹undefined/mo" on the activation screen.
-      ST_PRICING = Object.assign({}, ST_PRICING, pricing);
-    }
-  } catch (_) { /* keep the built-in price table */ }
-  return TRIAL_CTX;
+  return null;
 }
 
-/* ── Start Trial screen (after signup / pending_start) ─────────────────── */
-// Client-side mirror of utils/pricing.js so we can show live per-month +
-// total figures as the user flips between Monthly/Quarterly/Half-Yearly/Yearly.
-// Keep these values synchronized with checkout when pricing changes.
-let ST_PRICING = {
-  INR: { monthly: [750, 1000, 1500], quarterly: [2025, 2700, 4050], halfyearly: [3825, 5100, 7650], annual: [7200, 9600, 14400] },
-  USD: { monthly: [10, 15, 23], quarterly: [27, 41, 62], halfyearly: [51, 77, 117], annual: [96, 144, 221] },
-  GBP: { monthly: [10, 15, 22], quarterly: [27, 41, 59], halfyearly: [51, 77, 112], annual: [96, 144, 211] },
-  EUR: { monthly: [12, 19, 29], quarterly: [32, 51, 78], halfyearly: [61, 97, 148], annual: [115, 182, 278] },
-  AED: { monthly: [35, 55, 85], quarterly: [95, 149, 230], halfyearly: [179, 281, 434], annual: [336, 528, 816] },
-  SGD: { monthly: [16, 25, 38], quarterly: [43, 68, 103], halfyearly: [82, 128, 194], annual: [154, 240, 365] }
-};
-const ST_PLAN_IDX = { standard: 0, pro: 1, premium: 2 };
-const ST_SYMBOL = { INR: '₹', USD: '$', AED: 'AED ', GBP: '£', EUR: '€', SGD: 'S$' };
-const ST_PERIODS = [
-  { key: 'monthly',    label: 'Monthly',     months: 1,  save: 0,  billed: 'every month' },
-  { key: 'quarterly',  label: 'Quarterly',   months: 3,  save: 10, billed: 'every 3 months' },
-  { key: 'halfyearly', label: 'Half-Yearly', months: 6,  save: 15, billed: 'every 6 months' },
-  { key: 'annual',     label: 'Yearly',      months: 12, save: 20, billed: 'once a year' }
-];
-
-let ST_STATE = { plan: 'pro', currency: 'INR', period: 'annual' };
-
-/** Normalize a currency to one the Start-Trial price table actually has. */
-function stNormalizeCurrency(cur) {
-  const c = String(cur || '').trim().toUpperCase();
-  return ST_PRICING[c] ? c : 'INR';
-}
-
-function stFmt(amount, currency) {
-  const sym = ST_SYMBOL[currency] || '$';
-  const n = Number(amount);
-  // Guard against undefined/NaN so the screen shows "—" instead of the
-  // literal string "₹NaN" (or throwing on `.toLocaleString` of undefined).
-  if (!Number.isFinite(n)) return sym + '—';
-  return sym + Math.round(n).toLocaleString(currency === 'INR' ? 'en-IN' : 'en-US');
-}
-function stPeriodTotal(planKey, currency, periodKey) {
-  const idx = ST_PLAN_IDX[String(planKey).toLowerCase()] ?? 1;
-  const cur = ST_PRICING[stNormalizeCurrency(currency)] || ST_PRICING.INR;
-  const arr = cur[normalizePeriod(periodKey)] || cur.monthly || [];
-  const val = arr[idx];
-  return Number.isFinite(Number(val)) ? Number(val) : null;
-}
-function stPerMonth(planKey, currency, periodKey) {
-  const total = stPeriodTotal(planKey, currency, periodKey);
-  if (total === null) return null;
-  const meta = ST_PERIODS.find(p => p.key === normalizePeriod(periodKey)) || ST_PERIODS[0];
-  return Math.round(total / meta.months);
-}
-
-/** Called from the period-pill click to re-render the summary block. */
-window.stSelectPeriod = function(periodKey) {
-  periodKey = normalizePeriod(periodKey);
-  ST_STATE.period = periodKey;
-  ST_PERIODS.forEach(p => {
-    const el = document.getElementById('st-pill-' + p.key);
-    if (!el) return;
-    const active = p.key === periodKey;
-    el.style.background = active ? 'linear-gradient(135deg,#a62900,#d93d04)' : 'rgba(255,255,255,0.04)';
-    el.style.borderColor = active ? '#d93d04' : 'rgba(255,255,255,0.08)';
-    el.style.color = active ? '#fff' : 'rgba(255,255,255,0.75)';
-    el.style.boxShadow = active ? '0 8px 24px rgba(166,41,0,0.35)' : 'none';
-  });
-  const perMonth = stPerMonth(ST_STATE.plan, ST_STATE.currency, periodKey);
-  const total = stPeriodTotal(ST_STATE.plan, ST_STATE.currency, periodKey);
-  const meta = ST_PERIODS.find(p => p.key === periodKey) || ST_PERIODS[0];
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  set('st-per-month', stFmt(perMonth, ST_STATE.currency) + '/mo');
-  set('st-billing-line', 'Billed ' + stFmt(total, ST_STATE.currency) + ' ' + meta.billed);
-  set('st-first-charge', stFmt(total, ST_STATE.currency)); set('st-plan-label', ST_STATE.plan.toUpperCase() + ' PLAN');
-};
-
+/* ── Trial functions removed ── */
 async function showStartTrial(user, restaurant) {
-  const ctx = await fetchTrialCtx();
-  const activation = (ctx && ctx.activation_amount_paise != null) ? ctx.activation_amount_paise : 100;
-  const days = (ctx && ctx.trial_length_days != null) ? ctx.trial_length_days : 14;
-  // Normalize so a legacy/unknown plan/period/currency can't produce
-  // `undefined` prices (which previously rendered "₹undefined/mo" and, when
-  // the period key was missing, threw before `show('start-trial')` ran —
-  // leaving existing accounts on a blank activation page).
-  const planKey = normalizePlanId((ctx && ctx.plan) || user?.selected_plan || 'pro');
-  const planLabel = (ctx && ctx.plan_label) || (planKey.charAt(0).toUpperCase() + planKey.slice(1));
-  const currency = stNormalizeCurrency((ctx && ctx.currency) || user?.preferred_currency || 'INR');
-  const initialPeriod = normalizePeriod((ctx && ctx.period) || user?.selected_period || 'annual');
-
-  ST_STATE = { plan: planKey, currency, period: initialPeriod };
-
-  // Pre-compute a friendly trial-end date
-  const trialEnds = new Date(Date.now() + days * 86400000);
-  const trialEndStr = trialEnds.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-
-  const periodPillsHtml = ST_PERIODS.map(p => {
-    const active = p.key === initialPeriod;
-    const style = 'flex:1;min-width:0;padding:12px 8px;border-radius:12px;font-size:12px;font-weight:800;letter-spacing:0.02em;text-align:center;cursor:pointer;transition:all .2s;border:1px solid ' +
-      (active ? '#d93d04' : 'rgba(255,255,255,0.08)') + ';background:' + (active ? 'linear-gradient(135deg,#a62900,#d93d04)' : 'rgba(255,255,255,0.04)') + ';color:' + (active ? '#fff' : 'rgba(255,255,255,0.75)') + ';box-shadow:' + (active ? '0 8px 24px rgba(166,41,0,0.35)' : 'none') + ';';
-    const saveBadge = p.save > 0 ? `<div style="font-size:9px;font-weight:900;color:#fbbf24;margin-top:3px;letter-spacing:0.05em;">SAVE ${p.save}%</div>` : `<div style="font-size:9px;margin-top:3px;opacity:0;">.</div>`;
-    return `<div id="st-pill-${p.key}" onclick="stSelectPeriod('${p.key}')" style="${style}">
-      ${p.label}${saveBadge}
-    </div>`;
-  }).join('');
-
-  const perMonthInit = stPerMonth(planKey, currency, initialPeriod);
-  const totalInit = stPeriodTotal(planKey, currency, initialPeriod);
-  const initialMeta = ST_PERIODS.find(p => p.key === initialPeriod) || ST_PERIODS[3];
-
-  const screen = ensureScreen('start-trial');
-  // Show the screen BEFORE painting so a render error can never leave the SPA
-  // with no active screen (blank activation page for existing accounts).
-  show('start-trial');
-  screen.style.background = '#0f1016';
-  screen.style.overflowY = 'auto';
-  screen.style.height = 'auto';
-  screen.style.minHeight = '100vh';
-  screen.innerHTML = `
-    <div style="height:auto;min-height:100vh;background:#0f1016;display:flex;align-items:center;justify-content:center;padding:40px 16px;font-family:'Inter',sans-serif;">
-      <div style="width:100%;max-width:560px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:36px 32px;">
-
-        <div style="text-align:center;margin-bottom:24px;">
-          <div style="display:inline-block;background:linear-gradient(135deg,#a62900,#ff4d15);color:#fff;font-size:11px;font-weight:800;letter-spacing:1.5px;padding:6px 14px;border-radius:20px;margin-bottom:14px;">${days}-DAY FREE TRIAL · NO CHARGE TODAY*</div>
-          <h1 style="font-size:26px;font-weight:800;color:#fff;margin:0 0 8px;letter-spacing:-0.02em;">Activate your ${x(planLabel)} plan</h1>
-          <p style="color:rgba(255,255,255,0.65);margin:0;font-size:14.5px;line-height:1.55;">
-            Hi ${x(user?.name || 'there')}, use every DineWaves feature free for <strong style="color:#fff;">${days} days</strong>.
-            You won't be charged for the subscription today. A small temporary authorization may apply to verify your card.
-          </p>
-        </div>
-
-        <!-- Plan selector -->
-        <div style="margin-bottom:18px;">
-          <label style="font-size:12px;font-weight:800;color:#fff;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;display:block;">Choose your Plan</label>
-          <select id="st-plan-sel" onchange="ST_STATE.plan = this.value; stSelectPeriod(ST_STATE.period)" style="width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,0.04);color:#fff;border:1px solid rgba(255,255,255,0.08);outline:none;margin-bottom:18px;">
-            <option value="standard" ${planKey === "standard" ? "selected" : ""}>Standard</option>
-            <option value="pro" ${planKey === "pro" ? "selected" : ""}>Pro (Most Popular)</option>
-            <option value="premium" ${planKey === "premium" ? "selected" : ""}>Premium</option>
-          </select>
-        </div>
-
-        <!-- Billing cycle selector -->
-        <div style="margin-bottom:18px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-            <label style="font-size:12px;font-weight:800;color:#fff;letter-spacing:0.08em;text-transform:uppercase;">Choose your billing cycle</label>
-            <span style="font-size:11px;color:rgba(255,255,255,0.4);">Longer = bigger savings</span>
-          </div>
-          <div style="display:flex;gap:8px;">${periodPillsHtml}</div>
-        </div>
-
-        <!-- Live plan summary -->
-        <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:18px 20px;margin-bottom:16px;">
-          <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:12px;border-bottom:1px dashed rgba(255,255,255,0.08);margin-bottom:12px;">
-            <div>
-              <div id="st-plan-label" style="font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;font-weight:700;">${x(planLabel)} plan</div>
-              <div id="st-per-month" style="font-size:26px;color:#fff;font-weight:800;margin-top:4px;letter-spacing:-0.02em;">${stFmt(perMonthInit, currency)}/mo</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.08em;text-transform:uppercase;font-weight:700;">You pay</div>
-              <div id="st-first-charge" style="font-size:20px;color:#fbbf24;font-weight:800;margin-top:4px;">${stFmt(totalInit, currency)}</div>
-              <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;">on ${trialEndStr}</div>
-            </div>
-          </div>
-          <div id="st-billing-line" style="font-size:13px;color:rgba(255,255,255,0.7);">Billed ${stFmt(totalInit, currency)} ${initialMeta.billed}</div>
-        </div>
-
-        <!-- Timeline: today / trial / first charge -->
-        <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.18);border-radius:14px;padding:16px 18px;margin-bottom:18px;">
-          <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;">
-            <div style="width:24px;height:24px;border-radius:50%;background:#10b981;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</div>
-            <div>
-              <div style="font-size:13.5px;color:#fff;font-weight:700;">Today · Pay ${trialInr(activation)}</div>
-              <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:1px;">One-time card-verification charge. Trial starts immediately.</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;">
-            <div style="width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.1);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</div>
-            <div>
-              <div style="font-size:13.5px;color:#fff;font-weight:700;">Next ${days} days · ${trialInr(0)}</div>
-              <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:1px;">Full access to menus, KDS, orders, analytics. Cancel any time.</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:14px;align-items:flex-start;">
-            <div style="width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.1);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</div>
-            <div>
-              <div style="font-size:13.5px;color:#fff;font-weight:700;">${trialEndStr} · First plan charge</div>
-              <div style="font-size:12px;color:rgba(255,255,255,0.6);margin-top:1px;">Only if you keep the plan. We email you a reminder 24 hours before.</div>
-            </div>
-          </div>
-        </div>
-
-        <label for="st-autopay" style="display:none;align-items:flex-start;gap:12px;padding:14px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;margin-bottom:20px;cursor:pointer;">
-          <input type="checkbox" id="st-autopay" style="width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:#a62900;" checked>
-          <span style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5;">
-            <strong style="color:#fff;display:block;margin-bottom:2px;font-size:14px;">Auto-continue after trial (optional)</strong>
-            When the trial ends, automatically start my plan.
-          </span>
-        </label>
-
-        <button id="st-btn" onclick="submitStartTrial()" style="width:100%;background:linear-gradient(135deg,#a62900,#d93d04);color:#fff;border:none;border-radius:14px;padding:18px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(166,41,0,0.4);">
-          Pay ${trialInr(activation)} &amp; Activate Plan →
-        </button>
-
-        <div style="text-align:center;margin-top:14px;">
-          <button type="button" onclick="logout()" style="background:none;border:none;color:rgba(255,255,255,0.4);font-size:13px;cursor:pointer;padding:10px 16px;">Sign out</button>
-        </div>
-        <p style="text-align:center;color:rgba(255,255,255,0.35);font-size:11px;margin-top:12px;line-height:1.55;">
-          ${(ctx && ctx.simulated === true) ? '🔒 Simulated payment (local mode) · No real charge<br>' : '🔒 Secured by Razorpay<br>'}
-          * ${trialInr(activation)} activation is non-refundable. Full plan charge only happens if you don't cancel before the trial ends.
-        </p>
-        <div id="st-msg" style="text-align:center;margin-top:16px;font-size:14px;display:none;"></div>
-      </div>
-    </div>`;
-  // Re-apply the period selection now that the pills exist in the DOM. This
-  // also repaints the summary if the server returned a period we remapped.
-  try { window.stSelectPeriod(initialPeriod); } catch (_) { }
+  routeByRole();
 }
 
 async function submitStartTrial() {
-  const autopay = true; // Always true as requested
-  const btn = g('st-btn');
-  const msg = g('st-msg');
-  const isMock = TRIAL_CTX && TRIAL_CTX.simulated === true;
-
-  // BUG FIX: the original reset text was the hardcoded string
-  // "Pay ₹1 & Start Free Trial →". On a non-INR account, or if the activation
-  // amount is configured to anything other than ₹1, the button silently lied
-  // about the amount after the first failure. Capture the real label instead.
-  const activationPaise = (TRIAL_CTX && TRIAL_CTX.activation_amount_paise != null)
-    ? TRIAL_CTX.activation_amount_paise : 100;
-  const trialDays = (TRIAL_CTX && TRIAL_CTX.trial_length_days != null)
-    ? TRIAL_CTX.trial_length_days : 14;
-  const originalLabel = (btn && btn.textContent.trim())
-    || `Pay ${trialInr(activationPaise)} & Activate Plan →`;
-  const resetBtn = () => { if (btn) { btn.disabled = false; btn.textContent = originalLabel; } };
-  const showErr = (text) => {
-    if (msg) { msg.style.display = 'block'; msg.style.color = '#ef4444'; msg.textContent = text; }
-    else toast(text, 'err');
-  };
-
-  if (!ME || !ME.id) { showErr('Your session expired. Please sign in again.'); return; }
-  if (btn && btn.disabled) return; // guard double-submit
-  if (btn) { btn.disabled = true; btn.textContent = isMock ? 'Processing simulated payment…' : 'Preparing payment…'; }
-
-  try {
-    const planId = normalizePlanId((ST_STATE && ST_STATE.plan) || (TRIAL_CTX && TRIAL_CTX.plan) || 'pro');
-    const period = normalizePeriod((ST_STATE && ST_STATE.period) || (TRIAL_CTX && TRIAL_CTX.period) || 'annual');
-
-    if (isMock) {
-      await api('POST', '/api/payments/trial/start', {
-        autopay,
-        plan: planId,
-        period
-      });
-      if (msg) { msg.style.display = 'block'; msg.style.color = '#10b981'; msg.textContent = '✓ Trial activated! Loading your dashboard…'; }
-      const me = await api('GET', '/api/auth/me?t=' + Date.now());
-      ME = me.user; RESTAURANT = me.restaurant || RESTAURANT;
-      setTimeout(() => routeByRole(), 700);
-      return;
-    }
-
-    const orderData = await api('POST', '/api/payments/create-order', {
-      isTrial: true,
-      planId,
-      userId: ME.id,
-      autopay,
-      plan: planId,
-      period,
-      billingPeriod: period,
-      currency: (TRIAL_CTX && TRIAL_CTX.currency) || ME.preferred_currency || 'INR'
-    });
-
-    if (!orderData || (!orderData.orderId && !orderData.subscriptionId)) {
-      throw new Error('We could not start your payment. Please try again in a moment.');
-    }
-    await loadRazorpayScript();
-    if (typeof Razorpay === 'undefined') {
-      throw new Error('Payment gateway failed to load. Disable your ad-blocker or try another browser.');
-    }
-
-    const options = buildRzpOptions(orderData, {
-      name: 'DineWaves',
-      description: `${trialDays}-Day Free Trial: ${planId.toUpperCase()} Plan`,
-      image: '/favicon.png',
-      handler: async function (response) {
-        try {
-          toast('Payment captured. Activating your trial…', 'ok');
-          await verifyRazorpayPayment(response);
-          toast('Trial activated. Welcome to DineWaves.', 'ok');
-          setTimeout(() => window.location.reload(), 700);
-        } catch (e) {
-          showErr(e.message || 'Payment verification failed');
-          resetBtn();
-        }
-      },
-      prefill: { name: ME.name, email: ME.email },
-      notes: { userId: ME.id, planId: planId },
-      theme: { color: '#a62900' },
-      // BUG FIX: without `modal.ondismiss` the button stayed disabled forever
-      // when the user closed the Razorpay sheet — the "activation button
-      // stopped working" symptom.
-      modal: { ondismiss: resetBtn }
-    });
-    const rzp = new Razorpay(options);
-    rzp.on('payment.failed', function (response) {
-      showErr('Payment failed: ' + ((response && response.error && response.error.description) || 'Please try another method.'));
-      resetBtn();
-    });
-    rzp.open();
-  } catch (e) {
-    // If the trial was already started (double tap / stale tab), just route in.
-    if (e && /already/i.test(e.message || '')) {
-      routeByRole();
-      return;
-    }
-    showErr(e.message || 'Could not start trial. Please try again.');
-    resetBtn();
-  }
+  routeByRole();
 }
 
-/* ── Trial ended / canceled screen (soft paywall) ─────────────────────── */
-async function showTrialEnded(user, restaurant, status) {
-  const ctx = await fetchTrialCtx();
-  const planLabel = (ctx && ctx.plan_label) || 'Pro';
-  const planAmt = (ctx && ctx.plan_amount_paise) || null;
-  const canceled = status === 'canceled';
-  const screen = ensureScreen('trial-ended');
-  // Show first so a render error cannot blank the SPA.
-  show('trial-ended');
-  screen.style.background = '#0f1016';
-  screen.style.overflowY = 'auto';
-  screen.style.height = 'auto';
-  screen.style.minHeight = '100vh';
-  screen.innerHTML = `
-    <div style="height:auto;min-height:100vh;background:#0f1016;display:flex;align-items:center;justify-content:center;padding:40px 16px;font-family:'Inter',sans-serif;">
-      <div style="width:100%;max-width:520px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:40px;text-align:center;">
-        <div style="font-size:44px;margin-bottom:12px;">${canceled ? '🛑' : '⏰'}</div>
-        <h1 style="font-size:28px;font-weight:800;color:#fff;margin:0 0 10px;">${canceled ? 'Your trial was canceled' : 'Your free trial has ended'}</h1>
-        <p style="color:rgba(255,255,255,0.65);margin:0 0 26px;font-size:15px;line-height:1.6;">
-          ${canceled ? 'No charges were made.' : 'Your QR menu is paused.'} <strong style="color:#fff;">All your data is safe.</strong>
-          Subscribe now to instantly restore full access.
-        </p>
-        <div style="background:rgba(255,255,255,0.03);border-radius:14px;padding:18px;margin-bottom:22px;display:flex;justify-content:space-between;color:rgba(255,255,255,0.7);font-size:14px;">
-          <span>${x(planLabel)} plan</span><strong style="color:#fff;">${planAmt ? trialInr(planAmt) : ''}</strong>
-        </div>
-        <button id="te-btn" onclick="trialPayNow('te-btn')" style="width:100%;background:linear-gradient(135deg,#a62900,#d93d04);color:#fff;border:none;border-radius:14px;padding:18px;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(166,41,0,0.4);">
-          Subscribe &amp; Reactivate →
-        </button>
-        <div style="margin-top:14px;">
-          <button type="button" onclick="logout()" style="background:none;border:none;color:rgba(255,255,255,0.4);font-size:13px;cursor:pointer;padding:10px 16px;">Sign out</button>
-        </div>
-        <p style="color:rgba(255,255,255,0.3);font-size:12px;margin-top:16px;">${(ctx && ctx.simulated === true) ? '🔒 Simulated payment (local mode)' : '🔒 Secured by Razorpay'}</p>
-        <div id="te-msg" style="margin-top:16px;font-size:14px;display:none;"></div>
-      </div>
-    </div>`;
+async function showTrialEnded() {
+  routeByRole();
 }
 
-/* Manual conversion (pay-now) used by trial-ended screen and banner */
-async function trialPayNow(btnId) {
-  const btn = btnId ? g(btnId) : null;
-  const msg = g('te-msg');
-
-  const isMock = TRIAL_CTX && TRIAL_CTX.simulated === true;
-
-  // Capture the real label instead of hardcoding it (the banner's button says
-  // "Subscribe now", not "Subscribe & Reactivate →" — the old code rewrote it
-  // to the wrong text on failure).
-  const originalLabel = (btn && btn.textContent.trim()) || 'Subscribe & Reactivate →';
-  const resetBtn = () => { if (btn) { btn.disabled = false; btn.textContent = originalLabel; } };
-  const showErr = (text) => {
-    if (msg) { msg.style.display = 'block'; msg.style.color = '#ef4444'; msg.textContent = text; }
-    toast(text, 'err');
-  };
-
-  if (!ME || !ME.id) { showErr('Your session expired. Please sign in again.'); return; }
-  if (btn && btn.disabled) return;
-  if (btn) { btn.disabled = true; btn.textContent = isMock ? 'Processing…' : 'Preparing payment…'; }
-
-  try {
-    const planId = normalizePlanId((ST_STATE && ST_STATE.plan) || (TRIAL_CTX && TRIAL_CTX.plan) || (ME && ME.selected_plan) || 'pro');
-    const period = normalizePeriod((ST_STATE && ST_STATE.period) || (TRIAL_CTX && TRIAL_CTX.period) || (ME && ME.selected_period) || 'annual');
-    const isAutopay = true; // Always true as requested
-
-    if (isMock) {
-      await api('POST', '/api/payments/trial/pay-now', {});
-      if (msg) { msg.style.display = 'block'; msg.style.color = '#10b981'; msg.textContent = '✓ Payment successful! Loading dashboard…'; }
-      const me = await api('GET', '/api/auth/me?t=' + Date.now());
-      ME = me.user; RESTAURANT = me.restaurant || RESTAURANT;
-      setTimeout(() => routeByRole(), 700);
-      return;
-    }
-
-    const orderData = await api('POST', '/api/payments/create-order', {
-      planId,
-      userId: ME.id,
-      autopay: isAutopay,
-      billingPeriod: period,
-      currency: (TRIAL_CTX && TRIAL_CTX.currency) || ME.preferred_currency || 'INR'
-    });
-
-    if (!orderData || (!orderData.orderId && !orderData.subscriptionId)) {
-      throw new Error('We could not start your payment. Please try again in a moment.');
-    }
-    await loadRazorpayScript();
-    if (typeof Razorpay === 'undefined') {
-      throw new Error('Payment gateway failed to load. Disable your ad-blocker or try another browser.');
-    }
-
-    const options = buildRzpOptions(orderData, {
-      name: 'DineWaves',
-      description: `Subscription: ${planId.toUpperCase()} Plan`,
-      image: '/favicon.png',
-      handler: async function (response) {
-        try {
-          toast('Payment captured. Reactivating account…', 'ok');
-          await verifyRazorpayPayment(response);
-          toast('Account activated. Welcome back.', 'ok');
-          setTimeout(() => window.location.reload(), 700);
-        } catch (e) {
-          showErr(e.message || 'Payment verification failed');
-          resetBtn();
-        }
-      },
-      prefill: { name: ME.name, email: ME.email },
-      notes: { userId: ME.id, planId: planId },
-      theme: { color: '#a62900' },
-      modal: { ondismiss: resetBtn }
-    });
-    const rzp = new Razorpay(options);
-    rzp.on('payment.failed', function (response) {
-      showErr('Payment failed: ' + ((response && response.error && response.error.description) || 'Please try another method.'));
-      resetBtn();
-    });
-    rzp.open();
-  } catch (e) {
-    showErr(e.message || 'Payment failed.');
-    resetBtn();
-  }
+async function trialPayNow() {
+  routeByRole();
 }
 
-/* ── Trial countdown banner (Shopify-style) shown inside the dashboard ── */
 async function renderTrialBanner() {
   const existing = g('dw-trial-banner');
-  const isTrialing = ME && (ME.trial_status === 'trialing' || ME.subscription_status === 'trialing');
-  if (!isTrialing) { if (existing) existing.remove(); return; }
-
-  const ctx = await fetchTrialCtx();
-  const info = ctx && ctx.trial_info ? ctx.trial_info : null;
-  const days = info && info.trialDaysRemaining != null ? info.trialDaysRemaining : null;
-  const autopay = info ? info.autopayEnabled : (ME.autopay_enabled === true);
-  const planAmt = ctx ? ctx.plan_amount_paise : null;
-  const endDate = info && info.trialEndDate ? new Date(info.trialEndDate) : null;
-  const endStr = endDate ? endDate.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
-
-  // Escalate color as the end nears.
-  let bg = 'linear-gradient(90deg,#1e3a8a,#2563eb)';
-  if (days != null && days <= 3) bg = 'linear-gradient(90deg,#b45309,#f59e0b)';
-  if (days != null && days <= 1) bg = 'linear-gradient(90deg,#991b1b,#ef4444)';
-
-  const chargeLine = autopay
-    ? `You'll be charged ${planAmt ? trialInr(planAmt) : 'your plan'} on ${endStr}.`
-    : `Add payment before ${endStr} to keep your menu live.`;
-
-  // BUG FIX: the banner used to be `appendChild`-ed and then immediately
-  // `insertBefore`-d on every call — two DOM mutations, and on re-render it
-  // was re-inserted at the top of <body>, above `#toasts`, which shifted the
-  // whole layout each time. Insert once, then only update contents.
-  let banner = existing;
-  if (!banner) {
-    banner = document.createElement('div');
-    banner.id = 'dw-trial-banner';
-    document.body.insertBefore(banner, document.body.firstChild);
-  }
-  // Once dismissed in this session, don't resurrect it on every re-render.
-  let dismissed = false;
-  try { dismissed = sessionStorage.getItem('dw-trial-banner-dismissed') === '1'; } catch (_) { }
-  if (dismissed) { banner.remove(); return; }
-
-  banner.style.cssText = 'position:relative;z-index:9000;background:' + bg + ';color:#fff;font-family:Inter,sans-serif;padding:12px 34px 12px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 2px 10px rgba(0,0,0,0.2);font-size:13px;text-align:center;flex-shrink:0;width:100%;max-width:100%;';
-  banner.innerHTML = `
-    <button type="button" aria-label="Dismiss trial notice" onclick="dismissTrialBanner()" style="position:absolute;top:6px;right:6px;background:none;border:none;color:rgba(255,255,255,0.8);font-size:20px;cursor:pointer;padding:4px 10px;line-height:1;">&times;</button>
-    <div style="font-weight:600;">⏳ ${days != null ? days : '—'} day${days === 1 ? '' : 's'} left in your free trial.</div>
-    <div style="opacity:0.9;font-size:12px;">${x(chargeLine)}</div>
-    <div style="display:inline-flex;gap:8px;margin-top:2px;flex-wrap:wrap;justify-content:center;">
-      <button type="button" onclick="trialPayNow(null)" style="background:rgba(255,255,255,0.95);color:#111;border:none;border-radius:6px;padding:8px 14px;font-weight:700;font-size:12px;cursor:pointer;">Subscribe now</button>
-    </div>`;
+  if (existing) existing.remove();
 }
 
-/** Dismiss the trial banner for the rest of the browser session. */
-function dismissTrialBanner() {
-  try { sessionStorage.setItem('dw-trial-banner-dismissed', '1'); } catch (_) { }
-  const el = document.getElementById('dw-trial-banner');
-  if (el) el.remove();
-}
-window.dismissTrialBanner = dismissTrialBanner;
+async function toggleAutopayQuick() {}
+async function cancelTrialQuick() {}
 
-async function toggleAutopayQuick() {
-  const current = !!(ME && ME.autopay_enabled);
-  const next = !current;
-  if (!next && !confirm('Turn OFF autopay? Your menu will pause at trial end unless you subscribe manually.')) return;
-  try {
-    const res = await api('POST', '/api/payments/autopay/toggle', { enabled: next });
-    ME.autopay_enabled = res.autopay_enabled;
-    toast('Autopay ' + (res.autopay_enabled ? 'enabled' : 'disabled'), 'ok');
-    renderTrialBanner();
-  } catch (e) {
-    toast(e.message || 'Could not update autopay', 'err');
-  }
-}
-
-async function cancelTrialQuick() {
-  if (!confirm('Cancel your free trial? Your menu will go offline. Your data stays safe and you can restart anytime.')) return;
-  try {
-    await api('POST', '/api/payments/trial/cancel', {});
-    toast('Trial canceled', 'ok');
-    const me = await api('GET', '/api/auth/me?t=' + Date.now()).catch(() => null);
-    if (me && me.user) { ME = me.user; }
-    showTrialEnded(ME, RESTAURANT, 'canceled');
-  } catch (e) {
-    toast(e.message || 'Could not cancel trial', 'err');
-  }
-}
-
-// Expose functions used by inline onclick handlers.
 window.submitStartTrial = submitStartTrial;
 window.showStartTrial = showStartTrial;
 window.showTrialEnded = showTrialEnded;
@@ -5443,3 +4553,123 @@ window.renderTrialBanner = renderTrialBanner;
 window.triggerSystemPrint = function() {
   window.print();
 };
+
+/* ════════════════════════════════════════
+   MENU LINK LIVE VALIDATION CONTROLLER
+   ════════════════════════════════════════ */
+if (typeof linkValidationTimers === 'undefined') {
+  linkValidationTimers = {};
+}
+
+async function validateMenuLinkInput(inputId, badgeId, feedbackId) {
+  const inputEl = g(inputId);
+  const badgeEl = g(badgeId);
+  const feedbackEl = g(feedbackId);
+  if (!inputEl) return;
+
+  const url = (inputEl.value || '').trim();
+
+  // If input is empty, reset badge and feedback
+  if (!url) {
+    if (badgeEl) {
+      badgeEl.style.display = 'none';
+      badgeEl.textContent = '';
+      badgeEl.className = 'pill pill-gray';
+    }
+    if (feedbackEl) {
+      feedbackEl.style.display = 'none';
+      feedbackEl.textContent = '';
+    }
+    return;
+  }
+
+  // Show "Validating..." state
+  if (badgeEl) {
+    badgeEl.style.display = 'inline-block';
+    badgeEl.className = 'pill pill-gray';
+    badgeEl.textContent = 'Validating…';
+  }
+  if (feedbackEl) {
+    feedbackEl.style.display = 'none';
+    feedbackEl.textContent = '';
+  }
+
+  try {
+    const res = await api('POST', '/api/auth/validate-menu-link', { url });
+
+    // Race condition guard: ignore if input value changed while in-flight
+    if ((inputEl.value || '').trim() !== url) return;
+
+    if (res && res.valid) {
+      if (badgeEl) {
+        badgeEl.style.display = 'inline-block';
+        badgeEl.className = 'pill pill-green';
+        const items = res.itemsCount != null ? `${res.itemsCount} items` : 'Valid';
+        badgeEl.textContent = `✓ ${items}`;
+      }
+      if (feedbackEl) {
+        feedbackEl.style.display = 'block';
+        feedbackEl.style.color = 'var(--success)';
+        const prov = (res.provider || 'Link').toUpperCase();
+        const cats = res.categoriesCount != null ? `${res.categoriesCount} categories, ` : '';
+        feedbackEl.textContent = `Found ${cats}${res.itemsCount || 0} dishes from ${prov}`;
+      }
+    } else {
+      if (badgeEl) {
+        badgeEl.style.display = 'inline-block';
+        badgeEl.className = 'pill pill-red';
+        badgeEl.textContent = '⚠️ Check link';
+      }
+      if (feedbackEl) {
+        feedbackEl.style.display = 'block';
+        feedbackEl.style.color = 'var(--danger)';
+        const errText = res?.error || 'Unable to fetch menu from link';
+        feedbackEl.textContent = `${errText}. Form submission will proceed without import.`;
+      }
+    }
+  } catch (err) {
+    if ((inputEl.value || '').trim() !== url) return;
+    if (badgeEl) {
+      badgeEl.style.display = 'inline-block';
+      badgeEl.className = 'pill pill-red';
+      badgeEl.textContent = '⚠️ Check link';
+    }
+    if (feedbackEl) {
+      feedbackEl.style.display = 'block';
+      feedbackEl.style.color = 'var(--danger)';
+      feedbackEl.textContent = (err.message || 'Validation request failed') + '. You can still proceed.';
+    }
+  }
+}
+
+function attachMenuLinkValidation(inputId, badgeId, feedbackId) {
+  const inputEl = g(inputId);
+  if (!inputEl) return;
+
+  // Debounced input validation (600ms)
+  inputEl.addEventListener('input', () => {
+    clearTimeout(linkValidationTimers[inputId]);
+    linkValidationTimers[inputId] = setTimeout(() => {
+      validateMenuLinkInput(inputId, badgeId, feedbackId);
+    }, 600);
+  });
+
+  // Immediate blur validation
+  inputEl.addEventListener('blur', () => {
+    clearTimeout(linkValidationTimers[inputId]);
+    validateMenuLinkInput(inputId, badgeId, feedbackId);
+  });
+}
+
+function initMenuLinkValidation() {
+  attachMenuLinkValidation('sample-zomato-url', 'sample-zomato-badge', 'sample-zomato-feedback');
+  attachMenuLinkValidation('sample-swiggy-url', 'sample-swiggy-badge', 'sample-swiggy-feedback');
+  attachMenuLinkValidation('nr-zomato-url', 'nr-zomato-badge', 'nr-zomato-feedback');
+  attachMenuLinkValidation('nr-swiggy-url', 'nr-swiggy-badge', 'nr-swiggy-feedback');
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMenuLinkValidation);
+} else {
+  initMenuLinkValidation();
+}
