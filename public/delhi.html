@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>QR Code Menu for Restaurants in Delhi | DineWaves</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DineWaves" />
+    <meta property="og:title" content="Delhi - DineWaves" />
+    <meta property="og:description" content="Replace your paper menus with a dynamic, premium digital QR menu. Increase table turnover and order value instantly with DineWaves." />
+    <meta property="og:url" content="https://www.dinewaves.com/" />
+    <meta property="og:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Delhi - DineWaves" />
+    <meta name="twitter:description" content="Replace your paper menus with a dynamic, premium digital QR menu. Increase table turnover and order value instantly with DineWaves." />
+    <meta name="twitter:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="description" content="Replace your paper menus with a dynamic, premium digital QR menu. Increase table turnover and order value instantly with DineWaves." />
+    <meta name="keywords" content="digital menu, QR code menu, restaurant menu software, digital menu India, QR menu service, contactless dining, PDF to digital menu, restaurant QR code, menu maker, digital food menu" />
+    <link rel="canonical" href="https://www.dinewaves.com/delhi.html" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="alternate" hreflang="en" href="https://www.dinewaves.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.dinewaves.com/" />
+
+    <!-- Open Graph / Twitter -->
+
+    <!-- Structured Data: Organization -->
+    
+    <!-- Structured Data: SoftwareApplication -->
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols (preloaded to prevent FOUT on slow networks) -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=1785119059028"/>
+    
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-display: block;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 191, 182, 0.2);
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .scan-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, var(--tw-primary, #a62900), transparent);
+            box-shadow: 0 0 15px 2px var(--tw-primary, #a62900);
+            animation: scan 3s linear infinite;
+            z-index: 20;
+        }
+        .scan-container::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(166, 41, 0, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        /* Subtle scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1WKKLXP3HJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1WKKLXP3HJ');
+    </script>
+
+    <!-- Global Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.dinewaves.com/#website",
+          "url": "https://www.dinewaves.com/",
+          "name": "DineWaves",
+          "description": "Premium Digital QR Menu Platform for Restaurants in India",
+          "publisher": {
+            "@id": "https://www.dinewaves.com/#organization"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.dinewaves.com/#organization",
+          "name": "DineWaves",
+          "url": "https://www.dinewaves.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.dinewaves.com/favicon.png"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-7387340003",
+            "contactType": "customer support",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Hindi"]
+          },
+          "sameAs": [
+            "https://www.instagram.com/dinewaves/"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.dinewaves.com/#software",
+          "name": "DineWaves Digital Menu",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web"
+        }
+      ]
+    }
+    </script>
+
+
+    <!-- Local SEO Structured Data for Delhi -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "DineWaves Delhi",
+      "image": "https://www.dinewaves.com/images/og-social.png",
+      "url": "https://www.dinewaves.com/delhi",
+      "telephone": "+91-7387340003",
+      "areaServed": {
+        "@type": "City",
+        "name": "Delhi",
+        "addressCountry": "IN"
+      },
+      "description": "QR code menu and restaurant ordering software for restaurants serving guests in Delhi."
+    }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+    <h1 class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;">Best Digital QR Code Menu for Restaurants in Delhi | DineWaves</h1>
+    <!-- TopAppBar -->
+    <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/20">
+        <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto h-20">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-3xl" data-icon="restaurant_menu">restaurant_menu</span>
+                <span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">DineWaves</span>
+            </div>
+            <nav id="main-nav" class="hidden absolute top-20 left-0 w-full bg-surface border-b border-outline-variant/20 md:border-none md:bg-transparent md:static md:w-auto md:flex flex-col md:flex-row gap-6 md:gap-8 p-6 md:p-0 items-start md:items-center shadow-xl md:shadow-none">
+                <a class="font-label-bold text-label-bold text-primary border-b-2 border-primary pb-1 transition-all duration-200" href="/">Home</a>
+                <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors duration-200" href="/#problem">The Problem</a>
+                <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors duration-200" href="/features.html">Solution</a>
+                <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors duration-200" href="/pricing.html">Pricing</a>
+                <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors duration-200" href="/blog/">Blog</a>
+                <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors duration-200" href="/portal">Login</a>
+                <a class="bg-primary text-white font-label-bold text-label-bold px-6 py-2.5 rounded-full hover:bg-primary-container transition-all shadow-lg shadow-primary/20" href="/portal/signup">Sign Up</a>
+                <div class="relative group mt-2 md:mt-0">
+                    <button id="currency-toggle-btn" class="flex items-center gap-1 font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors">
+                        <span>🇮🇳</span>
+                        <span id="currency-toggle-label">INR</span>
+                        <span class="material-symbols-outlined text-sm">expand_more</span>
+                    </button>
+                    <div class="absolute left-0 md:right-0 mt-2 w-40 bg-surface border border-outline-variant/20 rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
+                        <button onclick="selectManualCurrency('INR')" class="w-full text-left px-4 py-2 hover:bg-primary/5 text-sm font-medium border-b border-outline-variant/10 flex items-center gap-2 bg-transparent border-0 cursor-pointer">
+                            <span>🇮🇳</span> India (INR)
+                        </button>
+                        <button onclick="selectManualCurrency('USD')" class="w-full text-left px-4 py-2 hover:bg-primary/5 text-sm font-medium border-b border-outline-variant/10 flex items-center gap-2 bg-transparent border-0 cursor-pointer">
+                            <span>🇺🇸</span> Global (USD)
+                        </button>
+                    </div>
+                </div>
+            </nav>
+            <div class="flex items-center gap-4">
+                <a href="/pricing.html" class="hidden md:block bg-primary text-on-primary font-label-bold text-label-bold px-6 py-3 rounded active:scale-95 transition-all duration-200 hover:shadow-lg hover:shadow-primary/30 text-center">
+                    Get Started
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden flex items-center text-on-surface p-2" aria-label="Toggle menu">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-24 overflow-hidden">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-gutter items-center">
+                <div class="z-10">
+                    <span class="inline-block bg-primary-fixed text-on-primary-fixed font-label-bold text-label-sm px-3 py-1 rounded-full mb-6 uppercase tracking-wider">Premium Digital Menu Service</span>
+                    <h1 class="text-4xl md:text-6xl font-bold font-serif text-on-surface mb-6 leading-tight">
+                        Digital QR Menu <span class="text-primary block">for Restaurants in Delhi</span>
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl">
+                        Give guests a browser-based menu while your team manages prices, availability, and table-order workflows from one place.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="/pricing.html" class="bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded-lg active:scale-95 transition-all duration-200 shadow-lg shadow-primary/20 hover:bg-primary/90 flex items-center justify-center gap-2">
+                            <span>View Pricing Plans</span>
+                            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+                        </a>
+                        <a href="/menu/the-golden-fork" target="_blank" class="border border-outline text-on-surface font-label-bold text-label-bold px-8 py-4 rounded-lg hover:bg-surface-container-low transition-colors duration-200 flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                            <span>See a Live Menu</span>
+                        </a>
+                    </div>
+                    <div class="mt-12 flex items-center gap-4 text-on-surface-variant">
+                        <div class="flex -space-x-2">
+                            <!-- Use local avatars so the section works even when opened via file:// or on restricted networks -->
+                            <div class="w-10 h-10 rounded-full border-2 border-surface bg-primary/10 text-primary overflow-hidden flex items-center justify-center font-label-bold" aria-label="Chef">
+                                <span aria-hidden="true">C</span>
+                            </div>
+                            <div class="w-10 h-10 rounded-full border-2 border-surface bg-primary/10 text-primary overflow-hidden flex items-center justify-center font-label-bold" aria-label="Restaurateur">
+                                <span aria-hidden="true">R</span>
+                            </div>
+                        </div>
+                        <span class="text-label-sm font-label-bold">Built for restaurants across Delhi</span>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="rounded-xl shadow-2xl relative z-10 overflow-hidden transform hover:scale-[1.02] transition-transform duration-500">
+                        <img alt="High-quality digital menu mockup on smartphone next to premium table setting" class="w-full h-auto object-cover" src="images/hero.png"/ loading="lazy" decoding="async">
+                    </div>
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
+                    <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-secondary/10 rounded-full blur-3xl animate-pulse"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Section -->
+        <section class="py-12 bg-surface-container-low border-y border-outline-variant/10">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <p class="text-center font-label-bold text-label-bold text-on-surface-variant/60 uppercase tracking-widest mb-8">See a real menu experience</p>
+                <div class="flex flex-wrap justify-center gap-4 md:gap-6 mb-16">
+                    <a href="/menu/the-golden-fork" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-surface border border-outline-variant/20 hover:shadow-lg transition-all font-label-bold text-label-bold text-on-surface">
+                        <span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                        <span>Open Live Menu Demo</span>
+                    </a>
+                    <a href="/faq" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-surface border border-outline-variant/20 hover:shadow-lg transition-all font-label-bold text-label-bold text-on-surface">
+                        <span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+                        <span>Read Setup FAQ</span>
+                    </a>
+                    <a href="https://wa.me/917440700785?text=Hi%20DineWaves%2C%20can%20you%20share%20a%2060-second%20demo%20video%20(owner%20dashboard%20%2B%20guest%20QR%20scan)%3F" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-on-primary hover:shadow-lg transition-all font-label-bold text-label-bold">
+                        <span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+                        <span>Get 60-sec Demo</span>
+                    </a>
+                </div>
+
+                <!-- Full Demo Video -->
+                <div class="max-w-4xl mx-auto mb-20 rounded-2xl overflow-hidden shadow-2xl border border-outline-variant/20 bg-black/5 reveal relative">
+                    <video class="w-full h-auto aspect-video object-cover" controls preload="metadata" poster="images/hero.png">
+                        <source src="video/The_Digital_Menu_Transition__Stopping_the_Margin_Bleed.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                
+                <!-- Trust & Testimonial -->
+                <div class="max-w-4xl mx-auto bg-surface p-8 md:p-12 rounded-3xl border border-outline-variant/20 shadow-xl relative overflow-hidden reveal">
+                    <div class="absolute top-0 right-0 -mr-4 -mt-4 text-primary/5">
+                        <span class="material-symbols-outlined" style="font-size: 180px;">format_quote</span>
+                    </div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 mb-6 text-primary">
+                            <span class="material-symbols-outlined">fact_check</span>
+                            <span class="text-[10px] font-black uppercase tracking-[0.16em]">What to verify in a demo</span>
+                        </div>
+                        <p class="font-headline-sm text-2xl md:text-3xl text-on-surface font-semibold mb-8 leading-snug">
+                            "Before you decide, test the guest menu on your phone and ask to see the owner controls your team will use for menu updates, availability, ordering, and insights."
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xl border border-primary/20">
+                                S
+                            </div>
+                            <div>
+                                <p class="font-label-bold text-label-bold text-on-surface text-lg">Your owner checklist</p>
+                                <p class="text-body-md text-on-surface-variant">Use this during a DineWaves product walkthrough</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pain Point Section -->
+        <section class="py-section-gap bg-surface" id="problem">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <span class="text-error font-label-bold text-label-bold tracking-widest uppercase mb-4 block">The Messy Reality</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-6">Paper Menus Are Costing You Money.</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        Every time ingredient prices change, you lose margin or pay for new printing. It's time to break the cycle.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-error-container/20 p-8 rounded-xl border border-error/10 text-center reveal" style="transition-delay: 100ms">
+                        <span class="material-symbols-outlined text-error text-5xl mb-4 block" data-icon="payments">payments</span>
+                        <h3 class="font-headline-sm text-headline-sm mb-3 text-on-surface">Expensive to Maintain</h3>
+                        <p class="text-body-md text-on-surface-variant">Average restaurants spend ₹25,000+ annually just reprinting menus for minor price updates.</p>
+                    </div>
+                    <div class="bg-error-container/20 p-8 rounded-xl border border-error/10 text-center reveal" style="transition-delay: 200ms">
+                        <span class="material-symbols-outlined text-error text-5xl mb-4 block" data-icon="update_disabled">update_disabled</span>
+                        <h3 class="font-headline-sm text-headline-sm mb-3 text-on-surface">Slow to Update</h3>
+                        <p class="text-body-md text-on-surface-variant">Run out of the special? You're stuck crossing it out with a marker or disappointing guests.</p>
+                    </div>
+                    <div class="bg-error-container/20 p-8 rounded-xl border border-error/10 text-center reveal" style="transition-delay: 300ms">
+                        <span class="material-symbols-outlined text-error text-5xl mb-4 block" data-icon="coronavirus">coronavirus</span>
+                        <h3 class="font-headline-sm text-headline-sm mb-3 text-on-surface">Unhygienic</h3>
+                        <p class="text-body-md text-on-surface-variant">Sticky, worn-out paper menus create a poor first impression before the food even arrives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Showcase Section -->
+        <section class="py-section-gap bg-surface-container-lowest" id="solution">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="flex flex-col lg:flex-row items-center gap-16 mb-20">
+                    <div class="lg:w-1/2 reveal">
+                        <span class="text-primary font-label-bold text-label-bold tracking-widest uppercase mb-4 block">The Solution</span>
+                        <h2 class="font-headline-md text-headline-md text-on-surface mb-6">A Premium Visual Experience.</h2>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
+                            DineWaves transforms your menu into a fast, beautiful digital asset. Guests scan a luxury QR stand and instantly browse mouth-watering, high-resolution photos of your dishes, driving up your average order value. No app download required.
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-1" data-icon="check_circle">check_circle</span>
+                                <div>
+                                    <h4 class="font-label-bold text-label-bold text-on-surface">Mouth-Watering Visuals</h4>
+                                    <p class="text-body-md text-on-surface-variant">Drive upsells with stunning image and video galleries. When guests see it, they want it.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-1" data-icon="check_circle">check_circle</span>
+                                <div>
+                                    <h4 class="font-label-bold text-label-bold text-on-surface">Concierge Setup in 2 Minutes</h4>
+                                    <p class="text-body-md text-on-surface-variant">Send us your PDF via WhatsApp. We design, structure, and launch your digital menu so you don't have to lift a finger.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="material-symbols-outlined text-primary mt-1" data-icon="check_circle">check_circle</span>
+                                <div>
+                                    <h4 class="font-label-bold text-label-bold text-on-surface">Instant WhatsApp Updates</h4>
+                                    <p class="text-body-md text-on-surface-variant">Change a price, update photos, or mark an item out-of-stock from your phone in minutes — no reprinting needed. 100% web-based.</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <a href="/portal/signup?intent=buy" class="bg-primary text-on-primary font-label-bold text-label-bold px-8 py-3 rounded-lg hover:shadow-lg transition-all inline-block">Create Your Account</a>
+                    </div>
+                    <div class="lg:w-1/2 flex flex-col gap-6 reveal" style="transition-delay: 200ms">
+                        <div class="grid grid-cols-2 gap-6">
+                            <!-- Video 1: QR Stand -->
+                            <div class="relative rounded-2xl overflow-hidden shadow-2xl group border border-outline-variant/30 h-72 sm:h-96">
+                                <video class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" autoplay loop muted playsinline>
+                                    <source src="video/pomelli_creative_video_9_16_0518.mp4" type="video/mp4">
+                                </video>
+                                <div class="absolute bottom-4 left-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded text-label-sm font-label-bold text-primary shadow-sm z-10 pointer-events-none">Premium Stands</div>
+                            </div>
+                            <!-- Video 2: Scanning -->
+                            <div class="relative rounded-2xl overflow-hidden shadow-2xl group border border-outline-variant/30 h-72 sm:h-96">
+                                <video class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" autoplay loop muted playsinline>
+                                    <source src="video/pomelli_creative_video_9_16_0518 (1).mp4" type="video/mp4">
+                                </video>
+                                <div class="absolute bottom-4 left-4 bg-surface/90 backdrop-blur-md px-3 py-1 rounded text-label-sm font-label-bold text-primary shadow-sm z-10 pointer-events-none">Instant Scanning</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proof Section -->
+        <section class="py-section-gap bg-secondary/5">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16 reveal">
+                    <span class="text-primary font-label-bold text-label-bold tracking-widest uppercase mb-4 block">Success Stories</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Real proof beats promises.</h2>
+                    <p class="text-on-surface-variant max-w-2xl mx-auto">If you're evaluating a subscription, you should be able to see the product end-to-end. Here are the two fastest ways.</p>
+                </div>
+                <div class="max-w-4xl mx-auto mb-10 reveal">
+                    <div class="bg-surface border border-outline-variant/20 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                        <div>
+                            <p class="text-label-sm font-label-bold tracking-widest uppercase text-primary mb-2">Launch Cohort</p>
+                            <h3 class="font-headline-sm text-2xl font-bold text-on-surface mb-2">Be one of our first featured restaurants.</h3>
+                            <p class="text-on-surface-variant">We&apos;re onboarding early partners now. If your menu goes live with DineWaves, we can turn your story into a public case study (optional, with your approval).</p>
+                        </div>
+                        <a href="https://wa.me/917440700785?text=Hi%20DineWaves%2C%20we%20want%20to%20join%20the%20launch%20cohort%20and%20get%20a%20featured%20case%20study.%20Here%27s%20our%20menu%20PDF%20and%20restaurant%20name%3A" target="_blank" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded-xl hover:shadow-lg transition-all whitespace-nowrap">
+                            <span class="material-symbols-outlined">bolt</span>
+                            <span>Join Launch Cohort</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <a href="/menu/the-golden-fork" target="_blank" class="bg-surface p-8 rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-xl transition-all reveal">
+                        <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6">
+                            <span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+                        </div>
+                        <h3 class="font-headline-sm text-headline-sm mb-2 text-on-surface">Guest Demo</h3>
+                        <p class="text-on-surface-variant">Open a live menu on your phone and experience the scan-to-browse flow.</p>
+                    </a>
+                    <a href="/faq" class="bg-surface p-8 rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-xl transition-all reveal" style="transition-delay: 100ms">
+                        <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6">
+                            <span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+                        </div>
+                        <h3 class="font-headline-sm text-headline-sm mb-2 text-on-surface">Setup FAQ</h3>
+                        <p class="text-on-surface-variant">Review answers about menu setup, updates, table ordering, pricing, and support.</p>
+                    </a>
+                    <a href="https://wa.me/917440700785?text=Hi%20DineWaves%2C%20can%20you%20share%20a%20dashboard%20demo%20(video%20or%20screenshots)%20showing%20menu%20updates%20and%20analytics%3F" target="_blank" class="bg-surface p-8 rounded-2xl border border-outline-variant/20 shadow-sm hover:shadow-xl transition-all reveal" style="transition-delay: 200ms">
+                        <div class="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-6">
+                            <span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+                        </div>
+                        <h3 class="font-headline-sm text-headline-sm mb-2 text-on-surface">Dashboard Preview</h3>
+                        <p class="text-on-surface-variant">Ask for a quick demo of price edits, 86/out-of-stock, languages, and insights.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Concierge Onboarding -->
+        <section class="py-20 bg-primary/5 border-y border-primary/10">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <span class="bg-primary text-white font-label-bold text-xs px-3 py-1 rounded-full mb-6 inline-block uppercase">Exclusive Service</span>
+                    <h2 class="font-headline-md text-3xl md:text-5xl font-bold mb-6 text-on-surface">Don't have time to build it? We'll do it for you.</h2>
+                    <p class="text-on-surface-variant text-lg mb-8">
+                        Send us a photo or PDF of your current menu. Our concierge team will design, structure, and launch your digital menu in 2 minutes&mdash;absolutely free with any Pro or Premium plan.
+                    </p>
+                    <a href="https://wa.me/917440700785?text=Hi%20DineWaves%2C%20I'd%20like%20the%20concierge%20team%20to%20build%20my%20menu.%20Here's%20my%20PDF." class="bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded-lg hover:shadow-lg transition-all inline-flex items-center gap-2">
+                        <span class="material-symbols-outlined">upload_file</span>
+                        <span>Upload My Menu (WhatsApp)</span>
+                    </a>
+                </div>
+                <div class="reveal relative" style="transition-delay: 200ms">
+                    <div class="bg-white p-8 rounded-3xl shadow-2xl border border-outline-variant/20 relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                <span class="material-symbols-outlined">concierge</span>
+                            </div>
+                            <h4 class="font-bold">Concierge Checklist</h4>
+                        </div>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Menu data entry & categorization</li>
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Professional photo optimization</li>
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> QR Stand design & branding</li>
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Multilingual setup (if needed)</li>
+                        </ul>
+                    </div>
+                    <div class="absolute -top-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="py-section-gap bg-surface" id="pricing">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                    <span class="text-primary font-label-bold text-label-bold tracking-widest uppercase mb-4 block">Transparent Pricing</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Pays For Itself in the First Month.</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-8">Eliminate printing costs forever. instant access on all plans.</p>
+                    <!-- Billing Toggle -->
+                    <div class="inline-flex bg-surface-container-high rounded-full p-1 gap-1" id="billing-toggle">
+                        <button onclick="setBillingPeriod('monthly')" data-period="monthly" class="billing-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 text-on-surface-variant hover:text-on-surface">Monthly</button>
+                        <button onclick="setBillingPeriod('quarterly')" data-period="quarterly" class="billing-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 text-on-surface-variant hover:text-on-surface">Quarterly</button>
+                        <button onclick="setBillingPeriod('halfyearly')" data-period="halfyearly" class="billing-btn px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 text-on-surface-variant hover:text-on-surface">Half-Yearly</button>
+                        <button onclick="setBillingPeriod('annual')" data-period="annual" class="billing-btn bg-primary text-white px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 shadow-md">Annual <span class="text-xs opacity-80">-20%</span></button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Standard Plan -->
+                    <div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/20 flex flex-col reveal" style="transition-delay: 100ms">
+                        <div class="mb-8">
+                            <h3 class="font-headline-sm text-headline-sm mb-2">Standard</h3>
+                            <p class="text-label-sm text-on-surface-variant">For small cafes and bakeries.</p>
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-sm text-on-surface-variant line-through plan-original-price" data-base="999">&#8377;999</span>
+                            <span class="plan-savings-badge hidden text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full ml-1"></span>
+                        </div>
+                        <div class="mb-1">
+                            <span class="text-4xl font-bold text-on-surface plan-price" data-base="750" data-tier="0">&#8377;600</span>
+                            <span class="text-label-sm text-on-surface-variant plan-tax-note">/mo</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mb-6 plan-billed-note">Billed as ₹7,200/year</p>
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Unlimited menu items</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> High-res photo galleries</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Custom QR code generator</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Basic insights & analytics</li>
+                        </ul>
+                        <a href="/pricing" class="w-full border border-outline text-on-surface font-label-bold text-label-bold py-3 rounded-lg hover:bg-surface-container-low transition-colors duration-200 text-center">
+                            Select Standard
+                        </a>
+                    </div>
+                    <!-- Pro Plan -->
+                    <div class="bg-white p-8 rounded-2xl border-2 border-primary relative shadow-xl flex flex-col scale-105 z-10 reveal" style="transition-delay: 200ms">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-label-sm font-label-bold uppercase tracking-widest">Most Popular</div>
+                        <div class="mb-8">
+                            <h3 class="font-headline-sm text-headline-sm mb-2">Pro</h3>
+                            <p class="text-label-sm text-on-surface-variant">Ideal for established restaurants.</p>
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-sm text-on-surface-variant line-through plan-original-price" data-base="1499">&#8377;1,499</span>
+                            <span class="plan-savings-badge hidden text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full ml-1"></span>
+                        </div>
+                        <div class="mb-1">
+                            <span class="text-4xl font-bold text-on-surface plan-price" data-base="1000" data-tier="1">&#8377;800</span>
+                            <span class="text-label-sm text-on-surface-variant plan-tax-note">/mo</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mb-6 plan-billed-note">Billed as ₹9,600/year</p>
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Everything in Standard</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> WhatsApp Updates</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Custom branding & themes</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Done-for-you concierge setup</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Multilingual support (2 languages)</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Customer reviews integration</li>
+                        </ul>
+                        <a href="/pricing" class="w-full bg-primary text-on-primary font-label-bold text-label-bold py-4 rounded-lg active:scale-95 transition-all duration-200 shadow-lg shadow-primary/20 text-center">
+                            Upgrade to Pro
+                        </a>
+                    </div>
+                    <!-- Premium Plan -->
+                    <div class="bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/20 flex flex-col reveal" style="transition-delay: 300ms">
+                        <div class="mb-8">
+                            <h3 class="font-headline-sm text-headline-sm mb-2">Premium</h3>
+                            <p class="text-label-sm text-on-surface-variant">For high-volume locations.</p>
+                        </div>
+                        <div class="mb-2">
+                            <span class="text-sm text-on-surface-variant line-through plan-original-price" data-base="2499">&#8377;2,499</span>
+                            <span class="plan-savings-badge hidden text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full ml-1"></span>
+                        </div>
+                        <div class="mb-1">
+                            <span class="text-4xl font-bold text-on-surface plan-price" data-base="1500" data-tier="2">&#8377;1,200</span>
+                            <span class="text-label-sm text-on-surface-variant plan-tax-note">/mo</span>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mb-6 plan-billed-note">Billed as ₹14,400/year</p>
+                        <ul class="space-y-4 mb-10 flex-grow">
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Everything in Pro</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Multi-location dashboard</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Priority WhatsApp concierge</li>
+                            <li class="flex items-center gap-3 text-body-md"><span class="material-symbols-outlined text-primary" data-icon="check">check</span> Advanced marketing tools</li>
+                        </ul>
+                        <a href="/pricing" class="w-full border border-outline text-on-surface font-label-bold text-label-bold py-3 rounded-lg hover:bg-surface-container-low transition-colors duration-200 text-center">
+                            Go Premium
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="py-32 text-center bg-primary-container text-on-primary-container relative overflow-hidden">
+            <div class="max-w-3xl mx-auto px-margin-mobile relative z-10 reveal">
+                <h2 class="font-display-lg text-5xl md:text-7xl font-extrabold mb-8 tracking-tight">Ready to Modernize Your Menu?</h2>
+                <p class="font-body-lg text-xl md:text-2xl mb-12 max-w-2xl mx-auto">
+                    Stop wasting money on printing. Join hundreds of profitable restaurants using DineWaves.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/pricing.html" class="bg-inverse-surface text-inverse-on-surface font-label-bold text-label-bold px-10 py-5 rounded-xl active:scale-95 transition-all duration-200 shadow-2xl hover:shadow-primary/40 text-lg">
+                        Get Started Now
+                    </a>
+                    <a href="https://wa.me/917440700785?text=Hi%20DineWaves%2C%20I'm%20interested%20in%20a%20digital%20menu%20for%20my%20restaurant." target="_blank" class="bg-transparent border-2 border-inverse-surface text-inverse-surface font-label-bold text-label-bold px-10 py-5 rounded-xl hover:bg-inverse-surface/5 transition-colors duration-200 text-lg flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">chat</span>
+                        <span>Chat on WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter py-section-gap px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="col-span-1 lg:col-span-1">
+                <div class="flex items-center gap-2 mb-6">
+                    <span class="material-symbols-outlined text-primary text-2xl" data-icon="restaurant_menu">restaurant_menu</span>
+                    <span class="font-headline-sm text-headline-sm text-on-surface font-bold">DineWaves</span>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant">
+                    Professional digital menu design service for the modern hospitality industry.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-label-bold text-label-bold text-on-surface mb-6">Product</h5>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/pricing.html">Pricing</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/portal/signup">Sign Up</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/menu/the-golden-fork" target="_blank">Sample Menu</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/features.html">Features</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/partners.html">Partners</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/resources.html">Resources</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-label-bold text-label-bold text-on-surface mb-6">Legal</h5>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/privacy.html">Privacy Policy</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/terms.html">Terms of Service</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/refund-cancellation.html">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-label-bold text-label-bold text-on-surface mb-6">Company</h5>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/about.html">About Us</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/contact.html">Contact Us</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/faq.html">FAQ</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/blog/">Blog</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-label-bold text-label-bold text-on-surface mb-6">Cities</h5>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/mumbai.html">Mumbai</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/delhi.html">Delhi</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/bangalore.html">Bangalore</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/hyderabad.html">Hyderabad</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/pune.html">Pune</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/chennai.html">Chennai</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-label-bold text-label-bold text-on-surface mb-6">Connect</h5>
+                <div class="flex gap-4">
+                    <a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant/20 hover:text-primary transition-all" href="https://instagram.com/dinewaves" target="_blank">
+                        <span class="material-symbols-outlined">camera</span>
+                    </a>
+                    <a class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant/20 hover:text-primary transition-all" href="https://wa.me/917440700785" target="_blank">
+                        <span class="material-symbols-outlined">chat</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-outline-variant/20 py-8 px-margin-mobile text-center">
+            <p class="font-body-md text-body-md text-on-surface-variant opacity-70">
+                © 2026 DineWaves Service. Elevating hospitality through design.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Billing period state
+        let currentBillingPeriod = 'annual';
+        let currentCurrency = 'INR';
+        const discounts = { monthly: 0, quarterly: 0.10, halfyearly: 0.15, annual: 0.20 };
+        const periodMonths = { monthly: 1, quarterly: 3, halfyearly: 6, annual: 12 };
+        const savingsLabels = { monthly: '', quarterly: 'SAVE 10%', halfyearly: 'SAVE 15%', annual: 'SAVE 20%' };
+
+        // IP Geolocation & Regional Dynamic Pricing
+        const regionalPricing = {
+            INR: [750, 1000, 1500],
+            USD: [12, 19, 29],
+            AED: [35, 55, 85],
+            GBP: [10, 15, 22],
+            EUR: [12, 19, 29],
+            SGD: [16, 25, 38]
+        };
+        const originalPricing = {
+            INR: [999, 1499, 2499],
+            USD: [15, 25, 39],
+            AED: [45, 75, 120],
+            GBP: [12, 20, 32],
+            EUR: [15, 25, 39],
+            SGD: [20, 32, 52]
+        };
+        const symbols = { INR: '₹', USD: '$', AED: 'AED ', GBP: '£', EUR: '€', SGD: 'S$' };
+
+        function getCurrencyFromLocale() {
+            const lang = (navigator.language || navigator.userLanguage || 'en-IN').toLowerCase();
+            if (lang.includes('in') || lang === 'hi') return 'INR';
+            if (lang.includes('gb') || lang.includes('en-gb')) return 'GBP';
+            if (lang.includes('sg')) return 'SGD';
+            if (['de', 'fr', 'it', 'es', 'nl', 'pt', 'pl', 'fi', 'ie', 'at', 'be', 'gr'].some(c => lang.includes(c))) return 'EUR';
+            return 'USD';
+        }
+
+        function formatPrice(amount, currency) {
+            const sym = symbols[currency] || '$';
+            if (currency === 'INR') return `₹${Math.round(amount).toLocaleString('en-IN')}`;
+            return `${sym}${Math.round(amount)}`;
+        }
+
+        function setBillingPeriod(period) {
+            currentBillingPeriod = period;
+            // Update toggle buttons
+            document.querySelectorAll('.billing-btn').forEach(btn => {
+                if (btn.dataset.period === period) {
+                    btn.classList.add('bg-primary', 'text-white', 'shadow-md');
+                    btn.classList.remove('text-on-surface-variant');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-white', 'shadow-md');
+                    btn.classList.add('text-on-surface-variant');
+                }
+            });
+            updateAllPrices();
+        }
+
+        function updateAllPrices() {
+            const currency = currentCurrency;
+            const period = currentBillingPeriod;
+            const discount = discounts[period];
+            const months = periodMonths[period];
+            const prices = document.querySelectorAll('.plan-price');
+            const originals = document.querySelectorAll('.plan-original-price');
+            const billedNotes = document.querySelectorAll('.plan-billed-note');
+            const savingsBadges = document.querySelectorAll('.plan-savings-badge');
+            const taxNotes = document.querySelectorAll('.plan-tax-note');
+
+            prices.forEach((el, index) => {
+                const baseMonthly = regionalPricing[currency] ? regionalPricing[currency][index] : regionalPricing['USD'][index];
+                const effectiveMonthly = Math.round(baseMonthly * (1 - discount));
+                const totalBilled = effectiveMonthly * months;
+                el.textContent = formatPrice(effectiveMonthly, currency);
+
+                if (taxNotes[index]) {
+                    taxNotes[index].textContent = '/mo';
+                }
+
+                if (billedNotes[index]) {
+                    if (period === 'monthly') {
+                        billedNotes[index].textContent = currency === 'INR' ? '+ taxes, billed monthly' : 'Billed monthly';
+                    } else {
+                        const periodLabel = period === 'quarterly' ? 'quarter' : period === 'halfyearly' ? '6 months' : 'year';
+                        billedNotes[index].textContent = `Billed as ${formatPrice(totalBilled, currency)}/${periodLabel}`;
+                    }
+                }
+
+                if (savingsBadges[index]) {
+                    if (period === 'monthly') {
+                        savingsBadges[index].classList.add('hidden');
+                    } else {
+                        savingsBadges[index].classList.remove('hidden');
+                        savingsBadges[index].textContent = savingsLabels[period];
+                    }
+                }
+            });
+
+            originals.forEach((el, index) => {
+                const oldPrice = originalPricing[currency] ? originalPricing[currency][index] : originalPricing['USD'][index];
+                el.textContent = formatPrice(oldPrice, currency);
+            });
+        }
+
+        async function detectUserCountry() {
+            try {
+                let country = null;
+                try {
+                    const res = await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(3000) });
+                    const data = await res.json();
+                    if (data && data.country_code) {
+                        country = data.country_code.toUpperCase();
+                    }
+                } catch (err) {
+                    console.warn('ipapi.co failed, using browser locale fallback');
+                }
+
+                if (country) {
+                    if (country === 'IN') currentCurrency = 'INR';
+                    else if (country === 'AE') currentCurrency = 'AED';
+                    else if (country === 'GB') currentCurrency = 'GBP';
+                    else if (country === 'SG') currentCurrency = 'SGD';
+                    else if (['DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'FI', 'IE', 'PT', 'AT', 'GR', 'PL', 'CZ', 'HU', 'RO', 'BG', 'HR', 'SK', 'SI', 'LT', 'LV', 'EE', 'CY', 'LU', 'MT'].includes(country)) {
+                        currentCurrency = 'EUR';
+                    } else {
+                        currentCurrency = 'USD';
+                    }
+                } else {
+                    currentCurrency = getCurrencyFromLocale();
+                }
+
+                updateAllPrices();
+            } catch (e) {
+                console.warn('Currency detection failed, using locale:', e);
+                currentCurrency = getCurrencyFromLocale();
+                updateAllPrices();
+            }
+        }
+
+        window.selectManualCurrency = function(curr) {
+            currentCurrency = curr;
+            updateAllPrices();
+        };
+
+        detectUserCountry();
+    </script>
+    <script>
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mainNav = document.getElementById('main-nav');
+        if (mobileBtn && mainNav) {
+            mobileBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('hidden');
+                mainNav.classList.toggle('flex');
+            });
+        }
+    </script>
+    <script src="/js/dw-whatsapp.js?v=1785119059028" defer></script>
+</body>
+</html>

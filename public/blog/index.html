@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>DineWaves - Platform for Premium Digital QR Menus</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DineWaves" />
+    <meta property="og:title" content="DineWaves - Platform for Premium Digital QR Menus" />
+    <meta property="og:description" content="The leading web-app platform for restaurants to develop digital menus, capture customer orders, and integrate live kitchen display systems." />
+    <meta property="og:url" content="https://www.dinewaves.com/" />
+    <meta property="og:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DineWaves - Platform for Premium Digital QR Menus" />
+    <meta name="twitter:description" content="The leading web-app platform for restaurants to develop digital menus, capture customer orders, and integrate live kitchen display systems." />
+    <meta name="twitter:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="description" content="The leading web-app platform for restaurants to develop digital menus, capture customer orders, and integrate live kitchen display systems." />
+    <link rel="canonical" href="https://www.dinewaves.com/blog" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+
+    <!-- Structured Data: BreadcrumbList -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1WKKLXP3HJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1WKKLXP3HJ');
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=1785119059028"/>
+    <link rel="stylesheet" href="/css/polish.css?v=1785119059028" />
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { min-height: max(884px, 100dvh); }
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+
+    <!-- Global Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.dinewaves.com/#website",
+          "url": "https://www.dinewaves.com/",
+          "name": "DineWaves",
+          "description": "Premium Digital QR Menu Platform for Restaurants in India",
+          "publisher": {
+            "@id": "https://www.dinewaves.com/#organization"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.dinewaves.com/#organization",
+          "name": "DineWaves",
+          "url": "https://www.dinewaves.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.dinewaves.com/favicon.png"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-7387340003",
+            "contactType": "customer support",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Hindi"]
+          },
+          "sameAs": [
+            "https://www.instagram.com/dinewaves/"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.dinewaves.com/#software",
+          "name": "DineWaves Digital Menu",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "750",
+            "priceCurrency": "INR"
+          }
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+    <h1 class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;">DineWaves: Premium Digital QR Menu Platform & Restaurant Management System</h1>
+    <!-- TopAppBar (Floating Elegant Glass) -->
+    <header class="fixed top-4 inset-x-4 max-w-7xl mx-auto z-50 bg-white/75 backdrop-blur-xl border border-slate-200/50 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
+        <div class="flex justify-between items-center w-full px-6 h-16">
+            <a href="/" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 bg-primary/10 rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary text-2xl">restaurant_menu</span>
+                </div>
+                <span class="font-headline-sm text-lg font-black tracking-tight text-slate-900">DineWaves</span>
+            </a>
+            <nav class="hidden md:flex gap-8 items-center">
+                <a class="text-xs uppercase font-bold tracking-[0.15em] text-slate-500 hover:text-primary transition-colors duration-200" href="/">Home</a>
+                <a class="text-xs uppercase font-bold tracking-[0.15em] text-slate-500 hover:text-primary transition-colors duration-200" href="/features.html">Features</a>
+                <a class="text-xs uppercase font-bold tracking-[0.15em] text-slate-500 hover:text-primary transition-colors duration-200" href="/pricing.html">Pricing</a>
+                <a class="text-xs uppercase font-bold tracking-[0.15em] text-slate-500 hover:text-primary transition-colors duration-200" href="/faq.html">FAQ</a>
+                <a class="text-xs uppercase font-bold tracking-[0.15em] text-primary border-b-2 border-primary pb-1 transition-all duration-200" href="/blog/">Blog</a>
+            </nav>
+            <a href="/portal/signup?intent=trial" class="bg-slate-900 text-white text-[11px] uppercase tracking-[0.15em] font-bold px-6 py-2.5 rounded-xl active:scale-95 transition-all duration-200 hover:bg-primary text-center">Get Started</a>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24">
+        <div class="max-w-7xl mx-auto px-8 md:px-20">
+            <!-- Hero Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-primary font-bold text-sm tracking-widest uppercase mb-4 block">DineWaves Insights</span>
+                <h1 class="font-display-lg-mobile md:font-display-lg text-on-surface mb-4">Restaurant Growth & Strategy</h1>
+                <p class="text-on-surface-variant max-w-2xl mx-auto">Expert guides, digital menu cost benchmarks, step-by-step setup guides, and marketing tactics to scale your restaurant brand.</p>
+            </div>
+
+            <!-- Blog Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Article 1: Best QR Menu (India Guide) -->
+                <article class="group bg-white rounded-2xl border border-slate-200/50 overflow-hidden flex flex-col hover:shadow-[0_25px_50px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 transition-all duration-500 reveal">
+                    <div class="h-48 relative overflow-hidden bg-slate-100">
+                        <img src="/images/blog-qr-menu-comparison.png" alt="Best QR Code Menu Comparison" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md z-10">India Guide</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant opacity-75 mb-3">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> May 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 9 min read</span>
+                            </div>
+                            <h3 class="font-headline-sm text-lg font-bold mb-3 text-slate-900 group-hover:text-primary transition-colors">
+                                <a href="/blog/best-qr-code-menu-restaurants-india-2026">Best QR Code Menu for Restaurants in India 2026 — Honest Comparison</a>
+                            </h3>
+                            <p class="text-sm text-slate-500 line-clamp-3 mb-6">
+                                Comparing PetSwad, Zyrio, MenuTiger, and DineWaves for Indian restaurants. Price, features, FSSAI support, setup time — everything you need to decide in 2026.
+                            </p>
+                        </div>
+                        <a href="/blog/best-qr-code-menu-restaurants-india-2026" class="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all duration-200 text-sm">
+                            Read Article <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 2: How to Convert Paper to Digital (How-To) -->
+                <article class="group bg-white rounded-2xl border border-slate-200/50 overflow-hidden flex flex-col hover:shadow-[0_25px_50px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 transition-all duration-500 reveal">
+                    <div class="h-48 relative overflow-hidden bg-slate-100">
+                        <img src="/images/blog-paper-to-digital.png" alt="Paper Menu to Digital Menu" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md z-10">How-To</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant opacity-75 mb-3">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> May 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 7 min read</span>
+                            </div>
+                            <h3 class="font-headline-sm text-lg font-bold mb-3 text-slate-900 group-hover:text-primary transition-colors">
+                                <a href="/blog/convert-paper-menu-to-digital-menu-india">How to Convert Your Paper Menu to a Digital Menu in India (Step by Step)</a>
+                            </h3>
+                            <p class="text-sm text-slate-500 line-clamp-3 mb-6">
+                                From WhatsApp-ing your PDF to going live with a QR code on every table — the exact process, real costs, and what to watch out for. India-specific guide.
+                            </p>
+                        </div>
+                        <a href="/blog/convert-paper-menu-to-digital-menu-india" class="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all duration-200 text-sm">
+                            Read Article <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 3: Digital Menu Cost (Pricing) -->
+                <article class="group bg-white rounded-2xl border border-slate-200/50 overflow-hidden flex flex-col hover:shadow-[0_25px_50px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 transition-all duration-500 reveal">
+                    <div class="h-48 relative overflow-hidden bg-slate-100">
+                        <img src="/images/blog-digital-menu-cost.png" alt="Digital Menu Cost in India" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md z-10">Pricing</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant opacity-75 mb-3">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> May 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 6 min read</span>
+                            </div>
+                            <h3 class="font-headline-sm text-lg font-bold mb-3 text-slate-900 group-hover:text-primary transition-colors">
+                                <a href="/blog/digital-menu-cost-india-2026">How Much Does a Digital Menu Cost in India? (2026 Pricing Guide)</a>
+                            </h3>
+                            <p class="text-sm text-slate-500 line-clamp-3 mb-6">
+                                Transparent breakdown of digital menu pricing in India — from free DIY tools to full concierge services. What you actually pay and what you actually get.
+                            </p>
+                        </div>
+                        <a href="/blog/digital-menu-cost-india-2026" class="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all duration-200 text-sm">
+                            Read Article <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 4: FSSAI Compliance (Compliance) -->
+                <article class="bg-surface rounded-2xl border border-outline-variant/20 overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 reveal">
+                    <div class="h-48 bg-gradient-to-tr from-primary/10 to-secondary/10 relative flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-5xl opacity-40">gavel</span>
+                        <span class="absolute top-4 left-4 bg-primary-fixed text-on-primary-fixed text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Compliance</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant opacity-75 mb-3">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> May 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 9 min read</span>
+                            </div>
+                            <h3 class="font-headline-sm text-xl font-bold mb-3 hover:text-primary transition-colors">
+                                <a href="/blog/fssai-compliance-digital-menu-india">FSSAI Compliance for Digital Restaurant Menus in India</a>
+                            </h3>
+                            <p class="text-body-md text-on-surface-variant line-clamp-3 mb-6">
+                                Is your digital menu FSSAI compliant? Learn what Indian restaurants must display on their QR menus under FSSAI regulations — checklist included.
+                            </p>
+                        </div>
+                        <a href="/blog/fssai-compliance-digital-menu-india" class="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all duration-200">
+                            Read Article <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 5: Revenue Tactics (Revenue) -->
+                <article class="group bg-white rounded-2xl border border-slate-200/50 overflow-hidden flex flex-col hover:shadow-[0_25px_50px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 transition-all duration-500 reveal">
+                    <div class="h-48 relative overflow-hidden bg-slate-100">
+                        <img src="/images/blog-revenue-increase.png" alt="Digital Menus Increase Revenue" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md z-10">Revenue</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant opacity-75 mb-3">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> May 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 11 min read</span>
+                            </div>
+                            <h3 class="font-headline-sm text-lg font-bold mb-3 text-slate-900 group-hover:text-primary transition-colors">
+                                <a href="/blog/digital-menu-increase-restaurant-revenue-india">How Digital Menus Increase Revenue for Indian Restaurants</a>
+                            </h3>
+                            <p class="text-sm text-slate-500 line-clamp-3 mb-6">
+                                7 tactics that drive more revenue — food photos, bestseller tags, strategic item placement, combo suggestions. With a ₹ revenue projection for your restaurant size.
+                            </p>
+                        </div>
+                        <a href="/blog/digital-menu-increase-restaurant-revenue-india" class="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all duration-200 text-sm">
+                            Read Article <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 6: QR vs Paper Menu (Comparison) -->
+                <article class="group bg-white rounded-2xl border border-slate-200/50 overflow-hidden flex flex-col hover:shadow-[0_25px_50px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 transition-all duration-500 reveal">
+                    <div class="h-48 relative overflow-hidden bg-slate-100">
+                        <img src="/images/blog-qr-vs-paper.png" alt="QR Menu vs Paper Menu" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md z-10">Comparison</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant opacity-75 mb-3">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> May 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 10 min read</span>
+                            </div>
+                            <h3 class="font-headline-sm text-lg font-bold mb-3 text-slate-900 group-hover:text-primary transition-colors">
+                                <a href="/blog/qr-menu-vs-paper-menu-india">QR Menu vs Paper Menu: Which is Better for Indian Restaurants?</a>
+                            </h3>
+                            <p class="text-sm text-slate-500 line-clamp-3 mb-6">
+                                An honest comparison. QR menus win on cost, hygiene, and flexibility — but paper still has a place in specific scenarios. Full breakdown inside.
+                            </p>
+                        </div>
+                        <a href="/blog/qr-menu-vs-paper-menu-india" class="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all duration-200 text-sm">
+                            Read Article <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 7: Fine Dining QR (Fine Dining) -->
+                <article class="group bg-white rounded-2xl border border-slate-200/50 overflow-hidden flex flex-col hover:shadow-[0_25px_50px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 transition-all duration-500 reveal">
+                    <div class="h-48 relative overflow-hidden bg-slate-100">
+                        <img src="/images/blog-fine-dining.png" alt="Digital Menus for Fine Dining Restaurants" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md z-10">Fine Dining</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant opacity-75 mb-3">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> May 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 10 min read</span>
+                            </div>
+                            <h3 class="font-headline-sm text-lg font-bold mb-3 text-slate-900 group-hover:text-primary transition-colors">
+                                <a href="/blog/digital-menu-fine-dining-restaurants-india">Digital Menus for Fine Dining Restaurants in India — Done Right</a>
+                            </h3>
+                            <p class="text-sm text-slate-500 line-clamp-3 mb-6">
+                                Can digital menus work for premium restaurants? Yes — when implemented right. How India's top dining experiences are going contactless without losing elegance.
+                            </p>
+                        </div>
+                        <a href="/blog/digital-menu-fine-dining-restaurants-india" class="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all duration-200 text-sm">
+                            Read Article <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 9: Best Alternative (Comparison) -->
+                <article class="group bg-white rounded-2xl border border-slate-200/50 overflow-hidden flex flex-col hover:shadow-[0_25px_50px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 transition-all duration-500 reveal">
+                    <div class="h-48 relative overflow-hidden bg-slate-100">
+                        <img src="/images/og-social.png" alt="Best QR Code Menu Alternative" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md z-10">Comparison</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant opacity-75 mb-3">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> May 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 6 min read</span>
+                            </div>
+                            <h3 class="font-headline-sm text-lg font-bold mb-3 text-slate-900 group-hover:text-primary transition-colors">
+                                <a href="/blog/best-qr-code-menu-alternative-2026.html">Why DineWaves is the Best QR Code Menu Alternative for Restaurants in 2026</a>
+                            </h3>
+                            <p class="text-sm text-slate-500 line-clamp-3 mb-6">
+                                Comparing DineWaves against competitors like MenuTiger and ScanEat. Why faster loading, zero app downloads, and better pricing win in 2026.
+                            </p>
+                        </div>
+                        <a href="/blog/best-qr-code-menu-alternative-2026.html" class="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all duration-200 text-sm">
+                            Read Article <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 8: Contactless Setup (Setup Guide) -->
+                <article class="group bg-white rounded-2xl border border-slate-200/50 overflow-hidden flex flex-col hover:shadow-[0_25px_50px_rgba(0,0,0,0.05)] hover:-translate-y-1.5 transition-all duration-500 reveal">
+                    <div class="h-48 relative overflow-hidden bg-slate-100">
+                        <img src="/images/blog-contactless-setup.png" alt="Set Up Contactless QR Menu" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async">
+                        <span class="absolute top-4 left-4 bg-primary text-white text-[9px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md z-10">Setup Guide</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-4 text-xs text-on-surface-variant opacity-75 mb-3">
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">calendar_today</span> May 2026</span>
+                                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 12 min read</span>
+                            </div>
+                            <h3 class="font-headline-sm text-lg font-bold mb-3 text-slate-900 group-hover:text-primary transition-colors">
+                                <a href="/blog/contactless-menu-setup-restaurants-india">How to Set Up a Contactless Menu for Your Restaurant in India</a>
+                            </h3>
+                            <p class="text-sm text-slate-500 line-clamp-3 mb-6">
+                                Complete setup guide — from creating your first digital menu to printing QR codes and training staff. Go live in under 60 minutes.
+                            </p>
+                        </div>
+                        <a href="/blog/contactless-menu-setup-restaurants-india" class="text-primary font-bold inline-flex items-center gap-2 hover:gap-3 transition-all duration-200">
+                            Read Article <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+            
+            <!-- Bottom CTA -->
+            <div class="mt-20 bg-primary text-on-primary rounded-3xl p-12 text-center shadow-2xl shadow-primary/20 reveal">
+                <h3 class="font-display-lg-mobile md:font-display-lg mb-4 text-white">Join 500+ Top Restaurants Already Growing with DineWaves</h3>
+                <p class="text-on-primary-container max-w-2xl mx-auto mb-8 opacity-90">Switch from static paper to premium digital QR menu in 2 minutes. Get started today.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/portal/signup?intent=trial" class="bg-white text-primary font-bold px-8 py-4 rounded-full shadow-lg hover:bg-surface-variant active:scale-95 transition-all duration-200">Get Started</a>
+                    <a href="https://wa.me/917440700785" class="bg-transparent text-white border-2 border-white/40 hover:border-white font-bold px-8 py-4 rounded-full active:scale-95 transition-all duration-200 inline-flex items-center justify-center gap-2">
+                        WhatsApp Concierge
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/20">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 py-20 px-8 md:px-20 max-w-7xl mx-auto">
+            <div class="col-span-1 lg:col-span-1">
+                <div class="flex items-center gap-2 mb-6">
+                    <span class="material-symbols-outlined text-primary text-2xl" data-icon="restaurant_menu">restaurant_menu</span>
+                    <span class="font-headline-sm text-xl text-on-surface font-bold">DineWaves</span>
+                </div>
+                <p class="text-on-surface-variant">
+                    Professional digital menu design service for the modern hospitality industry.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-bold text-on-surface mb-6">Product</h5>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/pricing.html">Pricing</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/portal">Sample Menu</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/features.html">Features</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-on-surface mb-6">Legal</h5>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/privacy.html">Privacy Policy</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/terms.html">Terms of Service</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/refund-cancellation.html">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold text-on-surface mb-6">Company</h5>
+                <ul class="space-y-4">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/about.html">About Us</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/contact.html">Contact Us</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/faq.html">FAQ</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="/blog">Blog</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-outline-variant/20 py-8 px-8 text-center">
+            <p class="text-on-surface-variant opacity-70">
+                © 2026 DineWaves Service. Elevating hospitality through design.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+    <script src="/js/dw-whatsapp.js?v=1785119059028" defer></script>
+</body>
+</html>

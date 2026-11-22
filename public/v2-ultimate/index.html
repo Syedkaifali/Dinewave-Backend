@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DineWaves - Platform for Premium Digital QR Menus</title>
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DineWaves" />
+    <meta property="og:title" content="DineWaves - Platform for Premium Digital QR Menus" />
+    <meta property="og:description" content="The leading web-app platform for restaurants to develop digital menus, capture customer orders, and integrate live kitchen display systems." />
+    <meta property="og:url" content="https://www.dinewaves.com/" />
+    <meta property="og:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DineWaves - Platform for Premium Digital QR Menus" />
+    <meta name="twitter:description" content="The leading web-app platform for restaurants to develop digital menus, capture customer orders, and integrate live kitchen display systems." />
+    <meta name="twitter:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="description" content="The leading web-app platform for restaurants to develop digital menus, capture customer orders, and integrate live kitchen display systems." />
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C8411A', // Signature DineWaves Terracotta Orange
+                        'primary-focus': '#A33010', // Darker brand terracotta
+                        'accent-gold': '#C49A3C', // Premium DineWaves Gold
+                        'accent-gold-dark': '#A3802C',
+                        ink: '#1C1A18', // Deep Charcoal
+                        'cream-bg': '#F7F6F2', // Signature DineWaves Cream
+                        'paper-white': '#FDFCF8', // Soft Ivory Paper
+                        hairline: 'rgba(200, 65, 26, 0.15)',
+                        'hairline-dark': 'rgba(28, 26, 24, 0.08)'
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        luxury: ['"Cinzel"', 'serif']
+                    },
+                    boxShadow: {
+                        'luxe': '0 25px 60px -15px rgba(28, 26, 24, 0.08)',
+                        'glow-brand': '0 0 35px rgba(200, 65, 26, 0.25)',
+                        'glow-gold': '0 0 35px rgba(196, 154, 60, 0.25)',
+                        'glow-emerald': '0 0 35px rgba(26, 122, 74, 0.25)',
+                        'product': 'rgba(28, 26, 24, 0.12) 0px 25px 65px 0px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #030712;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* --- DRASTIC LUXURY ONYX DARK MODE OVERRIDES --- */
+        .bg-cream-bg, body {
+            background-color: #030712 !important;
+            color: #f8fafc !important;
+        }
+        .bg-white {
+            background-color: #0d1222 !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            color: #f8fafc !important;
+        }
+        /* Elevate secondary surfaces */
+        .bg-gray-50, .bg-stone-50, .bg-slate-50, .bg-slate-100 {
+            background-color: #151d30 !important;
+            border-color: rgba(255, 255, 255, 0.06) !important;
+            color: #f1f5f9 !important;
+        }
+        /* Make borders soft and dark-aligned */
+        .border-gray-200, .border-slate-200, .border-gray-100, .border-slate-100 {
+            border-color: rgba(255, 255, 255, 0.08) !important;
+        }
+        /* Premium Glowing Cards on Hover */
+        .hover-tilt-3d:hover {
+            box-shadow: 0 0 35px rgba(200, 65, 26, 0.15), 0 10px 40px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        /* Text readability mapping */
+        .text-slate-800, .text-slate-900, .text-slate-700, .text-gray-800, .text-gray-700, .text-ink {
+            color: #f1f5f9 !important;
+        }
+        .text-slate-500, .text-slate-600, .text-gray-500, .text-gray-600 {
+            color: #cbd5e1 !important;
+        }
+        .text-slate-400, .text-gray-400 {
+            color: #94a3b8 !important;
+        }
+
+        /* Prevent override of accent/success/danger colors */
+        .text-primary, .text-emerald-500, .text-emerald-600, .text-red-500, .text-red-600, .text-[#ff453a], .text-[#C8411A], .text-[#C49A3C], .text-[#652d00] {
+            -webkit-text-fill-color: initial !important;
+            color: currentColor !important;
+        }
+
+        /* Glowing titles with dual-tone metallic gradient */
+        h1, h2, h3, .display-lg {
+            background: linear-gradient(135deg, #ffffff 40%, #cbd5e1 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            display: inline-block;
+        }
+
+        /* Form elements matching graphite glass aesthetics */
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #1e293b !important;
+        }
+        input, select, textarea {
+            background-color: #111827 !important;
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        /* Glassmorphism Navigation */
+        .glass-nav {
+            background: rgba(3, 7, 18, 0.85) !important;
+            backdrop-filter: saturate(180%) blur(20px) !important;
+            -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+        }
+
+        /* Testimonial cards base elevation */
+        .marquee-track div {
+            background-color: #0d1222 !important;
+            border-color: rgba(255, 255, 255, 0.08) !important;
+        }
+
+        /* Retain dark typography for the light comparison pane */
+        .curtain-after, .curtain-after * {
+            color: #1c1a18 !important;
+            -webkit-text-fill-color: initial !important;
+        }
+        .curtain-after h4 {
+            color: #652d00 !important;
+        }
+        .curtain-after .bg-white {
+            background-color: #ffffff !important;
+            color: #1c1a18 !important;
+            border-color: rgba(0,0,0,0.08) !important;
+        }
+
+        /* Ambient spotlight mesh backgrounds optimized for premium dark mode */
+        .spotlight-brand {
+            background: radial-gradient(circle at 50% 50%, rgba(200, 65, 26, 0.15) 0%, transparent 70%);
+        }
+        .spotlight-gold {
+            background: radial-gradient(circle at 50% 50%, rgba(196, 154, 60, 0.12) 0%, transparent 70%);
+        }
+
+        /* Premium scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712 !important;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b !important;
+            border-radius: 4px;
+            border: 2px solid #030712 !important;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2e3b56 !important;
+        }
+
+        /* Apple Tracking & Typography */
+        .apple-tracking {
+            letter-spacing: -0.025em;
+        }
+        .hero-display {
+            font-size: clamp(48px, 7.5vw, 96px);
+            font-weight: 800;
+            line-height: 1.01;
+            letter-spacing: -0.045em;
+        }
+
+        /* 3D Perspective Space for table elements */
+        .perspective-stage {
+            perspective: 1500px;
+        }
+        .tilt-card-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Glowing interactive border cards for light mode */
+        .glow-border {
+            position: relative;
+        }
+        .glow-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(90deg, #C8411A, #C49A3C, #1A7A4A, #C8411A);
+            background-size: 300% 300%;
+            z-index: -1;
+            border-radius: inherit;
+            opacity: 0.12;
+            transition: opacity 0.3s ease;
+            animation: borderShift 8s infinite linear;
+        }
+        .glow-border:hover::after {
+            opacity: 0.35;
+        }
+        @keyframes borderShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Magical Levitation for Tabletop Standee */
+        @keyframes floatElement {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        .floating-container {
+            animation: floatElement 6s ease-in-out infinite;
+        }
+
+        /* Cinematic Scroll Reveals */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Premium Sliders */
+        input[type="range"]::-webkit-slider-runnable-track {
+            border-radius: 9999px;
+            height: 6px;
+        }
+
+        /* Simulated Smartphone Bezel (Titanium Black Edition) */
+        .iphone-shell {
+            background: linear-gradient(135deg, #2d2b29 0%, #161514 100%);
+            border: 6px solid #3d3b38;
+            border-radius: 54px;
+            padding: 8px;
+            box-shadow: 
+                0 45px 90px -15px rgba(28, 26, 24, 0.28), 
+                0 0 50px rgba(200, 65, 26, 0.12),
+                inset 0 1px 3px rgba(255, 255, 255, 0.12);
+            position: relative;
+        }
+        .iphone-screen {
+            border-radius: 46px;
+            overflow: hidden;
+            position: relative;
+            background: #ffffff;
+            height: 640px;
+            border: 1px solid rgba(0, 0, 0, 0.8);
+        }
+
+        /* Dynamic Island */
+        .dynamic-island {
+            width: 110px;
+            height: 28px;
+            background: #1C1A18;
+            border-radius: 20px;
+            position: absolute;
+            top: 7px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+        }
+        .dynamic-island.expanded {
+            width: 270px;
+            height: 48px;
+            background: #1C1A18;
+        }
+
+        /* Curtain comparison slider */
+        .curtain-container {
+            position: relative;
+            width: 100%;
+            height: 540px;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(28,26,24,0.1);
+            border: 1px solid rgba(28,26,24,0.06);
+        }
+        .curtain-before {
+            position: absolute;
+            inset: 0;
+            background: #F4F1EA;
+            z-index: 10;
+        }
+        .curtain-after {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            z-index: 20;
+            background: #FDFCF8;
+            border-right: 3px solid #C8411A;
+            overflow: hidden;
+            transition: width 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .comparison-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #C8411A;
+            z-index: 30;
+            transform: translateX(-50%);
+            pointer-events: none;
+            transition: left 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .comparison-handle-knob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            background: #ffffff;
+            border: 3px solid #C8411A;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #C8411A;
+            font-weight: 900;
+            font-size: 16px;
+            box-shadow: 0 6px 15px rgba(28,26,24,0.25);
+            z-index: 35;
+        }
+
+        /* Laser sweep beam */
+        @keyframes scanLaser {
+            0% { top: 0%; opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .laser-line {
+            animation: scanLaser 2.8s ease-in-out infinite;
+        }
+
+        /* Flying docket physics */
+        @keyframes flyOrder {
+            0% { transform: scale(1) translate(0, 0) rotate(0deg); opacity: 1; }
+            45% { transform: scale(0.6) translate(140px, -180px) rotate(25deg); opacity: 0.8; filter: drop-shadow(0 15px 30px rgba(200,65,26,0.3)); }
+            100% { transform: scale(0) translate(280px, -360px) rotate(55deg); opacity: 0; }
+        }
+        .flying-ticket {
+            animation: flyOrder 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Phone UI Drawer styles */
+        .upsell-drawer {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-radius: 24px 24px 0 0;
+            box-shadow: 0 -15px 30px rgba(28,26,24,0.15);
+            z-index: 40;
+            transition: bottom 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-top: 1px solid rgba(28,26,24,0.06);
+        }
+        .upsell-drawer.open {
+            bottom: 0;
+        }
+
+        /* Testimonial card marquee scroll */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 35s linear infinite;
+        }
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* --- UNIVERSAL 3D CARD HOVER & EXTRUSIONS --- */
+        .hover-tilt-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.25s ease;
+        }
+        .extrude-3d {
+            transform: translateZ(30px);
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .extrude-3d-lg {
+            transform: translateZ(45px);
+            transform-style: preserve-3d;
+            transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* --- 3D ISOMETRIC PLAYGROUND VIEW --- */
+        .isometric-stage {
+            perspective: 2500px;
+            transform-style: preserve-3d;
+        }
+        .isometric-grid {
+            transform: rotateX(12deg) rotateY(-8deg) rotateZ(1deg);
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* Mobile: disable isometric rotation for absolute reading comfort */
+        @media (max-width: 1024px) {
+            .isometric-grid {
+                transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) !important;
+            }
+        }
+        .isometric-grid:hover,
+        .isometric-grid.active-flat {
+            transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        }
+
+        /* --- 3D PARALLAX AMBIENT ORBS --- */
+        .parallax-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.12;
+            transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+    </style>
+
+    <!-- Global Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.dinewaves.com/#website",
+          "url": "https://www.dinewaves.com/",
+          "name": "DineWaves",
+          "description": "Premium Digital QR Menu Platform for Restaurants in India",
+          "publisher": {
+            "@id": "https://www.dinewaves.com/#organization"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.dinewaves.com/#organization",
+          "name": "DineWaves",
+          "url": "https://www.dinewaves.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.dinewaves.com/favicon.png"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-7387340003",
+            "contactType": "customer support",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Hindi"]
+          },
+          "sameAs": [
+            "https://www.instagram.com/dinewaves/"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.dinewaves.com/#software",
+          "name": "DineWaves Digital Menu",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "750",
+            "priceCurrency": "INR"
+          }
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body class="pt-[52px] selection:bg-primary selection:text-white bg-cream-bg text-ink">
+    <h1 class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;">DineWaves: Premium Digital QR Menu Platform & Restaurant Management System</h1>
+
+    <!-- 3D Parallax Ambient Background Orbs -->
+    <div class="absolute inset-x-0 top-0 h-[3800px] overflow-hidden pointer-events-none z-0">
+        <div id="parallax-orb-1" class="parallax-orb w-96 h-96 bg-primary/10 top-20 -left-20"></div>
+        <div id="parallax-orb-2" class="parallax-orb w-[450px] h-[450px] bg-[#C49A3C]/10 top-[600px] -right-32"></div>
+        <div id="parallax-orb-3" class="parallax-orb w-80 h-80 bg-emerald-500/10 top-[1400px] left-1/3"></div>
+        <div id="parallax-orb-4" class="parallax-orb w-[500px] h-[500px] bg-primary/5 top-[2200px] -left-32"></div>
+    </div>
+
+    <!-- Fixed Header Glassmorphism Navigation -->
+    <nav class="fixed top-0 left-0 w-full h-[52px] glass-nav flex items-center justify-between px-6 lg:px-20 z-50 border-b border-gray-200/50">
+        <div class="flex items-center space-x-8">
+            <span class="font-extrabold text-[17px] text-ink select-none tracking-tight flex items-center gap-2">
+                <span class="text-primary text-xl">🌊</span> DineWaves <span class="text-[9px] bg-primary/10 text-primary font-black px-2.5 py-0.5 rounded border border-primary/20">PRO</span>
+            </span>
+            <div class="hidden lg:flex space-x-6 text-[13px] text-gray-500 font-medium">
+                <a href="#hero" class="hover:text-primary transition-colors">Overview</a>
+                <a href="#comparison" class="hover:text-primary transition-colors">Visual Shock</a>
+                <a href="#solution" class="hover:text-primary transition-colors">Interactive App</a>
+                <a href="#kds-dashboard" class="hover:text-primary transition-colors">Live Dashboard</a>
+                <a href="#standee-customizer" class="hover:text-primary transition-colors">QR Customizer</a>
+                <a href="#calculator" class="hover:text-primary transition-colors">Margin Recovery</a>
+                <a href="#pricing" class="hover:text-primary transition-colors">Pricing</a>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <a href="https://wa.me/917440700785?text=Hi%20DineWaves%2C%20I'd%20like%20to%20get%20a%2060-second%20demo." target="_blank" class="hidden sm:inline text-xs font-bold text-gray-500 hover:text-ink transition-colors">Chat with Sales</a>
+            <a href="#pricing" class="bg-primary hover:bg-primary-focus text-white px-5 py-2.5 rounded-full text-xs font-bold transition-all hover:scale-105 active:scale-95 shadow-glow-brand border border-white/10">Get Live Menu</a>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: THE HIGH-IMPACT HERO WITH LIVE DUST CANVAS PARTICLES -->
+    <section id="hero" class="bg-cream-bg pt-24 pb-16 px-6 lg:px-20 text-center relative overflow-hidden">
+        <!-- Interactive background particles canvas -->
+        <canvas id="hero-particles" class="absolute inset-0 w-full h-full pointer-events-none opacity-45"></canvas>
+
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -top-20 left-1/3 w-[400px] h-[400px] bg-accent-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto space-y-8 relative z-10">
+            <span class="text-[10px] font-black tracking-[0.4em] text-primary bg-primary/5 border border-primary/20 rounded-full px-5 py-2 shadow-glow-brand animate-pulse inline-block leading-none">RE-ENGINEERING RESTAURANT REVENUE</span>
+            
+            <h1 class="hero-display text-ink leading-[1.01] apple-tracking">
+                Your Restaurant Vibe, <br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-amber-600 to-accent-gold">Digitized in Luxury High-Fidelity.</span>
+            </h1>
+
+            <p class="text-base lg:text-lg text-gray-500 max-w-2xl mx-auto leading-relaxed apple-tracking">
+                Stop forcing guests to wait, squeeze, and squint at generic, blurry PDF menus. DineWaves transforms table checkouts into an immersive, zero-friction experience that boosts Average Order Values by <b>25.4%</b> with flat, <b>₹0 commission billing</b>.
+            </p>
+
+            <!-- Real-Time Theme swapping showcase -->
+            <div class="bg-white/80 border border-gray-200/80 max-w-sm mx-auto p-1.5 rounded-2xl flex justify-between items-center gap-2 text-xs font-bold shadow-sm">
+                <span class="text-[8px] text-gray-400 pl-2 uppercase tracking-widest font-black shrink-0">CHOOSE BRAND VIBE:</span>
+                <div class="flex gap-1 flex-grow justify-end">
+                    <button onclick="setHeroVibe('steakhse')" id="vibe-btn-steakhse" class="bg-primary text-white px-3.5 py-1.5 rounded-xl transition-all font-bold cursor-pointer border-0">🥩 Steakhouse</button>
+                    <button onclick="setHeroVibe('cafe')" id="vibe-btn-cafe" class="text-gray-500 hover:text-ink px-3.5 py-1.5 rounded-xl transition-all bg-transparent border-0 cursor-pointer">🌱 Cafe</button>
+                    <button onclick="setHeroVibe('club')" id="vibe-btn-club" class="text-gray-500 hover:text-ink px-3.5 py-1.5 rounded-xl transition-all bg-transparent border-0 cursor-pointer">🌃 Lounge</button>
+                </div>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#pricing" class="w-full sm:w-auto bg-primary hover:bg-primary-focus text-white text-[15px] font-bold rounded-full px-8 py-4 shadow-glow-brand hover:scale-105 active:scale-95 transition-all border border-white/10 text-center">Launch Your Menu</a>
+                <a href="#solution" class="w-full sm:w-auto bg-[#e8e4dc] hover:bg-[#d8d4cc] text-slate-800 text-[15px] font-bold rounded-full px-8 py-4 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 border border-gray-300">
+                    <span>Try Interactive Simulator</span>
+                    <span class="text-xs">↓</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Floating Hero Device Showcase -->
+        <div class="max-w-5xl mx-auto mt-20 relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-cream-bg via-transparent to-transparent z-10 pointer-events-none"></div>
+            
+            <div class="relative bg-paper-white border border-gray-200/60 rounded-3xl p-6 shadow-product overflow-hidden max-w-4xl mx-auto">
+                <!-- Theme Preview Banner inside image frame -->
+                <div class="absolute top-8 left-8 z-20 text-left bg-white/95 border border-gray-200 p-5 rounded-2xl shadow-luxe max-w-[250px] backdrop-blur-md">
+                    <span id="hero-vibe-tag" class="text-[9px] bg-red-500/10 text-red-600 font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider block w-fit mb-2">LUXURY STEAKHOUSE</span>
+                    <h5 id="hero-vibe-title" class="font-serif font-bold text-slate-800 text-base leading-tight">Imperial Mahogany Vibe</h5>
+                    <p id="hero-vibe-desc" class="text-[9.5px] text-gray-400 mt-1.5 leading-relaxed">Warm golds, elegant serif borders, high-res flame grilling photography.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pt-16 md:pt-0">
+                    <div class="md:col-span-5 p-8 text-left space-y-4">
+                        <span class="text-[10px] font-black tracking-[0.25em] text-accent-gold uppercase">THE DINEWAVES DIFFERENCE</span>
+                        <h4 class="font-display font-bold text-2xl text-slate-800 leading-tight">A Catalog That Feels Like Fine Art.</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed">
+                            No sterile generic forms. DineWaves formats your menu categories into a beautiful grid with immersive visuals that elevate your dishes, driving customer desire and higher ticket purchases.
+                        </p>
+                    </div>
+                    <!-- Hero Menu Image Mock -->
+                    <div class="md:col-span-7 bg-white p-6 rounded-2xl border border-gray-200 flex justify-center items-center">
+                        <img id="hero-showcase-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Grilling T-bone Steak" class="w-full h-80 object-cover rounded-xl shadow-md transition-all duration-500" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: VISUAL SHOCK CURTAIN (Light Mode Contrast) -->
+    <section id="comparison" class="bg-cream-bg py-24 px-6 lg:px-20 text-slate-800 relative border-t border-gray-200/50">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(200,65,26,0.06),transparent_70%)] pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10 scroll-reveal">
+            <!-- Left Narrative -->
+            <div class="lg:col-span-5 text-left space-y-6">
+                <span class="text-[10px] font-black tracking-[0.3em] text-[#C8411A] uppercase block">THE REPUTATION AUDIT</span>
+                <h3 class="font-display font-extrabold text-3xl lg:text-4xl text-slate-800 leading-tight">Does Your Menu Make Your Brand Look Cheap?</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">
+                    Pinch-to-zoom is the ultimate conversion killer. If guests struggle to read small text over high-contrast phone screens, they order less, turn tables slower, and leave frustrated. 
+                </p>
+                <div class="space-y-4 pt-2">
+                    <div class="flex items-start gap-3 text-xs">
+                        <span class="text-red-500 text-sm shrink-0">✖</span>
+                        <p class="text-gray-600"><b>Traditional Scanned PDF:</b> Massive 15MB weight, blurry typography, zero vegetarian/vegan labels, zero up-sell suggestive pairings.</p>
+                    </div>
+                    <div class="flex items-start gap-3 text-xs">
+                        <span class="text-emerald-600 text-sm shrink-0">✔</span>
+                        <p class="text-gray-600"><b>DineWaves Luxury Catalog:</b> 0.5-second instant loading, automatic tag matching, responsive design, and smooth material aesthetics.</p>
+                    </div>
+                </div>
+
+                <!-- Slide curtain indicator slider -->
+                <div class="bg-white border border-gray-200 p-4 rounded-2xl space-y-3 shadow-sm">
+                    <label class="text-[10px] font-black tracking-wider text-slate-400 block uppercase">Interactive Split Controller</label>
+                    <input type="range" id="curtain-slider" min="0" max="100" value="50" oninput="runSplitCurtain(this.value)" class="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary" />
+                    <div class="flex justify-between text-[9px] text-gray-400 font-bold">
+                        <span>🔴 BLURRY PDF</span>
+                        <span>🟢 DINEWAVES PREMIUM</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Interactive Curtain Sandbox -->
+            <div class="lg:col-span-7">
+                <div class="curtain-container select-none relative bg-white">
+                    
+                    <!-- Side 1: Scanned PDF menu -->
+                    <div class="curtain-before p-8 flex flex-col justify-between text-left h-full">
+                        <div class="space-y-4 max-w-sm">
+                            <span class="text-[9px] bg-red-500/10 text-red-600 border border-red-500/20 px-2 py-0.5 rounded-full uppercase font-black tracking-widest w-fit block">Legacy Scanned File</span>
+                            <h4 class="font-mono text-xl text-slate-600 font-bold">T-Bone Steak - $38.00</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed">
+                                Unreadable text. Waiters spend valuable table time manually taking drink orders because guests cannot read the font.
+                            </p>
+                        </div>
+                        <div class="border border-gray-200 bg-gray-50 p-4 rounded-xl text-xs space-y-2 relative max-w-sm">
+                            <div class="absolute inset-0 bg-slate-950/50 rounded-xl flex items-center justify-center text-red-500 font-black tracking-wider text-[10px]">Pinch-To-Zoom Barrier</div>
+                            <div class="flex justify-between text-slate-400"><span class="font-mono">1. Garlic Bread</span> <span>$8.00</span></div>
+                            <div class="flex justify-between text-slate-400"><span class="font-mono">2. Onion Rings</span> <span>$10.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Side 2: DineWaves Luxury (Panned overlay) -->
+                    <div id="curtain-after-pane" class="curtain-after h-full">
+                        <div class="p-8 flex flex-col justify-between text-left h-full w-[500px]">
+                            <div class="space-y-4 max-w-sm">
+                                <span class="text-[9px] bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-full uppercase font-black tracking-widest w-fit block">DineWaves Vibe</span>
+                                <h4 class="font-serif font-black text-2xl text-[#652d00] leading-none">Prime Grilled T-Bone</h4>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    Premium food imagery, automatic allergen badges (gluten-free), and smart recommended beverage pairings inside an interactive viewport.
+                                </p>
+                            </div>
+                            <div class="bg-white border border-slate-200/60 p-4 rounded-2xl shadow-md space-y-3 max-w-sm">
+                                <div class="flex justify-between items-center text-xs">
+                                    <span class="font-bold text-slate-800">Prime Cut T-Bone</span>
+                                    <span class="text-amber-600 text-[8px] font-black border border-amber-300 px-2 py-0.5 rounded-full bg-amber-50">GLUTEN FREE</span>
+                                </div>
+                                <div class="flex justify-between items-center text-xs text-slate-500">
+                                    <span>Medium rare with black pepper sauce.</span>
+                                    <span class="font-bold text-slate-800">$38.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Split Handle -->
+                    <div id="curtain-handle" class="comparison-handle" style="left: 50%;">
+                        <div class="comparison-handle-knob">↔</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: WORKSPACE PLAYGROUND (Web + KDS Linked) -->
+    <section id="solution" class="bg-cream-bg py-24 px-6 lg:px-20 text-slate-800 text-center relative border-t border-b border-gray-200/50">
+        <div class="max-w-4xl mx-auto space-y-4 mb-16 relative z-10 scroll-reveal">
+            <span class="inline-block bg-primary/10 border border-primary/20 text-primary font-bold text-xs px-4.5 py-2 rounded-full uppercase tracking-wider shadow-glow-brand animate-pulse">LIVE PRODUCT SIMULATOR</span>
+            <h2 class="display-lg text-ink">Interact with the real-time software.</h2>
+            <p class="body-large text-gray-500 max-w-xl mx-auto">
+                No mockups, static diagrams, or videos. Play with the smartphone catalog on the left, place an order, and watch it **fly over instantly** to the Kitchen Display System (KDS) on the right!
+            </p>
+        </div>
+
+        <div class="isometric-stage max-w-[1100px] mx-auto relative z-10 scroll-reveal">
+            <div id="isometric-sim-grid" class="isometric-grid grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Option Controllers -->
+            <div class="lg:col-span-3 space-y-3">
+                <button onclick="changeMockFormat(1)" id="opt-btn-1" class="w-full text-left p-5 rounded-2xl border-2 border-primary bg-primary/5 cursor-pointer focus:outline-none transition-all duration-300">
+                    <span class="text-xs font-bold text-primary block mb-1">FORMAT 1</span>
+                    <h5 class="text-sm font-bold text-slate-800 mb-1">Interactive Web App</h5>
+                    <p class="text-[10px] text-gray-500 leading-normal">Diet toggles, automatic pairings, modifiers, and instant cart tracking.</p>
+                </button>
+                
+                <button onclick="changeMockFormat(2)" id="opt-btn-2" class="w-full text-left p-5 rounded-2xl border border-gray-200 bg-white/40 hover:bg-white/80 cursor-pointer focus:outline-none transition-all duration-300">
+                    <span class="text-xs font-bold text-slate-400 block mb-1">FORMAT 2</span>
+                    <h5 class="text-sm font-bold text-slate-600 mb-1">Vector Zoom Menu</h5>
+                    <p class="text-[10px] text-gray-400 leading-normal">A high-density layout with active panning lens magnification.</p>
+                </button>
+
+                <button onclick="changeMockFormat(3)" id="opt-btn-3" class="w-full text-left p-5 rounded-2xl border border-gray-200 bg-white/40 hover:bg-white/80 cursor-pointer focus:outline-none transition-all duration-300">
+                    <span class="text-xs font-bold text-slate-400 block mb-1">FORMAT 3</span>
+                    <h5 class="text-sm font-bold text-slate-600 mb-1">3D Flipbook Module</h5>
+                    <p class="text-[10px] text-gray-400 leading-normal">Perfect for multi-page paper photographs with page-flip animations.</p>
+                </button>
+            </div>
+
+            <!-- Middle: Interactive iOS Simulator -->
+            <div class="lg:col-span-5 flex justify-center items-center bg-white border border-gray-200 rounded-3xl p-6 shadow-inner min-h-[660px]">
+                <div class="iphone-shell w-full max-w-[305px] relative">
+                    <!-- Absolute Flying Docket representation for animation -->
+                    <div id="sim-flying-ticket" class="hidden absolute top-[180px] left-[50px] w-[180px] h-[72px] bg-white border border-slate-300 shadow-luxe rounded-xl z-50 p-2.5 text-left text-slate-800">
+                        <div class="flex justify-between items-center text-[9px] font-bold">
+                            <span>Table 12 Docket</span>
+                            <span class="text-primary font-black">Transmitting...</span>
+                        </div>
+                        <p class="text-[8px] text-slate-400 mt-1">Routing via socket stream...</p>
+                    </div>
+
+                    <div class="iphone-screen flex flex-col justify-between">
+                        
+                        <!-- iOS top strip -->
+                        <div class="status-bar" id="island-status-bar" style="color: #1d1d1f">
+                            <span id="simulator-time">12:30 PM</span>
+                            <div class="flex items-center gap-1 text-[9px] font-black">
+                                <span>📶</span>
+                                <span>5G</span>
+                                <span class="scale-90">🔋</span>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Island Pill -->
+                        <div id="island-pill" class="dynamic-island">
+                            <div class="w-2.5 h-2.5 rounded-full bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">
+                                <div class="w-1 h-1 rounded-full bg-blue-900"></div>
+                            </div>
+                            <!-- Dynamic Content Area -->
+                            <div id="island-text" class="hidden text-white text-[8px] font-black px-1.5 truncate"></div>
+                            <div class="w-1.5 h-1.5 rounded-full bg-slate-950 ml-auto shrink-0 mr-0.5"></div>
+                        </div>
+
+                        <!-- Interactive Web Theme Chooser inside Simulator -->
+                        <div class="absolute top-[38px] inset-x-0 bg-white/95 backdrop-blur-md border-b border-gray-200/60 py-2 px-4 flex justify-between items-center z-20 text-[9px] font-bold shadow-sm">
+                            <span class="text-[8px] text-gray-400 uppercase tracking-widest">BRANDING THEME:</span>
+                            <div class="flex gap-1.5">
+                                <button onclick="switchSimTheme('light')" class="w-3.5 h-3.5 rounded-full bg-stone-100 border border-gray-300 focus:outline-none cursor-pointer"></button>
+                                <button onclick="switchSimTheme('wood')" class="w-3.5 h-3.5 rounded-full bg-[#ebd2a0] border border-amber-300 focus:outline-none cursor-pointer"></button>
+                                <button onclick="switchSimTheme('dark')" class="w-3.5 h-3.5 rounded-full bg-slate-900 border border-slate-700 focus:outline-none cursor-pointer"></button>
+                            </div>
+                        </div>
+
+                        <!-- Panel 1: Interactive App (Web) -->
+                        <div id="sim-view-web" class="flex flex-col flex-grow pt-[72px] pb-[52px] h-full overflow-hidden text-gray-900">
+                            <div id="sim-scroll-body" class="flex-grow overflow-y-auto px-4 pb-4">
+                                <div class="text-center py-4 border-b border-slate-100 mb-3">
+                                    <h6 class="font-luxury text-[11px] font-bold text-primary tracking-widest leading-none">THE SHIVALIK GRILL</h6>
+                                    <p class="text-[7px] text-slate-400 uppercase tracking-[0.2em] font-bold mt-1">Gourmet Fine Dining</p>
+                                </div>
+
+                                <div class="relative mb-3 bg-white border border-slate-200/80 rounded-xl p-1 shadow-sm flex items-center gap-1.5 text-[10px]">
+                                    <span class="pl-2">🔍</span>
+                                    <input type="text" oninput="searchDishes(this.value)" placeholder="Search dishes (e.g. Tikka)..." class="w-full text-[9px] py-1 bg-transparent border-0 outline-none focus:ring-0 text-slate-800 font-bold" />
+                                </div>
+
+                                <!-- Category Pills -->
+                                <div class="flex gap-1 overflow-x-auto pb-2 text-[9px] font-bold mb-3 border-b border-slate-100" id="sim-category-strip">
+                                    <button onclick="selectSimCategory('starters')" id="sim-cat-starters" class="bg-primary text-white px-3 py-1 rounded-full border-0 font-bold cursor-pointer shrink-0">Starters</button>
+                                    <button onclick="selectSimCategory('main')" id="sim-cat-main" class="bg-white text-slate-500 border border-slate-200 px-3 py-1 rounded-full font-bold cursor-pointer shrink-0">Mains</button>
+                                    <button onclick="selectSimCategory('desserts')" id="sim-cat-desserts" class="bg-white text-slate-500 border border-slate-200 px-3 py-1 rounded-full font-bold cursor-pointer shrink-0">Desserts</button>
+                                </div>
+
+                                <!-- Items List -->
+                                <div class="space-y-2" id="sim-items-list">
+                                    
+                                    <div class="sim-item-card flex gap-2 bg-white p-2.5 rounded-xl border border-slate-100 items-center shadow-sm" data-cat="starters">
+                                        <div class="w-11 h-11 rounded-lg bg-slate-100 overflow-hidden shrink-0">
+                                            <img alt="Restaurant dining and food experience" src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover" />
+                                        </div>
+                                        <div class="flex-grow min-w-0 text-left">
+                                            <div class="flex justify-between items-center mb-0.5">
+                                                <span class="font-bold text-[11px] truncate text-slate-800">Paneer Tikka</span>
+                                                <span class="text-green-600 text-[6.5px] font-extrabold border border-green-200 px-1 rounded bg-green-50 scale-90 shrink-0">VEG</span>
+                                            </div>
+                                            <p class="text-[7.5px] text-slate-400 truncate mb-1">Tandoori-fired cottage cheese.</p>
+                                            <div class="flex justify-between items-center">
+                                                <span class="font-black text-xs text-primary">₹225</span>
+                                                <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-2 py-0.5 scale-90 shadow-sm">
+                                                    <button onclick="adjustSimCart(1, -1)" class="text-primary font-bold text-xs bg-transparent border-0 cursor-pointer p-0">-</button>
+                                                    <span id="sim-qty-1" class="text-xs font-bold w-3 text-center">0</span>
+                                                    <button onclick="adjustSimCart(1, 1)" class="text-primary font-bold text-xs bg-transparent border-0 cursor-pointer p-0">+</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="sim-item-card flex gap-2 bg-white p-2.5 rounded-xl border border-slate-100 items-center shadow-sm" data-cat="starters">
+                                        <div class="w-11 h-11 rounded-lg bg-slate-100 overflow-hidden shrink-0">
+                                            <img alt="Restaurant dining and food experience" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover" />
+                                        </div>
+                                        <div class="flex-grow min-w-0 text-left">
+                                            <div class="flex justify-between items-center mb-0.5">
+                                                <span class="font-bold text-[11px] truncate text-slate-800">Chicken Seekh</span>
+                                                <span class="text-red-600 text-[6.5px] font-extrabold border border-red-200 px-1 rounded bg-red-50 scale-90 shrink-0">NV</span>
+                                            </div>
+                                            <p class="text-[7.5px] text-slate-400 truncate mb-1">Tender spiced minced skewered skewers.</p>
+                                            <div class="flex justify-between items-center">
+                                                <span class="font-black text-xs text-primary">₹280</span>
+                                                <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-2 py-0.5 scale-90 shadow-sm">
+                                                    <button onclick="adjustSimCart(2, -1)" class="text-primary font-bold text-xs bg-transparent border-0 cursor-pointer p-0">-</button>
+                                                    <span id="sim-qty-2" class="text-xs font-bold w-3 text-center">0</span>
+                                                    <button onclick="adjustSimCart(2, 1)" class="text-primary font-bold text-xs bg-transparent border-0 cursor-pointer p-0">+</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="sim-item-card hidden flex gap-2 bg-white p-2.5 rounded-xl border border-slate-100 items-center shadow-sm" data-cat="main">
+                                        <div class="w-11 h-11 rounded-lg bg-slate-100 overflow-hidden shrink-0">
+                                            <img alt="Restaurant dining and food experience" src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=150&q=80" class="w-full h-full object-cover" />
+                                        </div>
+                                        <div class="flex-grow min-w-0 text-left">
+                                            <div class="flex justify-between items-center mb-0.5">
+                                                <span class="font-bold text-[11px] truncate text-slate-800">Butter Chicken</span>
+                                                <span class="text-red-600 text-[6.5px] font-extrabold border border-red-200 px-1 rounded bg-red-50 scale-90 shrink-0">NV</span>
+                                            </div>
+                                            <p class="text-[7.5px] text-slate-400 truncate mb-1">Roasted chicken in butter-creamed gravy.</p>
+                                            <div class="flex justify-between items-center">
+                                                <span class="font-black text-xs text-primary">₹380</span>
+                                                <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-2 py-0.5 scale-90 shadow-sm">
+                                                    <button onclick="adjustSimCart(3, -1)" class="text-primary font-bold text-xs bg-transparent border-0 cursor-pointer p-0">-</button>
+                                                    <span id="sim-qty-3" class="text-xs font-bold w-3 text-center">0</span>
+                                                    <button onclick="adjustSimCart(3, 1)" class="text-primary font-bold text-xs bg-transparent border-0 cursor-pointer p-0">+</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Bottom bar inside Smartphone screen -->
+                            <div class="absolute bottom-0 inset-x-0 bg-white border-t border-slate-100 p-3 flex justify-between items-center z-20 shadow-lg">
+                                <div class="text-left">
+                                    <p id="sim-cart-badge" class="text-[8px] text-slate-400 uppercase font-black leading-none mb-1">0 items</p>
+                                    <p id="sim-cart-total" class="text-sm font-black text-slate-800 leading-none">₹0</p>
+                                </div>
+                                <button onclick="fireOrderToKds()" class="bg-primary hover:bg-primary-focus text-white text-[10px] font-bold px-4 py-2 rounded-xl border-0 cursor-pointer transition-all">
+                                    Send to Kitchen
+                                </button>
+                            </div>
+
+                            <!-- Custom Pairings upsell drawer -->
+                            <div id="sim-upsell-drawer" class="upsell-drawer p-4 text-left">
+                                <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+                                <span class="text-[7px] bg-amber-100 text-amber-700 font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider block w-fit mb-1">CHEF RECOMMENDATION</span>
+                                <h6 class="text-xs font-bold text-slate-800" id="sim-upsell-title">Pairing suggestion</h6>
+                                <p class="text-[8px] text-slate-400 mt-1 leading-normal">Enhance this starter with our signature beverage pairing:</p>
+                                
+                                <div class="my-3 text-[9px] bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex justify-between items-center cursor-pointer">
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" id="sim-addon-cb" class="rounded text-primary focus:ring-0 w-3.5 h-3.5 border-slate-300" />
+                                        <span class="font-bold text-slate-700">Premium Mint Mojito Mocktail</span>
+                                    </div>
+                                    <span class="text-primary font-black">+₹120</span>
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <button onclick="closeSimDrawer(false)" class="flex-1 bg-slate-100 text-slate-400 py-2.5 rounded-lg text-[9px] font-bold border-0 cursor-pointer">Skip</button>
+                                    <button onclick="closeSimDrawer(true)" class="flex-1 bg-primary text-white py-2.5 rounded-lg text-[9px] font-bold border-0 cursor-pointer">Pair Beverage</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Vector Magnifier -->
+                        <div id="sim-view-pdf" class="hidden flex-col flex-grow pt-[44px] pb-[20px] px-3 bg-white h-full overflow-hidden">
+                            <p class="text-[8px] text-slate-400 font-bold uppercase tracking-wider mb-2 text-left">ZOOM VIEWPORT:</p>
+                            <div class="bg-stone-50 rounded-2xl flex-grow p-4 relative overflow-hidden flex flex-col justify-between border border-slate-200" id="magnifier-lens">
+                                <div id="magnifier-pdf-canvas" class="w-full h-full flex flex-col justify-between transition-all duration-300 origin-top-left">
+                                    <div class="text-center mb-6 border-b border-slate-200 pb-2">
+                                        <h5 class="font-serif text-xs font-black tracking-widest text-stone-900 leading-none">THE SHIVALIK GRILL</h5>
+                                    </div>
+                                    <div class="space-y-4 text-[9px] text-left text-slate-800">
+                                        <div class="flex justify-between border-b border-dotted border-stone-300 pb-0.5">
+                                            <span class="font-bold">Paneer Tikka</span>
+                                            <span class="font-bold">₹225</span>
+                                        </div>
+                                        <div class="flex justify-between border-b border-dotted border-stone-300 pb-0.5">
+                                            <span class="font-bold">Chicken Seekh</span>
+                                            <span class="font-bold">₹280</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3: 3D Flipbook Booklet -->
+                        <div id="sim-view-book" class="hidden flex-col flex-grow pt-[44px] pb-[20px] px-3 bg-[#f5f3ec] h-full overflow-hidden">
+                            <div class="bg-white rounded-2xl flex-grow p-5 flex flex-col justify-between border border-slate-200 shadow-inner relative overflow-hidden">
+                                <div class="text-center">
+                                    <h5 class="font-serif text-xs font-black text-slate-900 uppercase tracking-wider leading-none">3D Flipbook Simulator</h5>
+                                    <p class="text-[7px] text-slate-400 uppercase tracking-widest mt-1">Simulated swipe page turns</p>
+                                </div>
+                                <div class="w-full h-44 bg-slate-100 border border-slate-200 rounded-lg shadow-sm flex items-center justify-center my-4 overflow-hidden relative group">
+                                    <img alt="Restaurant dining and food experience" id="flipbook-image" src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover transition-transform duration-500 origin-left" />
+                                    <div class="absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-black/10 to-transparent pointer-events-none"></div>
+                                </div>
+                                <div class="flex justify-between items-center text-[10px] font-bold text-slate-500">
+                                    <button onclick="turnFlipbook(-1)" class="hover:text-primary transition-colors bg-transparent border-0 cursor-pointer font-bold focus:outline-none">Prev Page</button>
+                                    <span id="flipbook-label">Page 1 of 4</span>
+                                    <button onclick="turnFlipbook(1)" class="hover:text-primary transition-colors bg-transparent border-0 cursor-pointer font-bold focus:outline-none">Next Page</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive KDS Kitchen screen connected with smartphone checkouts -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
+                <!-- Visual fly anchor container (Premium Back-of-House Dark Theme Terminal) -->
+                <div class="bg-slate-900 border border-slate-800 text-white rounded-3xl p-6 space-y-6 shadow-luxe text-left relative overflow-hidden">
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.12),transparent_60%)] pointer-events-none"></div>
+
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-3 relative z-10">
+                        <div class="flex items-center gap-1.5 text-[9px] font-black tracking-widest text-emerald-400 uppercase">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span>Live Chef Board</span>
+                        </div>
+                        <span class="text-[10px] text-slate-500 font-bold font-mono">Docket: #DW-8823</span>
+                    </div>
+
+                    <!-- KDS Ticket card -->
+                    <div class="bg-slate-950/80 border border-slate-800/80 p-4 rounded-xl space-y-4 relative z-10" id="kds-ticket-card">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h5 class="text-xs font-black text-white">Table 12 Order</h5>
+                                <p class="text-[9px] text-slate-400" id="kds-order-time-text">Ready to print</p>
+                            </div>
+                            <span class="text-[8px] bg-slate-800/60 border border-slate-700/50 text-slate-300 font-extrabold px-2 py-0.5 rounded" id="kds-order-badge">AWAITING TRIGGER</span>
+                        </div>
+
+                        <!-- Live order content area -->
+                        <div class="space-y-2 text-xs text-slate-400 border-t border-slate-800 pt-3" id="kds-items-queue">
+                            <p class="text-[10px] italic text-slate-500">Select dishes in smartphone and tap "Send to Kitchen" above.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 pt-2 relative z-10">
+                        <button onclick="clickKdsButton('cook')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700/50 text-slate-100 text-[10px] font-black py-2.5 rounded-xl transition-all cursor-pointer">START COOKING</button>
+                        <button onclick="clickKdsButton('ready')" class="bg-primary hover:bg-primary-focus text-white text-[10px] font-black py-2.5 rounded-xl transition-all cursor-pointer">MARK READY</button>
+                    </div>
+                </div>
+
+                <!-- Premium Stats Card -->
+                <div class="bg-white border border-gray-200 rounded-3xl p-6 text-left space-y-4 shadow-luxe">
+                    <span class="text-[8px] bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 font-black px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit">CONVERSION PERFORMANCE</span>
+                    <h5 class="font-serif font-bold text-slate-800 text-base leading-snug">Why Interactive Menus Convert Higher than Scanned PDFs:</h5>
+                    <div class="space-y-3 text-xs text-gray-500">
+                        <div class="flex gap-2"><span class="text-primary font-bold">1.</span> <span><b>Suggested Pairings:</b> Pop-up modifiers prompt diners to order complementary mocktails or side fries automatically.</span></div>
+                        <div class="flex gap-2"><span class="text-primary font-bold">2.</span> <span><b>Low Friction:</b> Tapping categories jumps directly to target foods, cutting dining time by 12 minutes.</span></div>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3.5: THE LIVE REVENUE RECOVERY DASHBOARD (MIND-BLOWING METRICS) -->
+    <section id="kds-dashboard" class="bg-white py-24 px-6 lg:px-20 border-b border-gray-200/50 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center space-y-4 mb-16 scroll-reveal">
+            <span class="text-[10px] font-black tracking-[0.3em] text-[#C49A3C] uppercase block">DINEWAVES METRICS PANEL</span>
+            <h2 class="font-serif font-black text-3xl lg:text-5xl text-slate-800">Your restaurant at a single glance.</h2>
+            <p class="body-large text-slate-500 max-w-xl mx-auto">
+                Watch our real-time activity simulator record actual transactions, track up-sell conversion boosts, and tally aggregator commission savings.
+            </p>
+        </div>
+
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 text-left scroll-reveal relative z-10">
+            <!-- Metric 1 -->
+            <div class="hover-tilt-3d bg-cream-bg border border-gray-200 rounded-3xl p-6 shadow-sm relative z-10">
+                <div class="extrude-3d space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] font-black tracking-widest text-slate-400 uppercase">AOV LIFTS</span>
+                        <span class="text-emerald-500 font-extrabold text-xs">▲ +25.4%</span>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-black text-3xl text-slate-800">₹448</h3>
+                        <p class="text-xs text-slate-400 mt-1">Simulated Average Ticket Value</p>
+                    </div>
+                    <!-- Sparkline diagram -->
+                    <div class="w-full h-12 bg-white rounded-xl border border-gray-100 flex items-end justify-between p-2">
+                        <div class="w-2 bg-slate-200 h-[20%] rounded-sm"></div>
+                        <div class="w-2 bg-slate-200 h-[35%] rounded-sm"></div>
+                        <div class="w-2 bg-slate-200 h-[25%] rounded-sm"></div>
+                        <div class="w-2 bg-slate-200 h-[45%] rounded-sm"></div>
+                        <div class="w-2 bg-slate-200 h-[55%] rounded-sm"></div>
+                        <div class="w-2 bg-primary h-[85%] rounded-sm shadow-glow-brand animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 2 -->
+            <div class="hover-tilt-3d bg-cream-bg border border-gray-200 rounded-3xl p-6 shadow-sm relative z-10">
+                <div class="extrude-3d space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] font-black tracking-widest text-slate-400 uppercase">COMMISSIONS SAVED</span>
+                        <span class="text-emerald-500 font-extrabold text-xs">Flat Rate</span>
+                    </div>
+                    <div>
+                        <h3 class="font-serif font-black text-3xl text-slate-800">₹0.00</h3>
+                        <p class="text-xs text-slate-400 mt-1">Paid to Swiggy/Zomato on DineWaves tables</p>
+                    </div>
+                    <!-- Sparkline diagram -->
+                    <div class="w-full h-12 bg-white rounded-xl border border-gray-100 flex items-center justify-center p-2">
+                        <span class="text-[9px] font-black text-emerald-600 tracking-widest uppercase animate-pulse">✨ 100% MARGIN RECOVERY</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Metric 3: Live Feed Activity Log -->
+            <div class="hover-tilt-3d bg-cream-bg border border-gray-200 rounded-3xl p-6 shadow-sm relative z-10">
+                <div class="extrude-3d space-y-3">
+                    <span class="text-[10px] font-black tracking-widest text-slate-400 uppercase block">LIVE TRANSACTIONS STREAM</span>
+                    <div class="space-y-2 h-28 overflow-y-auto pr-2" id="kds-activity-stream">
+                        <!-- Stream item -->
+                        <div class="flex justify-between items-center text-[10px] bg-white border border-gray-200/50 p-2 rounded-xl">
+                            <span class="font-bold text-slate-800">Table 4 order placed</span>
+                            <span class="text-slate-400">1m ago</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[10px] bg-white border border-gray-200/50 p-2 rounded-xl">
+                            <span class="font-bold text-slate-800">Paneer Tikka + Mojito paired</span>
+                            <span class="text-emerald-500 font-extrabold">+₹345</span>
+                        </div>
+                        <div class="flex justify-between items-center text-[10px] bg-white border border-gray-200/50 p-2 rounded-xl">
+                            <span class="font-bold text-slate-800">Table 9 called server</span>
+                            <span class="text-slate-400">4m ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: TABLETOP QR BASE CUSTOMIZER (3D Tilt Effect on mousemove) -->
+    <section id="standee-customizer" class="bg-cream-bg py-24 px-6 lg:px-20 border-b border-gray-200/50 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(196,154,60,0.05),transparent_60%)] pointer-events-none"></div>
+
+        <div class="max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center scroll-reveal">
+            
+            <!-- Left Column: Controls -->
+            <div class="lg:col-span-5 text-left space-y-8 relative z-10">
+                <span class="inline-block bg-[#C49A3C]/10 border border-[#C49A3C]/25 text-[#C49A3C] font-bold text-xs px-4 py-1.5 rounded-full uppercase tracking-widest">PREMIUM HARDWARE</span>
+                <h3 class="font-display font-black text-3xl lg:text-4xl text-slate-800 leading-tight">Meticulously Crafted Tabletop stands.</h3>
+                <p class="body-large text-slate-500 leading-relaxed">
+                    Wiggle your cursor over the stand on the right to watch it tilt and react dynamically in 3D perspective space! Select the base material below to customize.
+                </p>
+
+                <div class="bg-white border border-gray-200 rounded-3xl p-6 space-y-6 shadow-luxe">
+                    <div class="flex items-center gap-2 border-b border-gray-100 pb-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-accent-gold animate-ping"></span>
+                        <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">SELECT MATERIAL BASE</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-slate-700">
+                        <button onclick="setBaseMaterial('timber')" id="base-btn-timber" class="text-left p-3.5 bg-amber-100/40 border-2 border-amber-800/80 rounded-2xl cursor-pointer shadow-sm transition-all duration-300 text-amber-950">
+                            <span class="text-base block">🪵</span>
+                            <span class="text-xs font-extrabold block mt-1">Timber Base</span>
+                            <span class="text-[9px] opacity-75 block font-medium">Mahogany wood</span>
+                        </button>
+
+                        <button onclick="setBaseMaterial('brass')" id="base-btn-brass" class="text-left p-3.5 bg-white border border-gray-200 rounded-2xl hover:bg-white/80 hover:border-slate-300 shadow-sm transition-all duration-300 cursor-pointer">
+                            <span class="text-base block">🔑</span>
+                            <span class="text-xs font-bold block mt-1">Brushed Brass</span>
+                            <span class="text-[9px] opacity-75 block font-medium">Polished metallics</span>
+                        </button>
+
+                        <button onclick="setBaseMaterial('ceramic')" id="base-btn-ceramic" class="text-left p-3.5 bg-white border border-gray-200 rounded-2xl hover:bg-white/80 hover:border-slate-300 shadow-sm transition-all duration-300 cursor-pointer">
+                            <span class="text-base block">🖤</span>
+                            <span class="text-xs font-bold block mt-1">Obsidian Ceramic</span>
+                            <span class="text-[9px] opacity-75 block font-medium">Matte dark glass</span>
+                        </button>
+
+                        <button onclick="setBaseMaterial('steel')" id="base-btn-steel" class="text-left p-3.5 bg-white border border-gray-200 rounded-2xl hover:bg-white/80 hover:border-slate-300 shadow-sm transition-all duration-300 cursor-pointer">
+                            <span class="text-base block">⛓️</span>
+                            <span class="text-xs font-bold block mt-1">Satin Steel</span>
+                            <span class="text-[9px] opacity-75 block font-medium">Aerospace iron</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-400 block">Table Number Identifier:</label>
+                        <div class="flex gap-2">
+                            <button onclick="setBaseTable('4')" class="px-3.5 py-1.5 bg-stone-100 text-slate-700 font-bold rounded-xl text-xs cursor-pointer border-0">Table 4</button>
+                            <button onclick="setBaseTable('9')" class="px-3.5 py-1.5 bg-primary text-white font-bold rounded-xl text-xs cursor-pointer border-0">Table 9</button>
+                            <button onclick="setBaseTable('15')" class="px-3.5 py-1.5 bg-stone-100 text-slate-700 font-bold rounded-xl text-xs cursor-pointer border-0">Table 15</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive 3D tabletop stand ( tilts with mouse X/Y ) -->
+            <div class="lg:col-span-7 flex flex-col justify-center items-center select-none tabletop-stand h-[540px]">
+                <div class="floating-container flex flex-col items-center justify-center">
+                    <div id="stand-3d-stage" class="tilt-card-3d w-[280px] h-[480px] relative flex flex-col justify-center items-center cursor-pointer group" onclick="triggerMockCameraScan()">
+                    
+                    <!-- Branded stand card -->
+                    <div class="w-[230px] h-[390px] bg-[#fafaf8] border border-slate-300 rounded-3xl p-5 text-center text-slate-900 shadow-product relative overflow-hidden z-20">
+                        <!-- Camera scan flash overlay -->
+                        <div id="base-camera-flash" class="hidden absolute inset-0 bg-white opacity-0 pointer-events-none transition-all duration-300 z-50 rounded-3xl"></div>
+
+                        <!-- Scan laser lines overlay -->
+                        <div class="absolute inset-0 z-40 pointer-events-none overflow-hidden rounded-3xl hidden group-hover:block">
+                            <div class="absolute left-0 w-full h-1.5 laser-line" style="background: linear-gradient(to right, rgba(200, 65, 26, 0) 0%, rgba(200, 65, 26, 0.85) 50%, rgba(200, 65, 26, 0) 100%); box-shadow: 0 0 15px 4px #C8411A;"></div>
+                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#1C1A18] px-4 py-2.5 rounded-xl border border-red-500/30 flex flex-col items-center gap-1 shadow-2xl">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+                                    <span class="text-[9px] font-black text-white uppercase tracking-widest whitespace-nowrap">Tap stand to scan QR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inner Gold Framing -->
+                        <div class="w-full h-full border border-accent-gold/30 rounded-2xl flex flex-col justify-between p-4 relative">
+                            <!-- Restaurant Title -->
+                            <div class="pt-1 text-center">
+                                <span class="text-[8px] text-accent-gold block leading-none">✦</span>
+                                <h6 id="base-rest-title" class="font-luxury text-[10px] font-black tracking-widest text-slate-800 leading-tight">THE SHIVALIK GRILL</h6>
+                                
+                                <div class="flex items-center justify-center gap-1 my-1 text-accent-gold/40">
+                                    <span class="h-[1px] w-5 bg-gradient-to-r from-transparent to-accent-gold/30"></span>
+                                    <span class="text-[5px]">❈</span>
+                                    <span class="h-[1px] w-5 bg-gradient-to-l from-transparent to-accent-gold/30"></span>
+                                </div>
+
+                                <span class="text-accent-gold text-[7.5px] font-extrabold tracking-widest leading-none block mb-0.5 mt-1">SCAN QR CODE</span>
+                                <span class="font-serif text-slate-700 text-2xl font-normal leading-none block italic">Menu</span>
+                            </div>
+
+                            <!-- QR Code Box -->
+                            <div class="flex justify-center my-1">
+                                <div class="w-[95px] h-[95px] flex items-center justify-center p-2 rounded-xl bg-white border border-accent-gold/20 shadow-sm">
+                                    <img src="../images/The_Golden_Fork_QR.png" alt="Scanable QR Code to Live Menu" class="w-full h-full object-contain" style="mix-blend-mode: multiply;" />
+                                </div>
+                            </div>
+
+                            <!-- Call Service Button inside Standee -->
+                            <div class="space-y-2 pb-1 text-center">
+                                <div class="leading-tight">
+                                    <span class="text-[7px] text-slate-400 font-extrabold uppercase tracking-widest leading-none block">TABLE</span>
+                                    <span id="base-table-badge" class="text-slate-800 text-xl font-bold font-serif block mt-0.5">9</span>
+                                </div>
+                                <button onclick="event.stopPropagation(); alert('🔔 Table Alert sent! Table ' + document.getElementById('base-table-badge').innerText + ' has called for waiter assistance.')" class="w-full bg-[#1C1A18] hover:bg-accent-gold hover:text-[#1C1A18] hover:border-transparent text-white font-sans text-[7.5px] font-black tracking-widest py-2.5 px-3 rounded-xl border border-accent-gold/20 shadow-md transition-all duration-300">
+                                    CALL SERVER
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- 3D Stand base that changes material live -->
+                    <div id="standee-base-3d" class="wood-base-3d w-[250px] h-[24px] bg-gradient-to-r from-[#3e2313] via-[#5c341a] to-[#3e2313] rounded-lg border-b-4 border-[#301e13] z-30 shadow-lg -mt-3 absolute bottom-8"></div>
+                </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 5: STRIPE-STYLE SAVINGS ESTIMATOR WITH ANIMATED GRAPH -->
+    <section id="calculator" class="bg-cream-bg py-24 px-6 lg:px-20">
+        <div class="max-w-4xl mx-auto text-center space-y-4 mb-16 scroll-reveal">
+            <span class="text-[10px] font-black tracking-[0.3em] text-primary uppercase block">FINANCIAL REVENUE SIMULATION</span>
+            <h2 class="display-lg text-ink">How much are you losing each month?</h2>
+            <p class="body-large text-slate-500 max-w-xl mx-auto">
+                Move the slider knobs to calculate how much DineWaves returns straight back to your local bank account.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto bg-white border border-gray-200 rounded-3xl p-8 lg:p-12 shadow-luxe grid grid-cols-1 md:grid-cols-2 gap-12 text-left items-center scroll-reveal">
+            
+            <!-- Left inputs panel -->
+            <div class="space-y-8">
+                <!-- Average Order Value (AOV) -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm font-bold text-slate-700">
+                        <label>Your Average Order Value (AOV):</label>
+                        <span id="slider-aov-lbl" class="text-primary font-black">₹400</span>
+                    </div>
+                    <input type="range" id="slider-aov" min="200" max="2500" step="50" value="400" oninput="runFinancialSim()" class="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary" />
+                </div>
+
+                <!-- Tables served per day -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm font-bold text-slate-700">
+                        <label>Tables Served per Day:</label>
+                        <span id="slider-tables-lbl" class="text-primary font-black">50 Tables</span>
+                    </div>
+                    <input type="range" id="slider-tables" min="10" max="300" step="5" value="50" oninput="runFinancialSim()" class="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary" />
+                </div>
+
+                <!-- Aggregator commission rate -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm font-bold text-[#ff453a]">
+                        <label>Platform Commission Paid:</label>
+                        <span id="slider-comm-lbl" class="font-black">15% Commission</span>
+                    </div>
+                    <input type="range" id="slider-comm" min="0" max="30" step="5" value="15" oninput="runFinancialSim()" class="w-full h-1 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#ff453a]" />
+                </div>
+            </div>
+
+            <!-- Right outputs panel with visual vector chart representation -->
+            <div class="hover-tilt-3d bg-slate-950 border border-slate-800 text-white rounded-3xl p-8 shadow-glow-brand/10 shadow-2xl relative overflow-hidden">
+                <div class="extrude-3d space-y-6">
+                    <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-[#C8411A]/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="space-y-2 relative z-10">
+                    <span id="loss-badge" class="text-[9px] bg-red-500/10 text-[#ff453a] border border-[#ff453a]/25 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit">CURRENT MARGIN BLEED</span>
+                    <h5 class="text-[9px] text-slate-500 font-extrabold uppercase tracking-widest leading-none">Aggregator Bleed Rate:</h5>
+                    <h4 id="calc-loss-out" class="font-serif font-black text-3.5xl text-slate-100 leading-none">₹90,000 /mo</h4>
+                </div>
+
+                <!-- Animated visual vector representation mapping margin leak recovery -->
+                <div class="space-y-2 bg-slate-900/40 p-4 rounded-2xl border border-slate-800/80 relative z-10">
+                    <div class="flex justify-between text-[8px] font-black text-slate-500 uppercase tracking-wider mb-2">
+                        <span>Platform Loss</span>
+                        <span>DineWaves Flat Recovery</span>
+                    </div>
+                    <!-- Vector bars -->
+                    <div class="space-y-2">
+                        <div class="h-3.5 bg-red-950/40 border border-red-500/20 rounded-lg relative overflow-hidden">
+                            <div id="chart-loss-bar" class="absolute inset-y-0 left-0 bg-red-500 transition-all duration-300" style="width: 50%;"></div>
+                        </div>
+                        <div class="h-3.5 bg-emerald-950/40 border border-emerald-500/20 rounded-lg relative overflow-hidden">
+                            <div id="chart-recovery-bar" class="absolute inset-y-0 left-0 bg-emerald-500 transition-all duration-300" style="width: 95%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-slate-900 pt-4 space-y-3 text-slate-300 relative z-10">
+                    <div class="flex justify-between text-xs items-center">
+                        <span class="text-slate-400 font-medium">DineWaves Up-Sell Recovery:</span>
+                        <span id="calc-upsell-out" class="font-bold text-emerald-400">+₹1,50,000/yr</span>
+                    </div>
+                    <div class="flex justify-between text-xs items-center">
+                        <span class="text-slate-400 font-medium">Reprint Cost Saved:</span>
+                        <span class="font-bold text-slate-200">₹60,000/yr</span>
+                    </div>
+                </div>
+
+                <!-- Total annual net boost -->
+                <div id="savings-out-card" class="bg-gradient-to-br from-primary to-primary-focus text-white rounded-2xl p-5 text-center shadow-glow-brand/20 border border-white/10 transition-all duration-300 relative z-10">
+                    <span class="text-[9px] text-white/80 font-black uppercase tracking-widest block mb-1">TOTAL ANNUAL RECONCILED REVENUE</span>
+                    <h3 id="calc-total-savings" class="font-serif font-black text-3xl text-white leading-none">₹2,10,000</h3>
+                </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 5.5: STUNNING TESTIMONIAL MARQUEE -->
+    <section class="bg-cream-bg py-24 overflow-hidden border-t border-gray-200/50">
+        <div class="max-w-4xl mx-auto text-center space-y-4 mb-16 px-6 scroll-reveal">
+            <span class="text-[10px] font-black tracking-[0.3em] text-[#C49A3C] uppercase block">TRUSTED BY ELITE HOSPITALITY</span>
+            <h2 class="font-serif font-black text-3xl lg:text-5xl text-slate-800">Five-star validation from major Indian hotels.</h2>
+        </div>
+
+        <div class="relative w-full scroll-reveal">
+            <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-cream-bg to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-cream-bg to-transparent z-10 pointer-events-none"></div>
+
+            <div class="marquee-track">
+                <!-- Testimonial 1 -->
+                <div class="bg-white border border-gray-200 p-6 rounded-3xl w-[320px] mx-4 shadow-sm text-left flex flex-col justify-between shrink-0">
+                    <p class="text-xs text-slate-600 leading-relaxed italic mb-6">
+                        "Pinch-to-zoom is gone. Our guests at Shivalik Grill scan the wood QR standees and instantly scroll through a beautiful visual menu. Average ticket value is up 25%."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold font-serif bg-primary/10 text-primary">S</div>
+                        <div>
+                            <h6 class="text-xs font-bold text-slate-800">Sanjay Singh</h6>
+                            <p class="text-[9px] text-slate-400 uppercase tracking-wider font-extrabold">F&B Director, Shivalik Grill</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white border border-gray-200 p-6 rounded-3xl w-[320px] mx-4 shadow-sm text-left flex flex-col justify-between shrink-0">
+                    <p class="text-xs text-slate-600 leading-relaxed italic mb-6">
+                        "The automated beverage pairing module is a conversion machine. When diners order Paneer Tikka, the app recommends our signature craft mocktails. 40% pairing capture rate!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold font-serif bg-primary/10 text-primary">A</div>
+                        <div>
+                            <h6 class="text-xs font-bold text-slate-800">Ananya Mehta</h6>
+                            <p class="text-[9px] text-slate-400 uppercase tracking-wider font-extrabold">General Manager, The Golden Fork</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white border border-gray-200 p-6 rounded-3xl w-[320px] mx-4 shadow-sm text-left flex flex-col justify-between shrink-0">
+                    <p class="text-xs text-slate-600 leading-relaxed italic mb-6">
+                        "The flat monthly subscription has completely recovered our delivery aggregator commissions. DineWaves is the best strategic decision we've made in 2026."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold font-serif bg-primary/10 text-primary">V</div>
+                        <div>
+                            <h6 class="text-xs font-bold text-slate-800">Vikram Malhotra</h6>
+                            <p class="text-[9px] text-slate-400 uppercase tracking-wider font-extrabold">Proprietor, Imperial Onyx Bar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate sets for seamless endless scroll -->
+                <div class="bg-white border border-gray-200 p-6 rounded-3xl w-[320px] mx-4 shadow-sm text-left flex flex-col justify-between shrink-0">
+                    <p class="text-xs text-slate-600 leading-relaxed italic mb-6">
+                        "Pinch-to-zoom is gone. Our guests at Shivalik Grill scan the wood QR standees and instantly scroll through a beautiful visual menu. Average ticket value is up 25."
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold font-serif bg-primary/10 text-primary">S</div>
+                        <div>
+                            <h6 class="text-xs font-bold text-slate-800">Sanjay Singh</h6>
+                            <p class="text-[9px] text-slate-400 uppercase tracking-wider font-extrabold">F&B Director, Shivalik Grill</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 p-6 rounded-3xl w-[320px] mx-4 shadow-sm text-left flex flex-col justify-between shrink-0">
+                    <p class="text-xs text-slate-600 leading-relaxed italic mb-6">
+                        "The automated beverage pairing module is a conversion machine. When diners order Paneer Tikka, the app recommends our signature craft mocktails. 40% pairing capture rate!"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold font-serif bg-primary/10 text-primary">A</div>
+                        <div>
+                            <h6 class="text-xs font-bold text-slate-800">Ananya Mehta</h6>
+                            <p class="text-[9px] text-slate-400 uppercase tracking-wider font-extrabold">General Manager, The Golden Fork</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5.7: INTERACTIVE ACCORDION FAQ -->
+    <section class="bg-cream-bg py-24 px-6 lg:px-20 border-t border-gray-200/50">
+        <div class="max-w-3xl mx-auto space-y-6 scroll-reveal">
+            <div class="text-center space-y-4 mb-16">
+                <span class="text-[10px] font-black tracking-[0.3em] text-primary uppercase block">FAQ QUESTIONS</span>
+                <h2 class="font-serif font-black text-3xl lg:text-5xl text-slate-800">Frequently Asked Questions</h2>
+            </div>
+
+            <!-- Accordion Folder 1 -->
+            <div class="bg-white border border-gray-200 rounded-3xl p-6 transition-all duration-300">
+                <button onclick="toggleFaqFolder(1)" class="w-full flex justify-between items-center text-left focus:outline-none cursor-pointer border-0 bg-transparent p-0">
+                    <span class="font-bold text-slate-800 text-sm lg:text-base">Do guests have to download an application to view the menu?</span>
+                    <span id="faq-chevron-1" class="text-primary font-bold text-lg transition-transform duration-300">＋</span>
+                </button>
+                <div id="faq-body-1" class="hidden text-xs lg:text-sm text-slate-500 leading-relaxed mt-4 pt-4 border-t border-gray-100">
+                    Absolutely not. Tapping or scanning the table QR code opens the DineWaves luxury app instantly inside their native Safari or Chrome smartphone browser in under 0.5 seconds. No App Store barriers, zero friction.
+                </div>
+            </div>
+
+            <!-- Accordion Folder 2 -->
+            <div class="bg-white border border-gray-200 rounded-3xl p-6 transition-all duration-300">
+                <button onclick="toggleFaqFolder(2)" class="w-full flex justify-between items-center text-left focus:outline-none cursor-pointer border-0 bg-transparent p-0">
+                    <span class="font-bold text-slate-800 text-sm lg:text-base">How does flat commission-free billing work?</span>
+                    <span id="faq-chevron-2" class="text-primary font-bold text-lg transition-transform duration-300">＋</span>
+                </button>
+                <div id="faq-body-2" class="hidden text-xs lg:text-sm text-slate-500 leading-relaxed mt-4 pt-4 border-t border-gray-100">
+                    Delivery aggregators take up to 25% of your total order volumes. DineWaves bills you a flat, transparent monthly subscription starting at ₹999. Every rupee your diners order goes straight back into your restaurant bank account.
+                </div>
+            </div>
+
+            <!-- Accordion Folder 3 -->
+            <div class="bg-white border border-gray-200 rounded-3xl p-6 transition-all duration-300">
+                <button onclick="toggleFaqFolder(3)" class="w-full flex justify-between items-center text-left focus:outline-none cursor-pointer border-0 bg-transparent p-0">
+                    <span class="font-bold text-slate-800 text-sm lg:text-base">Can we update items, descriptions, and prices in real-time?</span>
+                    <span id="faq-chevron-3" class="text-primary font-bold text-lg transition-transform duration-300">＋</span>
+                </button>
+                <div id="faq-body-3" class="hidden text-xs lg:text-sm text-slate-500 leading-relaxed mt-4 pt-4 border-t border-gray-100">
+                    Yes. Any change you make inside your DineWaves cloud dashboard updates your tables instantly. If a kitchen dish runs out of stock, toggle it offline to prevent frustrated customers ordering missing meals.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: CONCIERGE SIGNUP BANNER (Parchment Tile) -->
+    <section class="bg-cream-bg py-24 px-6 lg:px-20 border-t border-gray-200/50 text-center relative">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200, 65, 26,0.06),transparent_60%)] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto space-y-6 relative z-10 scroll-reveal">
+            <span class="bg-[#C49A3C]/10 text-accent-gold border border-accent-gold/25 font-bold text-xs px-4.5 py-2 rounded-full uppercase tracking-widest inline-block leading-none">CONCIERGE ONBOARDING</span>
+            <h2 class="display-lg text-ink">We build your digital catalog for free.</h2>
+            <p class="body-large text-gray-500 max-w-2xl mx-auto leading-relaxed">
+                Send us a photo or PDF of your current physical menu booklet. Our onboarding concierge will structure, style, allergen-tag, and publish your custom catalog in 24 hours&mdash;absolutely free.
+            </p>
+            <div class="pt-4">
+                <a href="https://wa.me/917440700785?text=Hi%20DineWaves%2C%20I'd%20like%20the%20concierge%20team%20to%20build%20my%20menu." target="_blank" class="bg-primary hover:bg-primary-focus text-white text-[15px] font-bold rounded-full px-8 py-4 shadow-glow-brand hover:scale-105 active:scale-95 transition-all inline-block border border-white/10">WhatsApp Your Menu PDF</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: PLANS -->
+    <section id="pricing" class="bg-cream-bg py-24 px-6 lg:px-20 border-t border-gray-200/50 text-center">
+        <div class="max-w-4xl mx-auto mb-16 scroll-reveal">
+            <span class="text-[10px] font-black tracking-[0.3em] text-primary uppercase block">TRANSPARENT VALUE</span>
+            <h2 class="display-lg text-ink">Flat Monthly Plans. ₹0 Commissions.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left scroll-reveal">
+            <!-- Starter -->
+            <div class="hover-tilt-3d border border-gray-200 bg-white rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:shadow-luxe transition-all">
+                <div class="space-y-4 extrude-3d">
+                    <span class="text-[9px] bg-slate-100 text-slate-500 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit">STARTER CODES</span>
+                    <h4 class="text-xl font-bold text-slate-800">Basic Scanner</h4>
+                    <p class="text-xs text-gray-400">Perfect for smaller food stands or basic QR lookup menus without modifier logic.</p>
+                    
+                    <div class="py-6 border-y border-gray-100">
+                        <span class="font-serif font-black text-4xl text-slate-800">₹999</span>
+                        <span class="text-xs text-gray-400 font-semibold block mt-1">/ month, billed flat</span>
+                    </div>
+
+                    <div class="space-y-3 text-xs text-slate-500">
+                        <div class="flex gap-2"><span>✔</span> <span>1x Premium Vector PDF theme</span></div>
+                        <div class="flex gap-2"><span>✔</span> <span>Scan analytics & visits metrics</span></div>
+                        <div class="flex gap-2"><span>✔</span> <span>Self-service menu manager</span></div>
+                    </div>
+                </div>
+                <button class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 rounded-full text-xs mt-8 border-0 cursor-pointer">Select Starter</button>
+            </div>
+
+            <!-- Pro -->
+            <div class="hover-tilt-3d border-2 border-primary bg-white rounded-3xl p-8 flex flex-col justify-between shadow-luxe relative">
+                <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white text-[9px] font-black uppercase px-4 py-1.5 rounded-full tracking-widest z-10 extrude-3d-lg">MOST CONVERTING</span>
+                <div class="space-y-4 extrude-3d">
+                    <span class="text-[9px] bg-primary/10 text-primary font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit">RECOMMENDED</span>
+                    <h4 class="text-xl font-bold text-slate-800">Pro Standard</h4>
+                    <p class="text-xs text-gray-500">Complete interactive smart ordering with automated modifier recommendations.</p>
+                    
+                    <div class="py-6 border-y border-gray-100">
+                        <span class="font-serif font-black text-4xl text-slate-800">₹2,499</span>
+                        <span class="text-xs text-slate-400 font-semibold block mt-1">/ month, billed flat</span>
+                    </div>
+
+                    <div class="space-y-3 text-xs text-slate-500">
+                        <div class="flex gap-2"><span>✔</span> <span>All Interactive Web themes (Luxury/Dark)</span></div>
+                        <div class="flex gap-2"><span>✔</span> <span>Sugggested food modifier pairing engine</span></div>
+                        <div class="flex gap-2"><span>✔</span> <span>Full live KDS routing dockets</span></div>
+                        <div class="flex gap-2"><span>✔</span> <span>CRM automatic contact capture</span></div>
+                    </div>
+                </div>
+                <button class="w-full bg-primary hover:bg-primary-focus text-white font-bold py-3.5 rounded-full text-xs mt-8 shadow-glow-brand border-0 cursor-pointer">Get Pro Live</button>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="hover-tilt-3d border border-gray-200 bg-white rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:shadow-luxe transition-all">
+                <div class="space-y-4 extrude-3d">
+                    <span class="text-[9px] bg-slate-100 text-slate-500 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit">LARGE SCALE</span>
+                    <h4 class="text-xl font-bold text-slate-800">Custom Chain</h4>
+                    <p class="text-xs text-gray-400">Multi-outlet sync, customized white-label domains, and advanced integrations.</p>
+                    
+                    <div class="py-6 border-y border-gray-100">
+                        <span class="font-serif font-black text-4xl text-slate-800">Custom</span>
+                        <span class="text-xs text-gray-400 font-semibold block mt-1">Contact sales for quote</span>
+                    </div>
+
+                    <div class="space-y-3 text-xs text-slate-500">
+                        <div class="flex gap-2"><span>✔</span> <span>API-level POS integrations</span></div>
+                        <div class="flex gap-2"><span>✔</span> <span>Premium custom domain mapping</span></div>
+                        <div class="flex gap-2"><span>✔</span> <span>24/7 dedicated account runner</span></div>
+                    </div>
+                </div>
+                <button class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 rounded-full text-xs mt-8 border-0 cursor-pointer">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Footer -->
+    <footer class="bg-cream-bg text-slate-400 py-16 px-6 lg:px-20 border-t border-gray-200">
+        <div class="max-w-5xl mx-auto space-y-6 text-center md:text-left">
+            <p class="text-[10px] leading-relaxed">
+                * Simulated metrics and savings based on normal Indian restaurant operating baseline statistics (+25.4% Average Order Value (AOV) via smart suggested beverage pairups, reprinting costs estimated at 2 reprints per season). Actual results vary based on outlet location, demographic density, and interior theme layouts. DineWaves processes bills flatly with zero commission structures. All screen sequences simulated.
+            </p>
+            <div class="h-[1px] bg-gray-200 w-full"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <span>Copyright © 2026 DineWaves Inc. All rights reserved.</span>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:underline">Privacy Policy</a>
+                    <a href="#" class="hover:underline">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts for Masterclass Interactions -->
+    <script>
+        // --- HTML5 Canvas Interactive Hero Particles engine ---
+        const canvas = document.getElementById('hero-particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.color = Math.random() > 0.5 ? '#C8411A' : '#C49A3C';
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x > canvas.width) this.x = 0;
+                if (this.x < 0) this.x = canvas.width;
+                if (this.y > canvas.height) this.y = 0;
+                if (this.y < 0) this.y = canvas.height;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < 45; i++) {
+                particles.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // --- Web Audio Synthesizer Engine ---
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function triggerChimeSound() {
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime); // E5
+                osc.frequency.exponentialRampToValueAtTime(987.77, audioCtx.currentTime + 0.15); // B5
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.35);
+            } catch (e) {
+                console.warn('Audio blocked:', e);
+            }
+        }
+
+        function triggerSuccessChime() {
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc1 = audioCtx.createOscillator();
+                const gain1 = audioCtx.createGain();
+                osc1.connect(gain1);
+                gain1.connect(audioCtx.destination);
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(880, now); // A5
+                gain1.gain.setValueAtTime(0.15, now);
+                gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                osc1.start(now);
+                osc1.stop(now + 0.2);
+
+                const osc2 = audioCtx.createOscillator();
+                const gain2 = audioCtx.createGain();
+                osc2.connect(gain2);
+                gain2.connect(audioCtx.destination);
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(1318.51, now + 0.1); // E6
+                gain2.gain.setValueAtTime(0.15, now + 0.1);
+                gain2.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                osc2.start(now + 0.1);
+                osc2.stop(now + 0.35);
+            } catch (e) {
+                console.warn('Audio blocked:', e);
+            }
+        }
+
+        function triggerShutterSound() {
+            try {
+                initAudio();
+                const bufferSize = audioCtx.sampleRate * 0.1;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const source = audioCtx.createBufferSource();
+                source.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 1200;
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+
+                source.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                source.start();
+            } catch (e) {
+                console.warn('Audio blocked:', e);
+            }
+        }
+
+        // Mechanical bells sound trigger
+        function triggerBellSound() {
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(2093.00, now); // C7
+                gain.gain.setValueAtTime(0.25, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 1.5);
+            } catch (e) {
+                console.warn('Audio blocked:', e);
+            }
+        }
+
+        function triggerSizzleSound() {
+            try {
+                initAudio();
+                const bufferSize = audioCtx.sampleRate * 1.2;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = Math.random() * 2 - 1;
+                }
+                const source = audioCtx.createBufferSource();
+                source.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 3500;
+
+                const gain = audioCtx.createGain();
+                gain.gain.setValueAtTime(0.0, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.12, audioCtx.currentTime + 0.9);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+
+                source.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                source.start();
+                source.stop(audioCtx.currentTime + 1.2);
+            } catch (e) {
+                console.warn('Audio blocked:', e);
+            }
+        }
+
+        // --- Hero Vibe Swapper Logic ---
+        const vibeMeta = {
+            steakhse: {
+                tag: "LUXURY STEAKHOUSE",
+                title: "Imperial Mahogany Vibe",
+                desc: "Warm golds, elegant serif borders, high-res flame grilling photography.",
+                img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80"
+            },
+            cafe: {
+                tag: "ORGANIC CAFE",
+                title: "Verdant Forest Vibe",
+                desc: "Pastel greens, modern minimalist sans fonts, crisp ingredient arrays.",
+                img: "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=700&q=80"
+            },
+            club: {
+                tag: "NIGHT LOUNGE BAR",
+                title: "Obsidian Neon Vibe",
+                desc: "Deep dark slates, electric highlights, beautiful floating beverage list.",
+                img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=700&q=80"
+            }
+        };
+
+        function setHeroVibe(vibeId) {
+            triggerChimeSound();
+            // Reset buttons
+            document.getElementById('vibe-btn-steakhse').className = "text-gray-500 hover:text-ink px-3.5 py-1.5 rounded-xl transition-all bg-transparent border-0 cursor-pointer";
+            document.getElementById('vibe-btn-cafe').className = "text-gray-500 hover:text-ink px-3.5 py-1.5 rounded-xl transition-all bg-transparent border-0 cursor-pointer";
+            document.getElementById('vibe-btn-club').className = "text-gray-500 hover:text-ink px-3.5 py-1.5 rounded-xl transition-all bg-transparent border-0 cursor-pointer";
+
+            // Activate button
+            document.getElementById(`vibe-btn-${vibeId}`).className = "bg-primary text-white px-3.5 py-1.5 rounded-xl transition-all font-bold cursor-pointer border-0";
+
+            // Update info
+            const data = vibeMeta[vibeId];
+            document.getElementById('hero-vibe-tag').innerText = data.tag;
+            document.getElementById('hero-vibe-title').innerText = data.title;
+            document.getElementById('hero-vibe-desc').innerText = data.desc;
+            
+            const img = document.getElementById('hero-showcase-img');
+            img.style.opacity = '0.3';
+            setTimeout(() => {
+                img.src = data.img;
+                img.style.opacity = '1';
+            }, 250);
+        }
+
+        // --- Curtain comparison slider logic ---
+        function runSplitCurtain(val) {
+            triggerChimeSound();
+            document.getElementById('curtain-after-pane').style.width = `${val}%`;
+            document.getElementById('curtain-handle').style.left = `${val}%`;
+        }
+
+        // --- Format Showcase Selector ---
+        function changeMockFormat(num) {
+            triggerChimeSound();
+            // Hide all views
+            document.getElementById('sim-view-web').classList.add('hidden');
+            document.getElementById('sim-view-pdf').classList.add('hidden');
+            document.getElementById('sim-view-book').classList.add('hidden');
+
+            // Reset buttons
+            document.getElementById('opt-btn-1').className = "w-full text-left p-5 rounded-2xl border border-gray-200 bg-white/40 hover:bg-white/80 cursor-pointer focus:outline-none transition-all duration-300";
+            document.getElementById('opt-btn-2').className = "w-full text-left p-5 rounded-2xl border border-gray-200 bg-white/40 hover:bg-white/80 cursor-pointer focus:outline-none transition-all duration-300";
+            document.getElementById('opt-btn-3').className = "w-full text-left p-5 rounded-2xl border border-gray-200 bg-white/40 hover:bg-white/80 cursor-pointer focus:outline-none transition-all duration-300";
+
+            // Activate view
+            if (num === 1) {
+                document.getElementById('sim-view-web').classList.remove('hidden');
+                document.getElementById('opt-btn-1').className = "w-full text-left p-5 rounded-2xl border-2 border-primary bg-primary/5 transition-all duration-300 group cursor-pointer focus:outline-none";
+            } else if (num === 2) {
+                document.getElementById('sim-view-pdf').classList.remove('hidden');
+                document.getElementById('opt-btn-2').className = "w-full text-left p-5 rounded-2xl border-2 border-primary bg-primary/5 transition-all duration-300 group cursor-pointer focus:outline-none";
+            } else if (num === 3) {
+                document.getElementById('sim-view-book').classList.remove('hidden');
+                document.getElementById('opt-btn-3').className = "w-full text-left p-5 rounded-2xl border-2 border-primary bg-primary/5 transition-all duration-300 group cursor-pointer focus:outline-none";
+            }
+        }
+
+        // --- Interactive Smartphone App Simulator Engine ---
+        let simCartTotal = 0;
+        let simCartItems = 0;
+        let simQuantities = { 1: 0, 2: 0, 3: 0 };
+        let activeUpsellItemId = null;
+
+        function adjustSimCart(itemId, diff) {
+            let cur = simQuantities[itemId];
+            let next = cur + diff;
+            if (next < 0) next = 0;
+
+            simQuantities[itemId] = next;
+            document.getElementById(`sim-qty-${itemId}`).innerText = next;
+
+            const prices = { 1: 225, 2: 280, 3: 380 };
+            const itemPrice = prices[itemId] || 0;
+
+            if (diff > 0 && cur === 0 && (itemId === 1 || itemId === 2)) {
+                // Open Suggested Pairing Drawer
+                activeUpsellItemId = itemId;
+                const titles = { 1: "Pair with Paneer Tikka", 2: "Pair with Chicken Seekh" };
+                document.getElementById('sim-upsell-title').innerText = titles[itemId];
+                document.getElementById('sim-upsell-drawer').classList.add('open');
+                triggerChimeSound();
+            } else {
+                simCartTotal += (diff * itemPrice);
+                simCartItems += diff;
+                if (simCartItems < 0) simCartItems = 0;
+                if (simCartTotal < 0) simCartTotal = 0;
+                updateSimCartDisplay();
+                triggerChimeSound();
+            }
+        }
+
+        function closeSimDrawer(addAddon) {
+            document.getElementById('sim-upsell-drawer').classList.remove('open');
+            const prices = { 1: 225, 2: 280, 3: 380 };
+            let basePrice = prices[activeUpsellItemId] || 0;
+
+            if (addAddon) {
+                simCartTotal += (basePrice + 120); // Add Mojito mocktail
+                simCartItems += 2;
+                document.getElementById('sim-addon-cb').checked = false;
+                triggerSuccessChime();
+            } else {
+                simCartTotal += basePrice;
+                simCartItems += 1;
+                triggerChimeSound();
+            }
+
+            updateSimCartDisplay();
+        }
+
+        function updateSimCartDisplay() {
+            document.getElementById('sim-cart-badge').innerText = `${simCartItems} items in cart`;
+            document.getElementById('sim-cart-total').innerText = '₹' + simCartTotal.toLocaleString('en-IN');
+        }
+
+        function fireOrderToKds() {
+            if (simCartItems === 0) return;
+
+            // Trigger flying ticket representation animation
+            const ticket = document.getElementById('sim-flying-ticket');
+            ticket.classList.remove('hidden');
+            ticket.classList.add('flying-ticket');
+
+            // Trigger Dynamic Island Confirmation Animation
+            const pill = document.getElementById('island-pill');
+            const text = document.getElementById('island-text');
+
+            text.innerHTML = `<span>🟢</span> <b>Docket sent to Live Kitchen!</b>`;
+            text.classList.remove('hidden');
+            text.classList.add('flex');
+            pill.classList.add('expanded');
+
+            // Build item listing inside the KDS
+            const queue = document.getElementById('kds-items-queue');
+            let itemHtml = '';
+            
+            if (simQuantities[1] > 0) itemHtml += `<div class="flex justify-between border-b border-slate-800/80 pb-2 text-slate-200"><span>${simQuantities[1]}x Paneer Tikka</span> <span class="bg-slate-800/60 px-2 py-0.5 rounded text-[8px] text-amber-500 font-extrabold uppercase tracking-wide shrink-0">MILD</span></div>`;
+            if (simQuantities[2] > 0) itemHtml += `<div class="flex justify-between border-b border-slate-800/80 pb-2 text-slate-200"><span>${simQuantities[2]}x Chicken Seekh</span> <span class="bg-slate-800/60 px-2 py-0.5 rounded text-[8px] text-amber-500 font-extrabold uppercase tracking-wide shrink-0">HOT</span></div>`;
+            if (simQuantities[3] > 0) itemHtml += `<div class="flex justify-between border-b border-slate-800/80 pb-2 text-slate-200"><span>${simQuantities[3]}x Butter Chicken</span> <span class="bg-slate-800/60 px-2 py-0.5 rounded text-[8px] text-amber-500 font-extrabold uppercase tracking-wide shrink-0">BUTTERED</span></div>`;
+
+            queue.innerHTML = itemHtml;
+
+            // Push into Live Feed activity dashboard
+            const stream = document.getElementById('kds-activity-stream');
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            const feedHtml = `
+                <div class="flex justify-between items-center text-[10px] bg-emerald-500/10 border border-emerald-300/30 p-2 rounded-xl">
+                    <span class="font-bold text-emerald-800">Table 12 ordered ₹${simCartTotal}!</span>
+                    <span class="text-emerald-600 font-bold">${timeString}</span>
+                </div>
+                ${stream.innerHTML}
+            `;
+            stream.innerHTML = feedHtml;
+
+            // Reset KDS Card Badge
+            const badge = document.getElementById('kds-order-badge');
+            const timeText = document.getElementById('kds-order-time-text');
+            badge.innerText = "PENDING";
+            badge.className = "text-[8px] bg-amber-500/10 text-amber-500 border border-amber-500/20 font-extrabold px-2 py-0.5 rounded uppercase tracking-wider";
+            timeText.innerText = "Received just now via Web Socket";
+
+            triggerSuccessChime();
+
+            setTimeout(() => {
+                pill.classList.remove('expanded');
+                text.classList.add('hidden');
+                text.classList.remove('flex');
+                
+                // Reset flying ticket
+                ticket.classList.remove('flying-ticket');
+                ticket.classList.add('hidden');
+
+                // Clear cart variables
+                simCartTotal = 0;
+                simCartItems = 0;
+                updateSimCartDisplay();
+                // Clear quantites
+                for (let i = 1; i <= 3; i++) {
+                    simQuantities[i] = 0;
+                    document.getElementById(`sim-qty-${i}`).innerText = "0";
+                }
+            }, 3000);
+        }
+
+        // KDS Actions Simulator
+        function clickKdsButton(action) {
+            const badge = document.getElementById('kds-order-badge');
+            const timeText = document.getElementById('kds-order-time-text');
+
+            if (action === 'cook') {
+                triggerSizzleSound();
+                badge.innerText = "COOKING";
+                badge.className = "text-[8px] bg-blue-500/10 text-blue-400 border border-blue-500/20 font-extrabold px-2 py-0.5 rounded uppercase tracking-wider";
+                timeText.innerText = "Started cooking in kitchen";
+            } else if (action === 'ready') {
+                triggerBellSound();
+                badge.innerText = "READY TO SERVE";
+                badge.className = "text-[8px] bg-green-500/10 text-green-400 border border-green-500/20 font-extrabold px-2 py-0.5 rounded uppercase tracking-wider";
+                timeText.innerText = "KOT prepared and runner dispatched";
+            }
+        }
+
+        function switchSimTheme(theme) {
+            triggerChimeSound();
+            const body = document.getElementById('sim-scroll-body');
+            const bar = document.getElementById('island-status-bar');
+
+            if (theme === 'dark') {
+                body.style.backgroundColor = '#060a13';
+                body.style.color = '#ffffff';
+                bar.style.color = '#ffffff';
+            } else if (theme === 'light') {
+                body.style.backgroundColor = '#ffffff';
+                body.style.color = '#1d1d1f';
+                bar.style.color = '#1d1d1f';
+            } else if (theme === 'wood') {
+                body.style.backgroundColor = '#fdfaf2';
+                body.style.color = '#4a2306';
+                bar.style.color = '#4a2306';
+            }
+        }
+
+        function searchDishes(val) {
+            const term = val.toLowerCase();
+            const cards = document.querySelectorAll('.sim-item-card');
+            cards.forEach(card => {
+                const title = card.querySelector('.truncate').innerText.toLowerCase();
+                if (title.includes(term)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function selectSimCategory(catId) {
+            triggerChimeSound();
+            // Reset headers
+            document.getElementById('sim-cat-starters').className = "bg-white text-slate-500 border border-slate-200 px-3 py-1 rounded-full font-bold cursor-pointer shrink-0";
+            document.getElementById('sim-cat-main').className = "bg-white text-slate-500 border border-slate-200 px-3 py-1 rounded-full font-bold cursor-pointer shrink-0";
+            document.getElementById('sim-cat-desserts').className = "bg-white text-slate-500 border border-slate-200 px-3 py-1 rounded-full font-bold cursor-pointer shrink-0";
+
+            document.getElementById(`sim-cat-${catId}`).className = "bg-primary text-white px-3 py-1 rounded-full border-0 font-bold cursor-pointer shrink-0";
+
+            // Hide cards
+            const cards = document.querySelectorAll('.sim-item-card');
+            cards.forEach(card => {
+                if (card.getAttribute('data-cat') === catId) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Magnifier logic
+        const lens = document.getElementById('magnifier-lens');
+        const pdfCanvas = document.getElementById('magnifier-pdf-canvas');
+        
+        lens.addEventListener('mousemove', (e) => {
+            const r = lens.getBoundingClientRect();
+            const x = e.clientX - r.left;
+            const y = e.clientY - r.top;
+            const pctX = (x / r.width) * 100;
+            const pctY = (y / r.height) * 100;
+            pdfCanvas.style.transformOrigin = `${pctX}% ${pctY}%`;
+            pdfCanvas.style.transform = 'scale(1.8)';
+        });
+        lens.addEventListener('mouseleave', () => {
+            pdfCanvas.style.transform = 'scale(1)';
+            pdfCanvas.style.transformOrigin = 'top left';
+        });
+
+        // 3D booklet turning
+        let bookletPage = 1;
+        const bookletImages = [
+            "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=80",
+            "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=400&q=80",
+            "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=400&q=80",
+            "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=400&q=80"
+        ];
+        function turnFlipbook(diff) {
+            bookletPage += diff;
+            if (bookletPage < 1) bookletPage = 1;
+            if (bookletPage > 4) bookletPage = 4;
+
+            const img = document.getElementById('flipbook-image');
+            img.style.transform = 'scale(0.9) rotateY(25deg)';
+            img.style.opacity = '0.4';
+            triggerChimeSound();
+
+            setTimeout(() => {
+                img.src = bookletImages[bookletPage - 1];
+                img.style.transform = 'scale(1) rotateY(0deg)';
+                img.style.opacity = '1';
+                document.getElementById('flipbook-label').innerText = `Page ${bookletPage} of 4`;
+            }, 250);
+        }
+
+        // --- 3D Standee bases material customizer ---
+        const materialBases = {
+            timber: 'bg-gradient-to-r from-[#3e2313] via-[#5c341a] to-[#3e2313] border-[#301e13]',
+            brass: 'bg-gradient-to-r from-yellow-600 via-amber-300 to-yellow-600 border-yellow-700 shadow-glow-gold',
+            ceramic: 'bg-gradient-to-r from-slate-900 via-stone-900 to-slate-900 border-stone-950',
+            steel: 'bg-gradient-to-r from-slate-400 via-zinc-200 to-slate-400 border-zinc-500'
+        };
+
+        function setBaseMaterial(matId) {
+            triggerChimeSound();
+            // Reset bases styles
+            document.getElementById('base-btn-timber').className = "text-left p-3.5 bg-white border border-gray-200 rounded-2xl hover:bg-white/80 hover:border-slate-300 shadow-sm transition-all duration-300 cursor-pointer text-slate-700";
+            document.getElementById('base-btn-brass').className = "text-left p-3.5 bg-white border border-gray-200 rounded-2xl hover:bg-white/80 hover:border-slate-300 shadow-sm transition-all duration-300 cursor-pointer text-slate-700";
+            document.getElementById('base-btn-ceramic').className = "text-left p-3.5 bg-white border border-gray-200 rounded-2xl hover:bg-white/80 hover:border-slate-300 shadow-sm transition-all duration-300 cursor-pointer text-slate-700";
+            document.getElementById('base-btn-steel').className = "text-left p-3.5 bg-white border border-gray-200 rounded-2xl hover:bg-white/80 hover:border-slate-300 shadow-sm transition-all duration-300 cursor-pointer text-slate-700";
+
+            if (matId === 'timber') {
+                document.getElementById('base-btn-timber').className = "text-left p-3.5 bg-gradient-to-br from-amber-100 to-amber-50/80 border-2 border-amber-800/80 rounded-2xl cursor-pointer transform scale-102 shadow-md text-amber-950 transition-all duration-300";
+            } else if (matId === 'brass') {
+                document.getElementById('base-btn-brass').className = "text-left p-3.5 bg-gradient-to-br from-yellow-50 to-amber-50/80 border-2 border-yellow-600/80 rounded-2xl cursor-pointer transform scale-102 shadow-md shadow-glow-gold/10 text-yellow-950 transition-all duration-300";
+            } else if (matId === 'ceramic') {
+                document.getElementById('base-btn-ceramic').className = "text-left p-3.5 bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-slate-950 rounded-2xl cursor-pointer transform scale-102 shadow-md text-white transition-all duration-300";
+            } else if (matId === 'steel') {
+                document.getElementById('base-btn-steel').className = "text-left p-3.5 bg-gradient-to-br from-slate-100 to-zinc-50/80 border-2 border-zinc-500/80 rounded-2xl cursor-pointer transform scale-102 shadow-md text-zinc-900 transition-all duration-300";
+            }
+
+            const baseElement = document.getElementById('standee-base-3d');
+            baseElement.className = `wood-base-3d w-[250px] h-[24px] rounded-lg border-b-4 z-30 shadow-lg -mt-3 absolute bottom-8 transition-all ${materialBases[matId]}`;
+        }
+
+        // Base table numbers setter
+        function setBaseTable(num) {
+            triggerChimeSound();
+            document.getElementById('base-table-badge').innerText = num;
+        }
+
+        function triggerMockCameraScan() {
+            triggerShutterSound();
+            const flash = document.getElementById('base-camera-flash');
+            flash.classList.remove('hidden');
+            flash.style.opacity = '1';
+            setTimeout(() => {
+                flash.style.opacity = '0';
+                setTimeout(() => {
+                    flash.classList.add('hidden');
+                    alert(`📸 Table QR stand scanned! Loaded Menu on Table ${document.getElementById('base-table-badge').innerText} successfully.`);
+                }, 200);
+            }, 100);
+        }
+
+        // FAQ accordion toggle mechanics
+        function toggleFaqFolder(num) {
+            triggerChimeSound();
+            const body = document.getElementById(`faq-body-${num}`);
+            const chevron = document.getElementById(`faq-chevron-${num}`);
+            
+            if (body.classList.contains('hidden')) {
+                body.classList.remove('hidden');
+                chevron.innerText = "－";
+                chevron.style.transform = "rotate(180deg)";
+            } else {
+                body.classList.add('hidden');
+                chevron.innerText = "＋";
+                chevron.style.transform = "rotate(0deg)";
+            }
+        }
+
+        // --- Financial savings simulator runner ---
+        function runFinancialSim() {
+            const aov = parseInt(document.getElementById('slider-aov').value);
+            const tables = parseInt(document.getElementById('slider-tables').value);
+            const commission = parseInt(document.getElementById('slider-comm').value);
+
+            // Update sliders labels
+            document.getElementById('slider-aov-lbl').innerText = '₹' + aov.toLocaleString('en-IN');
+            document.getElementById('slider-tables-lbl').innerText = tables + ' Tables';
+            document.getElementById('slider-comm-lbl').innerText = commission + '% Commission';
+
+            // Calculations
+            const monthlyRevenue = aov * tables * 30;
+            const aggregatorLoss = (monthlyRevenue * (commission / 100)) * 0.75; // assuming 75% flow through delivery apps
+            const upsellBoostYearly = (monthlyRevenue * 12) * 0.254 * 0.05; // 25% upsell capture rate on 5% ticket expansion
+
+            // Update displays
+            document.getElementById('calc-loss-out').innerText = '₹' + Math.round(aggregatorLoss).toLocaleString('en-IN') + ' /mo';
+            document.getElementById('calc-upsell-out').innerText = '+₹' + Math.round(upsellBoostYearly).toLocaleString('en-IN') + '/yr';
+            
+            const totalRecBoost = (aggregatorLoss * 12) + upsellBoostYearly + 60000; // print overhead included
+            document.getElementById('calc-total-savings').innerText = '₹' + Math.round(totalRecBoost).toLocaleString('en-IN');
+
+            // Dynamic vector chart calculation mappings
+            const lossBar = document.getElementById('chart-loss-bar');
+            const recoveryBar = document.getElementById('chart-recovery-bar');
+
+            const maxCap = 2500000;
+            const lossPct = Math.min(((aggregatorLoss * 12) / maxCap) * 100, 100);
+            const recoveryPct = Math.min((totalRecBoost / maxCap) * 100, 100);
+
+            lossBar.style.width = `${lossPct}%`;
+            recoveryBar.style.width = `${recoveryPct}%`;
+
+            // Dynamic color/glow states for margin leak indicators
+            const badge = document.getElementById('loss-badge');
+            const card = document.getElementById('savings-out-card');
+            if (commission > 15) {
+                badge.className = "text-[9px] bg-red-500/10 text-[#ff453a] border border-[#ff453a]/25 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit animate-pulse relative z-10";
+                card.className = "bg-gradient-to-br from-primary to-primary-focus text-white rounded-2xl p-5 text-center shadow-glow-brand/20 border border-white/10 transition-all duration-300 relative z-10";
+            } else if (commission <= 5) {
+                badge.className = "text-[9px] bg-emerald-500/10 text-emerald-600 border border-emerald-500/25 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-widest block w-fit relative z-10";
+                card.className = "bg-gradient-to-br from-emerald-600 to-emerald-700 text-white rounded-2xl p-5 text-center shadow-glow-emerald border border-white/10 transition-all duration-300 scale-105 relative z-10";
+                triggerSuccessChime();
+            } else {
+                badge.className = "text-[9px] bg-amber-500/10 text-amber-500 border border-amber-500/25 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit relative z-10";
+                card.className = "bg-gradient-to-br from-primary to-primary-focus text-white rounded-2xl p-5 text-center shadow-glow-brand/20 border border-white/10 transition-all duration-300 relative z-10";
+            }
+        }
+
+        // --- 3D Tilt rotation physics on mousemove ---
+        const stage = document.getElementById('stand-3d-stage');
+        stage.addEventListener('mousemove', (e) => {
+            const r = stage.getBoundingClientRect();
+            const mouseX = e.clientX - r.left - (r.width / 2);
+            const mouseY = e.clientY - r.top - (r.height / 2);
+            
+            // Calculate rotational tilt offset degrees
+            const rotX = -(mouseY / (r.height / 2)) * 18; // Max 18 degrees X
+            const rotY = (mouseX / (r.width / 2)) * 18;  // Max 18 degrees Y
+            
+            stage.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.03)`;
+        });
+        stage.addEventListener('mouseleave', () => {
+            stage.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
+        });
+
+        // Init calculations
+        runFinancialSim();
+
+        // --- Cinematic Scroll Reveals with IntersectionObserver ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const revealElements = document.querySelectorAll('.scroll-reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => observer.observe(el));
+        });
+
+        // --- 3D Parallax Ambient Background Orbs mouse tracking ---
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+
+            const offsetX = (x - width / 2) / (width / 2);
+            const offsetY = (y - height / 2) / (height / 2);
+
+            // Move each orb at slightly different speeds for gorgeous layered depth
+            document.getElementById('parallax-orb-1').style.transform = `translate(${offsetX * 45}px, ${offsetY * 45}px)`;
+            document.getElementById('parallax-orb-2').style.transform = `translate(${offsetX * -35}px, ${offsetY * -35}px)`;
+            document.getElementById('parallax-orb-3').style.transform = `translate(${offsetX * 25}px, ${offsetY * 25}px)`;
+            document.getElementById('parallax-orb-4').style.transform = `translate(${offsetX * -15}px, ${offsetY * -15}px)`;
+        });
+
+        // --- Universal 3D Card Hover Tilt Engine ---
+        document.querySelectorAll('.hover-tilt-3d').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left - (rect.width / 2);
+                const y = e.clientY - rect.top - (rect.height / 2);
+
+                const rotX = -(y / (rect.height / 2)) * 12; // Max 12 degrees X
+                const rotY = (x / (rect.width / 2)) * 12;  // Max 12 degrees Y
+
+                card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.025)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        });
+    </script>
+
+</body>
+</html>

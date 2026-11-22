@@ -1,0 +1,49 @@
+{
+  "name": "dinewaves-backend",
+  "version": "1.0.0",
+  "description": "Dinewaves - Restaurant menu management system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "deploy": "firebase deploy",
+    "css:build": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o public/css/tailwind.min.css --minify",
+    "css:watch": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o public/css/tailwind.min.css --watch",
+    "sales-kit": "node scripts/generate-sales-kit.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": "22"
+  },
+  "dependencies": {
+    "@google-cloud/connect-firestore": "^3.0.0",
+    "bcrypt": "^6.0.0",
+    "busboy": "^1.6.0",
+    "compression": "^1.8.1",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "express-session": "^1.19.0",
+    "firebase-admin": "^11.11.1",
+    "firebase-functions": "^4.9.0",
+    "helmet": "^8.1.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^8.0.7",
+    "pdfkit": "^0.18.0",
+    "qrcode": "^1.5.4",
+    "razorpay": "^2.9.6",
+    "uuid": "^8.3.2",
+    "wtfnode": "^0.10.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "docx": "^9.6.1",
+    "tailwindcss": "^3.4.19"
+  }
+}

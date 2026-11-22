@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no, maximum-scale=1, minimum-scale=1">
+  <meta name="theme-color" content="#1A2240">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DineWaves">
+  <title>DineWaves Portal | Manage Your Menu</title>
+  <meta name="description" content="Login to the DineWaves portal to manage your digital restaurant menu, update prices, and view analytics.">
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+    rel="stylesheet">
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" />
+  <link rel="stylesheet" href="/css/polish.css?v=1785119059028" />
+  <!-- FOUT-safe icon rendering: keep glyph hidden until the font is ready so
+       the literal ligature text (e.g. "arrow_forward") never flashes. -->
+  <style id="dw-icon-fout-fix">
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal; font-style: normal;
+      line-height: 1; letter-spacing: normal; text-transform: none;
+      display: inline-block; white-space: nowrap; word-wrap: normal;
+      direction: ltr;
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      color: transparent;
+    }
+    html.fonts-loaded .material-symbols-outlined { color: inherit; }
+  </style>
+  <script>
+    (function(){
+      function done(){ document.documentElement.classList.add('fonts-loaded'); }
+      if ('fonts' in document) {
+        document.fonts.load('1em "Material Symbols Outlined"').then(done).catch(done);
+        // hard timeout in case the CDN is slow / blocked — don't leave icons invisible forever
+        setTimeout(done, 3500);
+      } else { done(); }
+    })();
+  </script>
+  <link rel="stylesheet" href="/portal/styles.css?v=22">
+  <style>
+    /* Prevent iOS auto-zoom on focus. Scoped to form controls only — the old
+       rule used `font-size:16px !important` on every button too, which broke
+       the `.btn-sm` / `.topbar-actions` sizing on mobile and pushed the
+       topbar wider than the viewport. */
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+
+    /* Better touch experience */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input,
+    textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    /* Safe area support for notch devices.
+       NOTE: horizontal safe-area padding is applied to the *inner* panes, not
+       to <body>. Padding on body plus `width:100%` produced a few px of
+       horizontal overflow on notched devices. */
+    @supports (padding: max(0px)) {
+      .adm-body,
+      .rs-body,
+      .adm-topbar,
+      .rs-topbar {
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+
+      .adm-sidebar,
+      .rs-sidebar {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+      }
+    }
+  </style>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1WKKLXP3HJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1WKKLXP3HJ');
+  </script>
+</head>
+
+<body>
+  <h1 class="sr-only" style="display:none;">DineWaves Portal</h1>
+  <div id="toasts"></div>
+
+  <!-- ======================
+     LOGIN
+====================== -->
+  <!-- ======================
+     LOGIN (Michelin-Star Dual Column Layout Upgrade)
+====================== -->
+  <div id="screen-login" class="screen active">
+    <!-- Showcase side for desktop -->
+    <div class="login-showcase">
+      <div class="login-showcase-bg"></div>
+      <div class="login-showcase-overlay"></div>
+      <div class="login-showcase-content">
+        <div class="logo" style="margin-bottom: 32px;">
+          <div class="logo-mark" style="background:#b8945a;"><svg width="18" height="18" viewBox="0 -960 960 960" fill="white">
+<path d="M280-80v-366q-51-14-85.5-56T160-600v-280h80v280h40v-280h80v280h40v-280h80v280q0 56-34.5 98T360-446v366h-80Zm400 0v-320H560v-280q0-83 58.5-141.5T760-880v800h-80Z"/>
+</svg></div>
+          <span class="logo-text" style="color:#ffffff; font-size: 22px;">Dine<em style="color:#b8945a;">Waves</em></span>
+        </div>
+        <h2 class="showcase-headline">Unleash the full potential of your dining floor.</h2>
+        <p class="showcase-desc">Manage your digital menus, track kitchen display handoffs, and review guest preferences—all from a single, beautiful command center built for high-pace service.</p>
+        <div class="showcase-stats">
+          <div class="showcase-stat-pill">
+            <span class="val">⚡ 99.9%</span>
+            <span class="lbl">Uptime Guard</span>
+          </div>
+          <div class="showcase-stat-pill">
+            <span class="val">📈 +18%</span>
+            <span class="lbl">Average Basket</span>
+          </div>
+          <div class="showcase-stat-pill">
+            <span class="val">🔒 Sec</span>
+            <span class="lbl">SaaS Encrypted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Form side -->
+    <div class="login-form-side">
+      <!-- Floating decorative ambient light orbs -->
+      <div class="login-orb login-orb-1"></div>
+      <div class="login-orb login-orb-2"></div>
+      
+      <div class="login-card">
+        <div class="login-logo">
+          <div class="logo">
+            <div class="logo-mark"><svg width="18" height="18" viewBox="0 -960 960 960" fill="white">
+<path d="M280-80v-366q-51-14-85.5-56T160-600v-280h80v280h40v-280h80v280h40v-280h80v280q0 56-34.5 98T360-446v366h-80Zm400 0v-320H560v-280q0-83 58.5-141.5T760-880v800h-80Z"/>
+</svg></div>
+            <span class="logo-text">Dine<em>Wave</em></span>
+          </div>
+        </div>
+        <h2 class="login-title" id="auth-title">Welcome back</h2>
+        <p class="login-sub" id="auth-sub">Sign in to your DineWaves account</p>
+        <div class="login-err" id="login-err">Invalid email or password</div>
+<!-- Honeypot removed: this screen no longer registers accounts.
+     The live honeypot now lives on /portal/signup, the single
+     signup form. -->
+
+
+        <!--
+          SIGN-IN ONLY.
+
+          The portal used to host a second, cut-down signup form here (name +
+          restaurant + phone). It created accounts through the same
+          /api/auth/register endpoint but collected none of the cuisine /
+          address / hours / plan / currency context, so those owners landed in
+          the dashboard with a generic starter menu, no currency preference and
+          no selected plan — a visibly different product to someone who signed
+          up via /portal/signup. There is now exactly ONE signup form, at
+          /portal/signup; "Create Account" links there.
+        -->
+        <div class="form-group"><label class="label">Email</label><input id="l-email" class="input" type="email"
+            placeholder="you@restaurant.com" autocomplete="username"></div>
+        <div class="form-group"><label class="label">Password</label><input id="l-pass" class="input" type="password"
+            placeholder="••••••••" autocomplete="current-password"></div>
+        <button class="btn btn-primary btn-full btn-lg" id="auth-btn" onclick="doAuth()" style="margin-top:6px">Sign In
+          →</button>
+
+        <div style="text-align:center; margin-top:1.5rem; font-size:0.875rem; color:var(--text-muted);">
+          <span id="auth-toggle-text">Don't have an account?</span>
+          <a href="/portal/signup" id="auth-toggle-btn"
+            style="color:var(--primary); font-weight:600; text-decoration:none;">Create Account</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================
+     ADMIN SCREEN
+====================== -->
+  <div id="screen-admin" class="screen">
+    <div class="adm-sidebar" id="adm-sidebar">
+      <div class="adm-sidebar-top">
+        <button class="sidebar-close-btn" type="button" aria-label="Close navigation menu"
+          onclick="closeAdminMenu()">&times;</button>
+        <div class="logo">
+          <div class="logo-mark" style="width:28px;height:28px;border-radius:7px;"><svg width="18" height="18" viewBox="0 -960 960 960" fill="white">
+<path d="M280-80v-366q-51-14-85.5-56T160-600v-280h80v280h40v-280h80v280h40v-280h80v280q0 56-34.5 98T360-446v366h-80Zm400 0v-320H560v-280q0-83 58.5-141.5T760-880v800h-80Z"/>
+</svg></div>
+          <span class="logo-text" style="font-size:16px;color:#fff">Dine<em>Wave</em></span>
+        </div>
+        <div class="adm-user-info">
+          <div class="adm-user-name" id="adm-uname">Admin</div>
+          <div class="adm-user-role">Super Admin</div>
+        </div>
+      </div>
+      <nav class="adm-nav">
+        <div class="nl">Platform</div>
+        <button class="nb active" id="anb-overview" onclick="admSec('overview',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          Overview
+        </button>
+        <button class="nb" id="anb-restaurants" onclick="admSec('restaurants',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+          Restaurants
+          <span class="cnt" id="anb-r-cnt">0</span>
+        </button>
+        <button class="nb" id="anb-samples" onclick="admSec('samples',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>
+          </svg>
+          Sample Studio
+          <span class="cnt" id="anb-s-cnt">0</span>
+        </button>
+        <button class="nb" id="anb-users" onclick="admSec('users',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+          </svg>
+          Users
+          <span class="cnt" id="anb-u-cnt">0</span>
+        </button>
+        <button class="nb" id="anb-activity" onclick="admSec('activity',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          Activity Log
+        </button>
+        <button class="nb" id="anb-rbac" onclick="admSec('rbac',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0110 0v4" />
+          </svg>
+          RBAC Policy
+        </button>
+      </nav>
+      <div class="adm-sidebar-btm">
+        <button class="nb" style="color:rgba(255,255,255,.28)" onclick="doLogout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </div>
+    <div class="sidebar-backdrop" onclick="closeAdminMenu()"></div>
+
+    <div class="adm-main">
+      <div class="adm-topbar">
+        <button class="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="adm-sidebar" onclick="toggleAdminMenu()">☰</button>
+        <div class="adm-topbar-l"><span id="adm-bc">Overview</span></div>
+        <div class="adm-topbar-r">
+          <button class="btn btn-primary btn-sm" onclick="openModal('modal-add-rest')">+ Add Restaurant</button>
+        </div>
+      </div>
+      <div class="adm-body">
+
+        <!-- OVERVIEW -->
+        <div class="adm-section active" id="asec-overview">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">Platform Overview</div>
+              <div class="sec-sub">All restaurants and activity at a glance.</div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-card">
+              <div class="stat-lbl">Restaurants</div>
+              <div class="stat-val" id="ov-rests">—</div>
+              <div class="stat-sub">total onboarded</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-lbl">Active</div>
+              <div class="stat-val" id="ov-active">—</div>
+              <div class="stat-sub">menus live</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-lbl">Users</div>
+              <div class="stat-val" id="ov-users">—</div>
+              <div class="stat-sub">owners & staff</div>
+            </div>
+            <div class="stat-card" style="border: 1px solid rgba(16, 185, 129, 0.2); background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);">
+              <div class="stat-lbl" style="color: #047857; font-weight: 700;">Total Earnings</div>
+              <div class="stat-val" id="ov-earnings" style="color: #10b981;">—</div>
+              <div class="stat-sub" style="color: #065f46;">subscription revenue</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-lbl">Total Items</div>
+              <div class="stat-val" id="ov-items">—</div>
+              <div class="stat-sub">dishes listed</div>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-hd">Recent Restaurants <button class="btn btn-sm btn-primary"
+                  onclick="admSec('restaurants',document.getElementById('anb-restaurants'))">View All</button></div>
+              <div id="ov-rest-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-hd">Recent Activity</div>
+              <div id="ov-activity"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESTAURANTS -->
+        <div class="adm-section" id="asec-restaurants">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">All Restaurants</div>
+              <div class="sec-sub">Manage all onboarded restaurant accounts.</div>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('modal-add-rest')">+ Add Restaurant</button>
+          </div>
+          <div class="tbl-wrap">
+            <div class="tbl-hd">
+              <div class="tbl-title" id="rest-count-lbl">Restaurants</div>
+              <input class="input" style="width:220px;padding:6px 12px;font-size:13px;"
+                placeholder="Search restaurants…" oninput="filterRestTable(this.value)">
+            </div>
+            <table class="tbl" id="rest-tbl">
+              <thead>
+                <tr>
+                  <th>Restaurant</th>
+                  <th>Owner</th>
+                  <th>Cuisine</th>
+                  <th>Plan</th>
+                  <th>Validity</th>
+                  <th>Items</th>
+                  <th>Created</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rest-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SAMPLE STUDIO -->
+        <div class="adm-section" id="asec-samples">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">Outreach Sample Studio</div>
+              <div class="sec-sub">Create and edit temporary branded previews without real restaurants, users, orders, or payments.</div>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:18px">
+            <div class="card-hd" id="sample-form-title">Create 7-day sample</div>
+            <form id="admin-sample-form" onsubmit="saveSamplePreview(event)">
+              <input type="hidden" id="sample-token">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+                <label class="fg"><span>Restaurant name *</span><input class="input" id="sample-name" required maxlength="120"></label>
+                <label class="fg"><span>Venue *</span><select class="select" id="sample-venue"><option value="restaurant">Restaurant</option><option value="cafe">Café</option><option value="hotel">Hotel</option><option value="bar">Bar</option><option value="casual">Casual</option></select></label>
+                <label class="fg"><span>Theme *</span><select class="select" id="sample-theme"><option value="classic">Classic</option><option value="dark">Dark</option><option value="minimal">Minimal</option><option value="rustic">Rustic</option><option value="advanced">Advanced</option><option value="modern-dark">Modern Dark</option><option value="vintage-sage">Vintage Sage</option><option value="premium-card">Premium Card</option><option value="luxury-cream">Luxury Cream</option><option value="white-glass">White Glass</option><option value="sunset-blush">Sunset Blush</option><option value="imperial-onyx">Imperial Onyx</option><option value="arabian-nights">Arabian Nights</option><option value="cafe-bistro">Café Bistro</option><option value="coastal-resort">Coastal Resort</option><option value="grand-hotel">Grand Hotel</option><option value="tokyo-izakaya">Tokyo Izakaya</option><option value="french-patisserie">French Patisserie</option><option value="aurora-glass">Aurora Glass</option><option value="gallery-grid">Gallery Grid</option><option value="bento-mosaic">Bento Mosaic</option><option value="magazine-spread">Magazine Spread</option><option value="bistro-bookfold">Bistro Bookfold</option><option value="elegant-noir-bookfold">Elegant Noir Bookfold</option><option value="warm-cream-bookfold">Warm Cream Bookfold</option><option value="street-food-pop">Street Food Pop</option><option value="classic-arched">Classic Flip Menu</option></select></label>
+                <label class="fg"><span>Brand colour *</span><input class="input" id="sample-color" type="color" value="#a62900"></label>
+                <label class="fg" ><span>Tagline</span><input class="input" id="sample-tagline" maxlength="180" placeholder="A tailored message for this prospect"></label>
+                <label class="fg" id="sample-expiry-wrap" style="display:none"><span>Expiry</span><input class="input" id="sample-expiry" type="datetime-local"></label>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn btn-primary" type="submit" id="sample-save-btn">Create sample</button><button class="btn btn-secondary" type="button" onclick="resetSampleForm()">Reset</button></div>
+            </form>
+          </div>
+          <div class="tbl-wrap">
+            <div class="tbl-hd"><div class="tbl-title">Outreach samples</div><button class="btn btn-sm btn-secondary" onclick="loadSamplePreviews()">Refresh</button></div>
+            <table class="tbl"><thead><tr><th>Prospect</th><th>Design</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead><tbody id="sample-tbody"></tbody></table>
+          </div>
+        </div>
+
+        <!-- USERS -->
+        <div class="adm-section" id="asec-users">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">All Users</div>
+              <div class="sec-sub">Manage owners, staff and admin accounts.</div>
+            </div>
+            <button class="btn btn-primary" onclick="openModal('modal-add-user')">+ Add User</button>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Name / Email</th>
+                  <th>Phone</th>
+                  <th>Role</th>
+                  <th>Restaurant</th>
+                  <th>Last Login</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ACTIVITY LOG -->
+        <div class="adm-section" id="asec-activity">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">Activity Log</div>
+              <div class="sec-sub">Last 100 actions across the platform.</div>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User</th>
+                  <th>Restaurant</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                  <th>IP</th>
+                </tr>
+              </thead>
+              <tbody id="activity-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RBAC POLICY -->
+        <div class="adm-section" id="asec-rbac">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">RBAC Access Policy</div>
+              <div class="sec-sub">Role-Based Access Control defines what each user type can do.</div>
+            </div>
+          </div>
+          <div class="rbac-card">
+            <div class="rbac-role">
+              <div class="rbac-badge" style="background:#fee2e2;color:var(--danger);">super_admin</div>
+              <div class="rbac-info">
+                <h4>Super Administrator</h4>
+                <p>Full platform access. Can manage all restaurants, users, view all menus and activity logs. Can create
+                  or delete any account. Cannot be deactivated.</p>
+                <div class="rbac-perms">
+                  <span class="rbac-perm">✓ View all restaurants</span>
+                  <span class="rbac-perm">✓ Create restaurants</span>
+                  <span class="rbac-perm">✓ Activate/deactivate restaurants</span>
+                  <span class="rbac-perm">✓ Delete restaurants</span>
+                  <span class="rbac-perm">✓ Create users (any role)</span>
+                  <span class="rbac-perm">✓ Reset any password</span>
+                  <span class="rbac-perm">✓ View activity log</span>
+                  <span class="rbac-perm">✓ Edit any restaurant info</span>
+                </div>
+              </div>
+            </div>
+            <div class="rbac-role">
+              <div class="rbac-badge" style="background:var(--brand-l);color:var(--brand);">owner</div>
+              <div class="rbac-info">
+                <h4>Restaurant Owner</h4>
+                <p>Full control over their own restaurant only. Can edit all menu content, restaurant info, branding,
+                  and manage their QR code. Cannot access other restaurants.</p>
+                <div class="rbac-perms">
+                  <span class="rbac-perm">✓ Edit own restaurant info</span>
+                  <span class="rbac-perm">✓ Add/edit/delete categories</span>
+                  <span class="rbac-perm">✓ Add/edit/delete menu items</span>
+                  <span class="rbac-perm">✓ Change theme & branding</span>
+                  <span class="rbac-perm">✓ Download QR code</span>
+                  <span class="rbac-perm">✓ Change own password</span>
+                  <span class="rbac-perm">✗ Access other restaurants</span>
+                  <span class="rbac-perm">✗ Create/delete users</span>
+                </div>
+              </div>
+            </div>
+            <div class="rbac-role">
+              <div class="rbac-badge" style="background:var(--gold-l);color:var(--gold);">staff</div>
+              <div class="rbac-info">
+                <h4>Staff Member</h4>
+                <p>Read-only access to their assigned restaurant's menu and information. Useful for waitstaff to view
+                  the menu. Cannot make any changes.</p>
+                <div class="rbac-perms">
+                  <span class="rbac-perm">✓ View own restaurant menu</span>
+                  <span class="rbac-perm">✓ View restaurant info</span>
+                  <span class="rbac-perm">✓ View QR code</span>
+                  <span class="rbac-perm">✓ Change own password</span>
+                  <span class="rbac-perm">✗ Edit any content</span>
+                  <span class="rbac-perm">✗ Access other restaurants</span>
+                  <span class="rbac-perm">✗ Delete anything</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hd">API Authentication Flow</div>
+            <div style="font-size:13px;color:var(--mid);line-height:1.9;">
+              <p>1. Client sends <code
+                  style="background:var(--cream);padding:1px 6px;border-radius:4px;font-size:12px;">POST /api/auth/login</code>
+                with email + password</p>
+              <p>2. Server validates credentials with bcrypt hash comparison</p>
+              <p>3. On success, a <strong>session cookie</strong> is set (httpOnly, SameSite=lax, 7-day expiry)</p>
+              <p>4. Every subsequent request carries the session cookie; server validates role via <code
+                  style="background:var(--cream);padding:1px 6px;border-radius:4px;font-size:12px;">requireAuth(...roles)</code>
+                middleware</p>
+              <p>5. For restaurant routes, <code
+                  style="background:var(--cream);padding:1px 6px;border-radius:4px;font-size:12px;">requireRestaurantAccess</code>
+                verifies the user's <strong>restaurant_id</strong> matches the requested resource</p>
+              <p>6. Super admins bypass the restaurant ownership check automatically</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================
+     RESTAURANT DASHBOARD
+====================== -->
+  <div id="screen-restaurant" class="screen">
+    <div class="rs-sidebar" id="rs-sidebar">
+      <div class="adm-sidebar-top">
+        <button class="sidebar-close-btn" type="button" aria-label="Close navigation menu"
+          onclick="closeRestaurantMenu()">&times;</button>
+        <div class="logo">
+          <div class="logo-mark" style="width:28px;height:28px;border-radius:7px;"><svg width="18" height="18" viewBox="0 -960 960 960" fill="white">
+<path d="M280-80v-366q-51-14-85.5-56T160-600v-280h80v280h40v-280h80v280h40v-280h80v280q0 56-34.5 98T360-446v366h-80Zm400 0v-320H560v-280q0-83 58.5-141.5T760-880v800h-80Z"/>
+</svg></div>
+          <span class="logo-text" style="font-size:16px;color:#fff">Dine<em>Wave</em></span>
+        </div>
+        <div class="rs-rest-info">
+          <div class="rs-rest-name" id="rs-rest-name">Restaurant</div>
+          <div class="rs-rest-type" id="rs-rest-type">—</div>
+          <div class="rs-status"><span class="rs-dot" id="rs-sidebar-dot"></span><span
+              id="rs-sidebar-status">Checking...</span></div>
+        </div>
+      </div>
+      <nav class="adm-nav">
+        <div class="nl">Manage</div>
+        <button class="nb active" id="rnb-overview" onclick="rsSec('overview',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" />
+            <rect x="14" y="3" width="7" height="7" />
+            <rect x="14" y="14" width="7" height="7" />
+            <rect x="3" y="14" width="7" height="7" />
+          </svg>
+          Overview
+        </button>
+        <button class="nb" id="rnb-orders" onclick="rsSec('orders',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            <path d="M9 14l2 2 4-4" />
+          </svg>
+          Incoming Orders
+          <span class="cnt hidden" id="rnb-orders-badge" style="background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 6px;border-radius:10px;margin-left:auto">0</span>
+        </button>
+        <button class="nb" id="rnb-order-history" onclick="rsSec('order-history',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Order History
+        </button>
+        <button class="nb" id="rnb-menu" onclick="rsSec('menu',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path
+              d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          Edit Menu
+          <span class="cnt" id="rnb-item-cnt">0</span>
+        </button>
+        <button class="nb" id="rnb-info" onclick="rsSec('info',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4m0-4h.01" />
+          </svg>
+          Restaurant Info
+        </button>
+        <button class="nb" id="rnb-qr" onclick="rsSec('qr',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="5" height="5" />
+            <rect x="16" y="3" width="5" height="5" />
+            <rect x="3" y="16" width="5" height="5" />
+            <path d="M21 16h-3v3m0 2v.01M14 3v3h3m4 0v.01M14 11h2v2m3 0v2h-2m2 2v2" />
+          </svg>
+          QR Code
+        </button>
+        <button class="nb" id="rnb-customers" onclick="rsSec('customers',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          Customers CRM
+        </button>
+        <button class="nb" id="rnb-team" onclick="rsSec('team',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M16 11h6M16 15h6" />
+          </svg>
+          Team Management
+        </button>
+        <button class="nb" id="rnb-billing" onclick="rsSec('billing',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+          </svg>
+          Billing & Plan
+        </button>
+        <button class="nb" id="rnb-settings" onclick="rsSec('settings',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" />
+          </svg>
+          Settings
+        </button>
+        <div class="nl" style="margin-top:16px">View</div>
+        <button class="nb" id="rnb-preview" onclick="openPublicMenu()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path
+              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          Live Menu
+        </button>
+      </nav>
+      <div class="adm-sidebar-btm">
+        <button class="nb" style="color:rgba(255,255,255,.28)" onclick="doLogout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9" />
+          </svg>
+          Sign Out
+        </button>
+      </div>
+    </div>
+    <div class="sidebar-backdrop" onclick="closeRestaurantMenu()"></div>
+
+    <div class="rs-main">
+      <div class="adm-topbar rs-topbar">
+        <button class="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false"
+          aria-controls="rs-sidebar" onclick="toggleRestaurantMenu()">☰</button>
+        <div class="adm-topbar-l">
+          <span id="rs-bc">Overview</span>
+          <div id="rs-status-badge"
+            style="margin-left:8px; font-size:11px; font-weight:600; padding:4px 8px; border-radius:100px; background:rgba(166,41,0,0.1); color:var(--primary); display:inline-flex; align-items:center; vertical-align:middle;">
+            <span id="rs-status-text">Checking...</span>
+          </div>
+        </div>
+        <div class="adm-topbar-r">
+          <div class="topbar-actions">
+            <button class="btn btn-secondary btn-sm" onclick="openPublicMenu()">👁 Live Menu</button>
+            <button class="btn btn-primary btn-sm" onclick="rsSec('qr',document.getElementById('rnb-qr'))">📱 QR Code</button>
+          </div>
+        </div>
+      </div>
+      <div class="rs-body">
+
+        <!-- OVERVIEW -->
+        <div class="rs-section active" id="rssec-overview">
+          
+          <!-- Premium Brand Greeting Hero Card -->
+          <div class="card" style="background: linear-gradient(135deg, var(--navy) 0%, var(--brand-d) 100%); border: 1.5px solid var(--gold); border-radius: 20px; box-shadow: var(--sh2); margin-bottom: 24px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <!-- Subtle glowing decorative background circles -->
+            <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: rgba(184, 148, 90, 0.15); border-radius: 50%; filter: blur(30px); pointer-events: none;"></div>
+            <div style="position: absolute; bottom: -30px; left: -30px; width: 120px; height: 120px; background: rgba(133, 28, 0, 0.2); border-radius: 50%; filter: blur(25px); pointer-events: none;"></div>
+            
+            <div style="position: relative; z-index: 2;">
+              <h2 class="sec-title" id="rs-ov-title" style="color: white; font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 800; margin-bottom: 6px;">Welcome back 👋</h2>
+              <p style="color: rgba(255, 255, 255, 0.8); font-size: 13.5px; max-width: 440px; margin: 0; line-height: 1.6;">Your digital restaurant space is live, optimized, and ready to welcome guests with DineWaves premium table ordering.</p>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="rsSec('menu',document.getElementById('rnb-menu'))" style="background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 700; font-size: 13px; padding: 10px 20px; position: relative; z-index: 2; transition: all 0.2s;">✏️ Edit Your Menu</button>
+          </div>
+
+          <!-- Restructured Stat Row with Custom Interactive Accents -->
+          <div class="stat-row stat-row-3" style="margin-bottom: 24px;">
+            <div class="stat-card" style="position: relative; overflow: hidden; border-left: 4px solid var(--gold); background: white; transition: all 0.2s;">
+              <div class="stat-lbl" style="font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">Categories</div>
+              <div class="stat-val" id="rs-st-cats" style="font-size: 32px; font-weight: 800; color: var(--navy); margin-top: 4px;">0</div>
+              <div class="stat-sub" style="color: var(--mid); font-size: 11.5px; margin-top: 2px;">Active menu sections</div>
+            </div>
+            
+            <div class="stat-card" style="position: relative; overflow: hidden; border-left: 4px solid var(--brand); background: white; transition: all 0.2s;">
+              <div class="stat-lbl" style="font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">Total Items</div>
+              <div class="stat-val" id="rs-st-items" style="font-size: 32px; font-weight: 800; color: var(--navy); margin-top: 4px;">0</div>
+              <div class="stat-sub" style="color: var(--mid); font-size: 11.5px; margin-top: 2px;">Dishes &amp; beverages listed</div>
+            </div>
+            
+            <div class="stat-card" style="position: relative; overflow: hidden; border-left: 4px solid #ef4444; background: white; transition: all 0.2s;" id="status-card-container">
+              <div class="stat-lbl" style="font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em;">Menu Status</div>
+              <div class="stat-val" id="rs-ov-status-val" style="font-size: 18px; color: var(--muted); display: flex; align-items: center; gap: 8px; line-height: 1.5; margin-top: 4px; font-weight: 800;">
+                <span id="rs-ov-status-dot" style="width: 10px; height: 10px; background: var(--muted); border-radius: 50%; display: inline-block;"></span>
+                <span id="rs-ov-status-text">Offline</span>
+              </div>
+              <div class="stat-sub" id="rs-ov-status-sub" style="color: var(--mid); font-size: 11.5px; margin-top: 2px; font-weight: 600;">Payment Required</div>
+            </div>
+          </div>
+
+          <!-- Split 2-Column Dashboard Details -->
+          <div class="two-col" style="margin-bottom: 24px;">
+            
+            <!-- LEFT PANEL: TACTILE QUICK ACTIONS GRID -->
+            <div class="card" style="background: white;">
+              <div class="card-hd" style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 800; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;">Quick Management Actions</div>
+              
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                <button class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 16px; border-radius: 16px; gap: 8px; background: #fffdfa; border: 1.5px solid var(--border);" onclick="rsSec('menu',document.getElementById('rnb-menu'))">
+                  <span style="font-size: 24px; background: var(--gold-l); padding: 8px; border-radius: 12px; display: inline-block;">✏️</span>
+                  <div>
+                    <div style="font-weight: 700; color: var(--navy); font-size: 13.5px;">Edit Live Menu</div>
+                    <div style="font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.3;">Add new dishes, beverages &amp; prices</div>
+                  </div>
+                </button>
+
+                <button class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 16px; border-radius: 16px; gap: 8px; background: #fffdfa; border: 1.5px solid var(--border);" onclick="openPublicMenu()">
+                  <span style="font-size: 24px; background: var(--brand-l); padding: 8px; border-radius: 12px; display: inline-block;">👁</span>
+                  <div>
+                    <div style="font-weight: 700; color: var(--navy); font-size: 13.5px;">Customer Preview</div>
+                    <div style="font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.3;">See how guests view your layout live</div>
+                  </div>
+                </button>
+
+                <button class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 16px; border-radius: 16px; gap: 8px; background: #fffdfa; border: 1.5px solid var(--border);" onclick="rsSec('qr',document.getElementById('rnb-qr'))">
+                  <span style="font-size: 24px; background: rgba(3, 105, 161, 0.05); padding: 8px; border-radius: 12px; display: inline-block;">⬇️</span>
+                  <div>
+                    <div style="font-weight: 700; color: var(--navy); font-size: 13.5px;">QR &amp; Standees</div>
+                    <div style="font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.3;">Design and export table T-stands</div>
+                  </div>
+                </button>
+
+                <button class="btn btn-secondary" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 16px; border-radius: 16px; gap: 8px; background: #fffdfa; border: 1.5px solid var(--border);" onclick="copyLink()">
+                  <span style="font-size: 24px; background: rgba(26, 122, 74, 0.05); padding: 8px; border-radius: 12px; display: inline-block;">🔗</span>
+                  <div>
+                    <div style="font-weight: 700; color: var(--navy); font-size: 13.5px;">Copy Menu Link</div>
+                    <div style="font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.3;">Share your digital link on WhatsApp</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+            
+            <!-- RIGHT PANEL: TABLE STANDEE LIVE PREVIEW -->
+            <div class="card" style="background: white; display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: space-between;">
+              <div class="card-hd" style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 800; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                <span>Active Table QR</span>
+                <button class="btn btn-sm btn-secondary" onclick="dlQR('rs-ov-qr')" style="padding: 4px 10px; font-size: 11px;">Download</button>
+              </div>
+              
+              <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; flex: 1;">
+                <div id="rs-ov-qr" style="border: 1.5px solid var(--border); border-radius: 16px; padding: 12px; background: white; box-shadow: 0 4px 12px rgba(0,0,0,0.02);"></div>
+                <p style="font-size: 12.5px; color: var(--mid); max-width: 240px; margin: 0; line-height: 1.5;">Guests scan this table code to view your layout and place instant orders.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Operational Health Checklist and Orders Status Monitoring Feed -->
+          <div class="card" style="background: white;">
+            <div class="card-hd" style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 800; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 20px;">DineWaves Operational Setup Checklist</div>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+              <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: var(--gold-l); border: 1px solid rgba(184, 148, 90, 0.15); border-radius: 12px;">
+                <span style="font-size: 20px;">✅</span>
+                <div>
+                  <h4 style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 2px;">Dynamic Menu Feed</h4>
+                  <p style="font-size: 11.5px; color: var(--mid); margin: 0;">Interactive menu rendering active and fast.</p>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: var(--brand-l); border: 1px solid rgba(133, 28, 0, 0.08); border-radius: 12px;">
+                <span style="font-size: 20px;">✅</span>
+                <div>
+                  <h4 style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 2px;">QR Theme Style</h4>
+                  <p style="font-size: 11.5px; color: var(--mid); margin: 0;">Designer preset framework configured.</p>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.15); border-radius: 12px;">
+                <span style="font-size: 20px;">🟢</span>
+                <div>
+                  <h4 style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 2px;">Digital Payment Gateway</h4>
+                  <p style="font-size: 11.5px; color: var(--mid); margin: 0;">Merchant terminal configured for table routing.</p>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 12px; align-items: flex-start; padding: 12px; background: rgba(3, 105, 161, 0.05); border: 1px solid rgba(3, 105, 161, 0.15); border-radius: 12px;">
+                <span style="font-size: 20px;">⚡</span>
+                <div>
+                  <h4 style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 2px;">Kitchen Orders (KDS)</h4>
+                  <p style="font-size: 11.5px; color: var(--mid); margin: 0;">Real-time table order polling is active.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- TEAM MANAGEMENT -->
+        <div class="rs-section" id="rssec-team">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">Team Management</div>
+              <div class="sec-sub">Manage your restaurant staff and their access levels.</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openModal('modal-add-team-member')">+ Add Team
+              Member</button>
+          </div>
+          <div class="card">
+            <div class="card-hd">Current Team Members</div>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="team-tbody">
+                <!-- Team members will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <!-- INCOMING ORDERS (KDS) -->
+        <div class="rs-section" id="rssec-orders">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">Incoming Orders</div>
+              <div class="sec-sub">Kitchen Display System (KDS) — live updates every 10 seconds.</div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <span id="kds-last-refresh" style="font-size:12px;color:var(--muted)">Last updated: Just now</span>
+              <button class="btn btn-secondary btn-sm" onclick="loadActiveOrders()">🔄 Refresh</button>
+            </div>
+          </div>
+          
+          <div id="kds-orders-container" class="grid3" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:20px;margin-top:20px;">
+            <!-- Active order cards populated dynamically -->
+          </div>
+          
+          <div id="kds-orders-empty" class="empty">
+            <div class="empty-ico">🍳</div>
+            <div class="empty-txt">No active orders right now</div>
+            <div class="empty-sub">Incoming orders from tables will appear here in real-time.</div>
+          </div>
+        </div>
+        
+        <!-- ORDER HISTORY -->
+        <div class="rs-section" id="rssec-order-history">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">Order History</div>
+              <div class="sec-sub">Review completed or cancelled table orders.</div>
+            </div>
+          </div>
+
+          <!-- History Analytics Stats Grid -->
+          <div class="stat-row">
+            <div class="card" style="padding:20px; display:flex; align-items:center; gap:16px;">
+              <div style="font-size:32px; background:rgba(26,34,64,0.05); padding:12px; border-radius:12px;">📅</div>
+              <div>
+                <div style="font-size:12px; color:var(--muted); text-transform:uppercase; font-weight:700;">Today's Sales</div>
+                <h3 id="hist-stat-today" style="font-size:24px; font-weight:800; color:var(--navy); margin-top:2px;">₹0</h3>
+                <span id="hist-sub-today" style="font-size:11px; color:var(--muted)">0 orders today</span>
+              </div>
+            </div>
+            <div class="card" style="padding:20px; display:flex; align-items:center; gap:16px;">
+              <div style="font-size:32px; background:rgba(26,34,64,0.05); padding:12px; border-radius:12px;">⌛</div>
+              <div>
+                <div style="font-size:12px; color:var(--muted); text-transform:uppercase; font-weight:700;">Yesterday's Sales</div>
+                <h3 id="hist-stat-yest" style="font-size:24px; font-weight:800; color:var(--navy); margin-top:2px;">₹0</h3>
+                <span id="hist-sub-yest" style="font-size:11px; color:var(--muted)">0 orders yesterday</span>
+              </div>
+            </div>
+            <div class="card" style="padding:20px; display:flex; align-items:center; gap:16px; grid-column: 1 / -1;">
+              <div style="font-size:32px; background:rgba(26,34,64,0.05); padding:12px; border-radius:12px;">📊</div>
+              <div>
+                <div style="font-size:12px; color:var(--muted); text-transform:uppercase; font-weight:700;">Period Revenue</div>
+                <h3 id="hist-stat-total" style="font-size:24px; font-weight:800; color:var(--navy); margin-top:2px;">₹0</h3>
+                <span id="hist-sub-total" style="font-size:11px; color:var(--muted)">0 completed orders in period</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filters Control Bar -->
+          <div class="card" style="padding:16px; margin-bottom:20px; display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:13px; font-weight:600; color:var(--navy)">Period:</span>
+              <select id="hist-filter-days" class="input" style="width:130px; padding:6px 12px; font-size:13px;" onchange="loadOrderHistory()">
+                <option value="7">Last 7 Days</option>
+                <option value="30" selected>Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+                <option value="-1">All Time</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:13px; font-weight:600; color:var(--navy)">Status:</span>
+              <select id="hist-filter-status" class="input" style="width:130px; padding:6px 12px; font-size:13px;" onchange="applyOrderFilters()">
+                <option value="all">All Statuses</option>
+                <option value="served">Served</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; margin-left:auto;">
+              <span style="font-size:13px; font-weight:600; color:var(--navy)">Sort:</span>
+              <select id="hist-sort" class="input" style="width:160px; padding:6px 12px; font-size:13px;" onchange="applyOrderFilters()">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="highest">Highest Amount</option>
+                <option value="lowest">Lowest Amount</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- History Table -->
+          <div class="card">
+            <div style="overflow-x:auto;">
+              <table class="tbl">
+                <thead>
+                  <tr>
+                    <th>Date / Time</th>
+                    <th>Table</th>
+                    <th>Customer details</th>
+                    <th>Items ordered</th>
+                    <th>Total amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="history-orders-list">
+                  <!-- Orders loaded dynamically -->
+                </tbody>
+              </table>
+              <div id="history-orders-empty" class="empty hidden">
+                <div class="empty-ico">📋</div>
+                <div class="empty-txt">No matching orders found</div>
+                <div class="empty-sub">Try changing your filters or check back later.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rs-section" id="rssec-menu">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">Edit Menu</div>
+              <div class="sec-sub">Changes save immediately to your live menu.</div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-add-cat-top" onclick="addCatApi()">+ Add Category</button>
+          </div>
+
+          <!-- Menu Type Selector Card -->
+          <div class="card" style="margin-bottom: 20px; padding: 16px;">
+            <div style="font-weight: 700; font-size: 14px; margin-bottom: 12px; color: var(--dark);">Menu Display Mode
+            </div>
+            <div class="segmented-control"
+              style="display: flex; background: var(--cream); border: 1.5px solid var(--border); border-radius: 12px; padding: 4px; gap: 4px;">
+              <button class="segment-btn active" id="seg-digital" onclick="selectMenuType('digital')"
+                style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; background: transparent; padding: 10px; font-weight: 700; font-size: 13px; border-radius: 8px; cursor: pointer; color: var(--mid); transition: all 0.2s;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span>Digital Menu</span>
+              </button>
+              <button class="segment-btn" id="seg-pdf" onclick="selectMenuType('pdf')"
+                style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; background: transparent; padding: 10px; font-weight: 700; font-size: 13px; border-radius: 8px; cursor: pointer; color: var(--mid); transition: all 0.2s;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span>PDF Menu</span>
+              </button>
+              <button class="segment-btn" id="seg-images" onclick="selectMenuType('images')"
+                style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; background: transparent; padding: 10px; font-weight: 700; font-size: 13px; border-radius: 8px; cursor: pointer; color: var(--mid); transition: all 0.2s;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Images Menu</span>
+              </button>
+            </div>
+            <div style="font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.4;" id="menu-type-desc">
+              Customers will see a dynamic digital menu with search, categories, and items.
+            </div>
+          </div>
+
+          <!-- 1. DIGITAL MENU CONTAINER -->
+          <div id="container-digital-menu">
+            <!-- Collapsible Ready-to-Use Menu Presets -->
+            <div class="card" id="menu-templates-card" style="margin-bottom: 20px; padding: 16px; border: 1.5px dashed var(--brand); background: linear-gradient(135deg, #fffcf9 0%, #fffbf2 100%);">
+              <div style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;" onclick="toggleTemplateCollapse()">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span class="material-symbols-outlined" style="color: var(--brand); font-size: 24px; animation: pulse 2s infinite;">magic_button</span>
+                  <div>
+                    <div style="font-weight: 800; font-size: 15px; color: var(--navy); display: flex; align-items: center; gap: 6px;">
+                      <span>🪄 Ready-to-Use Menu Presets</span>
+                      <span id="templates-locked-badge" class="pill pill-gold hidden" style="font-size: 9px; padding: 2px 6px;">PRO Feature</span>
+                    </div>
+                    <div style="font-size: 11.5px; color: var(--muted);">Choose a professionally-designed menu template to start instantly.</div>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined" id="template-collapse-arrow" style="color: var(--muted); transition: transform 0.2s;">expand_more</span>
+              </div>
+              
+              <div id="template-presets-deck" class="hidden" style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; border-top: 1px solid rgba(133,28,0,0.08); padding-top: 16px;">
+                <!-- Template 1: Restaurant -->
+                <div class="template-card" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; gap: 8px; transition: all 0.2s; position: relative; overflow: hidden; cursor: pointer;" onclick="confirmTemplateImport('restaurant')">
+                  <div style="font-size: 28px; line-height: 1;">🍽️</div>
+                  <div style="font-weight: 800; font-size: 14px; color: var(--navy);">Family Restaurant</div>
+                  <div style="font-size: 11px; color: var(--muted); line-height: 1.3; flex: 1;">Multi-cuisine family favorites. Paneer Tikka, Butter Chicken, Dal Makhani, Garlic Naan and Sizzling Brownies.</div>
+                  <div style="font-size: 10.5px; font-weight: 700; color: var(--brand); display: flex; align-items: center; justify-content: space-between; margin-top: 4px; border-top: 1px solid #f1f5f9; padding-top: 8px;">
+                    <span>4 Cats • 13 Items</span>
+                    <span style="font-size:11px; color:var(--brand)">Import →</span>
+                  </div>
+                </div>
+
+                <!-- Template 2: Cafe -->
+                <div class="template-card" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; gap: 8px; transition: all 0.2s; position: relative; overflow: hidden; cursor: pointer;" onclick="confirmTemplateImport('cafe')">
+                  <div style="font-size: 28px; line-height: 1;">☕</div>
+                  <div style="font-weight: 800; font-size: 14px; color: var(--navy);">Artisanal Cafe</div>
+                  <div style="font-size: 11px; color: var(--muted); line-height: 1.3; flex: 1;">Cappuccinos, hazlenut lattes, gourmet paninis, pancakes, and baked croissant pastries.</div>
+                  <div style="font-size: 10.5px; font-weight: 700; color: var(--brand); display: flex; align-items: center; justify-content: space-between; margin-top: 4px; border-top: 1px solid #f1f5f9; padding-top: 8px;">
+                    <span>5 Cats • 13 Items</span>
+                    <span style="font-size:11px; color:var(--brand)">Import →</span>
+                  </div>
+                </div>
+
+                <!-- Template 3: Bar -->
+                <div class="template-card" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; gap: 8px; transition: all 0.2s; position: relative; overflow: hidden; cursor: pointer;" onclick="confirmTemplateImport('bar')">
+                  <div style="font-size: 28px; line-height: 1;">🍸</div>
+                  <div style="font-weight: 800; font-size: 14px; color: var(--navy);">Cocktail Bar & Lounge</div>
+                  <div style="font-size: 11px; color: var(--muted); line-height: 1.3; flex: 1;">Signature Cosmopolitans, classic sours, draft wheat craft beers and rich loaded spicy bar bites.</div>
+                  <div style="font-size: 10.5px; font-weight: 700; color: var(--brand); display: flex; align-items: center; justify-content: space-between; margin-top: 4px; border-top: 1px solid #f1f5f9; padding-top: 8px;">
+                    <span>3 Cats • 11 Items</span>
+                    <span style="font-size:11px; color:var(--brand)">Import →</span>
+                  </div>
+                </div>
+
+                <!-- Template 4: Hotel -->
+                <div class="template-card" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; gap: 8px; transition: all 0.2s; position: relative; overflow: hidden; cursor: pointer;" onclick="confirmTemplateImport('hotel')">
+                  <div style="font-size: 28px; line-height: 1;">🏨</div>
+                  <div style="font-weight: 800; font-size: 14px; color: var(--navy);">Hotel Room Service</div>
+                  <div style="font-size: 11px; color: var(--muted); line-height: 1.3; flex: 1;">Warm tomato shorba, Caesar salad with grilled chicken, double decker club sandwich and baked patisserie.</div>
+                  <div style="font-size: 10.5px; font-weight: 700; color: var(--brand); display: flex; align-items: center; justify-content: space-between; margin-top: 4px; border-top: 1px solid #f1f5f9; padding-top: 8px;">
+                    <span>4 Cats • 10 Items</span>
+                    <span style="font-size:11px; color:var(--brand)">Import →</span>
+                  </div>
+                </div>
+
+                <!-- Template 5: Dhaba -->
+                <div class="template-card" style="display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; gap: 8px; transition: all 0.2s; position: relative; overflow: hidden; cursor: pointer;" onclick="confirmTemplateImport('dhaba')">
+                  <div style="font-size: 28px; line-height: 1;">🚜</div>
+                  <div style="font-weight: 800; font-size: 14px; color: var(--navy);">Highway Dhaba</div>
+                  <div style="font-size: 11px; color: var(--muted); line-height: 1.3; flex: 1;">Desi style tandoori paneer tikkas, Amritsari Dal Fry, seasonal Sarson Ka Saag with Makki Roti and Kulhad Lassi.</div>
+                  <div style="font-size: 10.5px; font-weight: 700; color: var(--brand); display: flex; align-items: center; justify-content: space-between; margin-top: 4px; border-top: 1px solid #f1f5f9; padding-top: 8px;">
+                    <span>4 Cats • 13 Items</span>
+                    <span style="font-size:11px; color:var(--brand)">Import →</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="rs-cats-list"></div>
+            <div id="rs-cats-empty" class="empty hidden">
+              <div class="empty-ico">📋</div>
+              <div class="empty-txt">No categories yet</div>
+              <div class="empty-sub">Start with "Starters", "Main Course", or "Drinks"</div>
+              <button class="btn btn-primary" onclick="addCatApi()">+ Add First Category</button>
+            </div>
+          </div>
+
+          <!-- 2. PDF MENU CONTAINER -->
+          <div id="container-pdf-menu" class="hidden">
+            <div class="card" style="padding: 24px;">
+              <div class="upload-zone" onclick="document.getElementById('pdf-file-input').click()">
+                <span class="material-symbols-outlined"
+                  style="font-size: 48px; color: var(--muted); margin-bottom: 12px;">cloud_upload</span>
+                <h4 style="font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 4px;">Click or Drag to
+                  Upload PDF Menu</h4>
+                <p style="font-size: 12px; color: var(--muted);">Supports PDF files up to 30MB</p>
+                <input type="file" id="pdf-file-input" accept="application/pdf" style="display: none;"
+                  onchange="handlePdfUpload(event)">
+              </div>
+
+              <div id="pdf-preview-container" class="hidden">
+                <div class="upload-preview-card">
+                  <span class="material-symbols-outlined"
+                    style="font-size: 36px; color: var(--brand);">picture_as_pdf</span>
+                  <div style="flex: 1;">
+                    <div id="pdf-file-name" style="font-weight: 700; font-size: 14px; color: var(--dark);">menu.pdf
+                    </div>
+                    <div style="font-size: 12px; color: var(--muted);">PDF Menu Uploaded</div>
+                  </div>
+                  <div style="display: flex; gap: 8px;">
+                    <a id="pdf-view-link" target="_blank" class="btn btn-sm btn-ghost"
+                      style="text-decoration: none; display: flex; align-items: center; gap: 4px;">
+                      <span class="material-symbols-outlined" style="font-size: 16px;">visibility</span> View
+                    </a>
+                    <button class="btn btn-sm btn-danger" onclick="deletePdfApi()"
+                      style="display: flex; align-items: center; gap: 4px;">
+                      <span class="material-symbols-outlined" style="font-size: 16px;">delete</span> Delete
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. IMAGES MENU CONTAINER -->
+          <div id="container-images-menu" class="hidden">
+            <div class="card" style="padding: 24px;">
+              <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                <button class="btn btn-primary" onclick="document.getElementById('image-files-input').click()"
+                  style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                  <span class="material-symbols-outlined">add_photo_alternate</span>
+                  <span>Upload Images</span>
+                </button>
+                <button class="btn btn-secondary" onclick="document.getElementById('camera-file-input').click()"
+                  style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                  <span class="material-symbols-outlined">photo_camera</span>
+                  <span>Take Photo</span>
+                </button>
+                <input type="file" id="image-files-input" accept="image/*" multiple style="display: none;"
+                  onchange="handleImagesUpload(event)">
+                <input type="file" id="camera-file-input" accept="image/*" capture="environment" style="display: none;"
+                  onchange="handleImagesUpload(event)">
+                <input type="file" id="item-image-upload-input" accept="image/png, image/jpeg" style="display: none;"
+                  onchange="handleItemImageUpload(this)">
+              </div>
+              <!-- Dynamic Alignment & Transition Settings -->
+              <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; margin-bottom: 20px; padding: 16px; background: var(--bg); border-radius: 12px; border: 1.5px solid var(--border);">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="label"
+                    style="font-size: 12px; font-weight: 700; color: var(--dark); margin-bottom: 6px; display: flex; align-items: center; gap: 4px;">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">splitscreen</span> Scroll
+                    Orientation
+                  </label>
+                  <select id="menu-images-layout" class="select" onchange="saveImageSettings()"
+                    style="width: 100%; font-size: 13px; height: 38px;">
+                    <option value="horizontal">Horizontal (Book/Swipe)</option>
+                    <option value="vertical">Vertical (Continuous Scroll)</option>
+                  </select>
+                </div>
+                <div class="form-group" id="transition-effect-group" style="margin-bottom: 0;">
+                  <label class="label"
+                    style="font-size: 12px; font-weight: 700; color: var(--dark); margin-bottom: 6px; display: flex; align-items: center; gap: 4px;">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">transition_slide</span> Transition
+                    Effect
+                  </label>
+                  <select id="menu-images-transition" class="select" onchange="saveImageSettings()"
+                    style="width: 100%; font-size: 13px; height: 38px;">
+                    <option value="slide">Standard Slide</option>
+                    <option value="creative">Premium Page Flip</option>
+                    <option value="fade">Smooth Fade</option>
+                    <option value="cube">3D Cube</option>
+                    <option value="coverflow">3D Coverflow</option>
+                    <option value="flip">3D Card Flip</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="font-size: 12px; color: var(--muted); margin-bottom: 12px; line-height: 1.4;">
+                Upload one or multiple images of your printed menu. Each image can be up to 10MB. Reorder images using
+                the arrows.
+              </div>
+
+              <div id="image-menu-list" class="image-grid">
+                <!-- Image list populated dynamically -->
+              </div>
+              <div id="image-menu-empty" class="empty hidden" style="padding: 20px 0;">
+                <div class="empty-ico">🖼️</div>
+                <div class="empty-txt" style="font-size: 14px;">No menu images uploaded yet</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESTAURANT INFO -->
+        <div class="rs-section" id="rssec-info">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">Restaurant Information</div>
+              <div class="sec-sub">Updates appear instantly on your live menu page.</div>
+            </div>
+          </div>
+          <div class="info-layout-grid">
+            <!-- LEFT COLUMN: BASIC DETAILS & BRANDING -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <!-- Basic Details Card -->
+              <div class="card" style="border: 1.5px solid var(--border); box-shadow: var(--sh1); border-radius: 16px;">
+                <div class="card-hd" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;">
+                  <span style="font-family:'Playfair Display',serif; font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-outlined" style="color:var(--brand); font-weight: 700;">storefront</span> Basic Details
+                  </span>
+                </div>
+                
+                <div class="grid2" style="margin-bottom: 14px;">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="label">Restaurant Name *</label>
+                    <div class="input-icon-wrapper">
+                      <span class="material-symbols-outlined">restaurant</span>
+                      <input id="ri-name" class="input" placeholder="e.g. Imperial Onyx Gourmet">
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="label">Cuisine Type</label>
+                    <div class="input-icon-wrapper">
+                      <span class="material-symbols-outlined">local_pizza</span>
+                      <select id="ri-type" class="select">
+                        <option value="">Select…</option>
+                        <option>Fine Dining</option>
+                        <option>North Indian</option>
+                        <option>South Indian</option>
+                        <option>Chinese / Asian</option>
+                        <option>Italian / Pizza</option>
+                        <option>Sushi & Japanese</option>
+                        <option>Cafe & Coffee</option>
+                        <option>Mexican</option>
+                        <option>Steakhouse / BBQ</option>
+                        <option>Seafood</option>
+                        <option>Bar & Grill</option>
+                        <option>Brunch</option>
+                        <option>Vegan / Vegetarian</option>
+                        <option>Street Food</option>
+                        <option>Bakery</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 14px;">
+                  <label class="label">Tagline / Motto</label>
+                  <div class="input-icon-wrapper">
+                    <span class="material-symbols-outlined">loyalty</span>
+                    <input id="ri-tagline" class="input" placeholder="e.g. A Symphony of Gourmet Pleasures">
+                  </div>
+                </div>
+
+                <div class="grid2" style="margin-bottom: 14px;">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="label">Address / Location</label>
+                    <div class="input-icon-wrapper">
+                      <span class="material-symbols-outlined">location_on</span>
+                      <input id="ri-address" class="input" placeholder="e.g. Indiranagar, Bangalore">
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="label">Phone / WhatsApp</label>
+                    <div class="input-icon-wrapper">
+                      <span class="material-symbols-outlined">call</span>
+                      <input id="ri-phone" class="input" placeholder="e.g. +91 98765 43210">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid2">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="label">Opening Hours</label>
+                    <div class="input-icon-wrapper" onclick="openTimePicker()" style="cursor: pointer;">
+                      <span class="material-symbols-outlined" style="color: var(--brand);">schedule</span>
+                      <input id="ri-hours" class="input" placeholder="e.g. 12:00 PM - 11:30 PM" readonly style="cursor: pointer;">
+                    </div>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="label">Official Website</label>
+                    <div class="input-icon-wrapper">
+                      <span class="material-symbols-outlined">language</span>
+                      <input id="ri-website" class="input" placeholder="e.g. www.imperialonyx.com">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Branding & Currency Card -->
+              <div class="card" style="border: 1.5px solid var(--border); box-shadow: var(--sh1); border-radius: 16px;">
+                <div class="card-hd" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;">
+                  <span style="font-family:'Playfair Display',serif; font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-outlined" style="color:var(--gold); font-weight: 700;">palette</span> Identity &amp; Branding
+                  </span>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                  <label class="label" style="display:flex; align-items:center; gap:4px; margin-bottom:10px;">
+                    <span class="material-symbols-outlined" style="font-size:16px; color:var(--gold);">payments</span> Core Currency Symbol
+                  </label>
+                  <div class="cur-row" id="ri-cur">
+                    <button class="cur-btn sel" data-c="₹" onclick="selCur(this,'ri-cur')">₹ Rupee</button>
+                    <button class="cur-btn" data-c="$" onclick="selCur(this,'ri-cur')">$ Dollar</button>
+                    <button class="cur-btn" data-c="€" onclick="selCur(this,'ri-cur')">€ Euro</button>
+                    <button class="cur-btn" data-c="£" onclick="selCur(this,'ri-cur')">£ Pound</button>
+                    <button class="cur-btn" data-c="¥" onclick="selCur(this,'ri-cur')">¥ Yen</button>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="label" style="display:flex; align-items:center; gap:4px; margin-bottom:10px;">
+                    <span class="material-symbols-outlined" style="font-size:16px; color:var(--gold);">colorize</span> Custom Brand Color Accent
+                  </label>
+                  <div class="swatches" id="ri-colors">
+                    <div class="sw" data-c="#C8411A" style="background:#C8411A" onclick="selSw(this,'ri-colors')"></div>
+                    <div class="sw" data-c="#1A2240" style="background:#1A2240" onclick="selSw(this,'ri-colors')"></div>
+                    <div class="sw" data-c="#C49A3C" style="background:#C49A3C" onclick="selSw(this,'ri-colors')"></div>
+                    <div class="sw" data-c="#1A7A4A" style="background:#1A7A4A" onclick="selSw(this,'ri-colors')"></div>
+                    <div class="sw" data-c="#7C3AED" style="background:#7C3AED" onclick="selSw(this,'ri-colors')"></div>
+                    <div class="sw" data-c="#0369A1" style="background:#0369A1" onclick="selSw(this,'ri-colors')"></div>
+                    <div class="sw" data-c="#D97706" style="background:#D97706" onclick="selSw(this,'ri-colors')"></div>
+                    <div class="sw" data-c="#BE185D" style="background:#BE185D" onclick="selSw(this,'ri-colors')"></div>
+                    <div class="sw" data-c="#8B4513" style="background:#8B4513" onclick="selSw(this,'ri-colors')"></div>
+                    <div class="sw" data-c="#0F766E" style="background:#0F766E" onclick="selSw(this,'ri-colors')"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: CHIC MENU THEME PREVIEW & CUSTOMIZER -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div class="card" style="border: 1.5px solid var(--border); box-shadow: var(--sh1); border-radius: 16px;">
+                <div class="card-hd" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;">
+                  <span style="font-family:'Playfair Display',serif; font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-outlined" style="color:var(--brand); font-weight: 700;">style</span> Premium Menu Themes
+                  </span>
+                  <span class="pill pill-brand" style="font-size:10px; font-weight:700;">DESIGNER PRESETS ENABLED</span>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0">
+                  <label class="label" style="margin-bottom:12px;">Select custom layout &amp; typography</label>
+                  <div class="style-grid" id="ri-styles" style="grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important; gap: 10px;">
+                    <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#f1f5f9,transparent);">
+                      <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#475569">Starter · Free</span>
+                      <span style="flex:1;height:1px;background:#e2e8f0"></span>
+                      <span style="font:600 10px/1 'Inter',sans-serif;color:#94a3b8;letter-spacing:.12em;text-transform:uppercase">Included with every plan</span>
+                    </div>
+                    <div class="sty" data-s="classic" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#FFF8F0"><span
+                          style="font-family:'Playfair Display',serif;font-size:12px;font-style:italic;color:#5C4520">Classic</span>
+                      </div>
+                      <div class="sty-lbl">🍂 Classic</div>
+                    </div>
+                    <div class="sty" data-s="dark" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#1C1C2E"><span
+                          style="font-family:'Playfair Display',serif;font-size:12px;color:#C0A86E">Dark</span></div>
+                      <div class="sty-lbl">🖤 Dark</div>
+                    </div>
+                    <div class="sty" data-s="minimal" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#fff"><span
+                          style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#1C1A18">MINIMAL</span>
+                      </div>
+                      <div class="sty-lbl">◻ Minimal</div>
+                    </div>
+                    <div class="sty" data-s="rustic" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#F5E6C8"><span
+                          style="font-family:'Playfair Display',serif;font-size:12px;color:#5C3A10">Rustic</span></div>
+                      <div class="sty-lbl">🏡 Rustic</div>
+                    </div>
+                    <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#fef3c7,transparent);">
+                      <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#92400e">Pro · Designer</span>
+                      <span style="flex:1;height:1px;background:#fde68a"></span>
+                      <span style="font:600 10px/1 'Inter',sans-serif;color:#b45309;letter-spacing:.12em;text-transform:uppercase">Pro plan and above</span>
+                    </div>
+                    <div class="sty" data-s="modern-dark" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#0B0E14"><span
+                          style="font-family:'DM Sans',sans-serif;font-size:11px;color:#FFF;font-weight:700">MODERN</span></div>
+                      <div class="sty-lbl">🍔 Modern Dark</div>
+                    </div>
+                    <div class="sty" data-s="vintage-sage" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#F9F6F0"><span
+                          style="font-family:'Playfair Display',serif;font-size:11px;color:#4E6E58;font-weight:700">Sage</span></div>
+                      <div class="sty-lbl">🌿 Vintage Sage</div>
+                    </div>
+                    <div class="sty" data-s="premium-card" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#0D1117"><span
+                          style="font-family:'DM Sans',sans-serif;font-size:10px;color:#FFF;font-weight:700;transform:skewX(-8deg);display:inline-block">PREMIUM</span></div>
+                      <div class="sty-lbl">✨ Premium Card</div>
+                    </div>
+                    <div class="sty" data-s="luxury-cream" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#9A6B56"><span
+                          style="font-family:'Playfair Display',serif;font-size:10px;color:#F9F6F0;font-weight:700;display:inline-block">CREAM</span></div>
+                      <div class="sty-lbl">✨ Luxury Cream</div>
+                    </div>
+                    <div class="sty" data-s="white-glass" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:linear-gradient(135deg,#F0EBE3 0%,#FFFFFF 60%,#F0EBE3 100%);border:1px solid rgba(197,164,126,0.25)"><span
+                          style="font-family:'Cormorant Garamond',serif;font-size:11px;color:#C5A47E;font-weight:700;display:inline-block;text-shadow:0 1px 2px rgba(197,164,126,0.15)">GLASS</span></div>
+                      <div class="sty-lbl">💎 White Glass</div>
+                    </div>
+                    <div class="sty" data-s="sunset-blush" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#1a0f14;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px">
+                        <span style="grid-column:1/-1;height:8px;background:#c8411a;border-radius:2px"></span>
+                        <span style="aspect-ratio:3/4;background:#f4ebe6;border-radius:2px"></span>
+                        <span style="aspect-ratio:3/4;background:#fff9f6;border-radius:2px"></span>
+                      </div>
+                      <div class="sty-lbl">📰 Sunset Blush</div>
+                    </div>
+                    <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#f3e8ff,transparent);">
+                      <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b21a8">Premium · Editorial</span>
+                      <span style="flex:1;height:1px;background:#e9d5ff"></span>
+                      <span style="font:600 10px/1 'Inter',sans-serif;color:#7e22ce;letter-spacing:.12em;text-transform:uppercase">Search · Sort · Filter included</span>
+                    </div>
+                    <div class="sty" data-s="imperial-onyx" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:linear-gradient(180deg,#faf6ee 0%,#f3ecde 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative">
+                        <span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#b89766"></span>
+                        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#0b0b0f;font-weight:600;letter-spacing:.5px">Imperial</span>
+                        <span style="font-family:'Inter',sans-serif;font-size:7px;letter-spacing:3px;color:#b89766;font-weight:600;text-transform:uppercase">ONYX</span>
+                        <span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#b89766"></span>
+                      </div>
+                      <div class="sty-lbl">👑 Imperial Onyx</div>
+                    </div>
+                    <div class="sty" data-s="arabian-nights" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:linear-gradient(160deg,#0d2a35 0%,#134e5e 100%);display:flex;align-items:center;justify-content:center;position:relative">
+                        <span style="font-family:'Cormorant Garamond',serif;font-size:13px;color:#fbf6e9;font-weight:700;letter-spacing:.5px">Layali</span>
+                        <span style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);color:#c9a44c;font-size:9px;letter-spacing:4px">✦ ✧ ✦</span>
+                      </div>
+                      <div class="sty-lbl">🕌 Arabian Nights</div>
+                    </div>
+                    <div class="sty" data-s="cafe-bistro" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#1c2a23;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">
+                        <span style="font-family:'Caveat',cursive;font-size:18px;color:#fbf6ea;font-weight:700;line-height:1">Café</span>
+                        <span style="font-family:'Karla',sans-serif;font-size:7px;letter-spacing:3px;color:#d6a544;font-weight:700">BISTRO</span>
+                      </div>
+                      <div class="sty-lbl">☕ Café Bistro</div>
+                    </div>
+                    <div class="sty" data-s="coastal-resort" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:linear-gradient(180deg,#4fb3b8 0%,#0e3a4a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center">
+                        <span style="font-family:'Marcellus',serif;font-size:13px;color:#fff;letter-spacing:1.5px">COASTAL</span>
+                        <span style="width:18px;height:2px;background:#ef7c5c;margin-top:4px;border-radius:2px"></span>
+                      </div>
+                      <div class="sty-lbl">🌴 Coastal Resort</div>
+                    </div>
+                    <div class="sty" data-s="grand-hotel" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#6b1422;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative">
+                        <span style="position:absolute;top:6px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#d8b56b"></span>
+                        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:#fbf6ec;font-weight:600">Grand</span>
+                        <span style="font-family:'Marcellus',serif;font-size:7px;color:#d8b56b;letter-spacing:4px">HOTEL</span>
+                        <span style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#d8b56b"></span>
+                      </div>
+                      <div class="sty-lbl">🏨 Grand Hotel</div>
+                    </div>
+                    <div class="sty" data-s="tokyo-izakaya" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#1a1815;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative">
+                        <span style="font-family:'Shippori Mincho',serif;font-size:14px;color:#f6f1e6;font-weight:700">Tokyo</span>
+                        <span style="width:22px;height:3px;background:#c2362a;border-radius:1px"></span>
+                        <span style="font-family:'Zen Maru Gothic',sans-serif;font-size:7px;color:rgba(246,241,230,.7);letter-spacing:3px">IZAKAYA</span>
+                      </div>
+                      <div class="sty-lbl">🏮 Tokyo Izakaya</div>
+                    </div>
+                    <div class="sty" data-s="french-patisserie" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:linear-gradient(180deg,#fffaf2 0%,#fbf0e0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0">
+                        <span style="color:#d18585;font-size:12px">✿</span>
+                        <span style="font-family:'Marck Script',cursive;font-size:18px;color:#4a352a;line-height:1">Patisserie</span>
+                      </div>
+                      <div class="sty-lbl">🥐 French Patisserie</div>
+                    </div>
+
+                    <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#e0f2fe,transparent);">
+                      <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#0c4a6e">Premium · Signature</span>
+                      <span style="flex:1;height:1px;background:#bae6fd"></span>
+                      <span style="font:600 10px/1 'Inter',sans-serif;color:#0369a1;letter-spacing:.12em;text-transform:uppercase">Distinct layouts · Table-ordering ready</span>
+                    </div>
+                    <div class="sty" data-s="aurora-glass" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:radial-gradient(circle at 30% 30%,#5b21b6,transparent 60%),radial-gradient(circle at 70% 70%,#db2777,transparent 60%),#0a0a18;display:flex;align-items:center;justify-content:center;position:relative">
+                        <span style="background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:4px 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:#fff">Glass</span>
+                      </div>
+                      <div class="sty-lbl">💠 Aurora Glass</div>
+                    </div>
+                    <div class="sty" data-s="gallery-grid" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#f5f5f5;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px">
+                        <span style="background:#fb7185;border-radius:4px;aspect-ratio:1"></span>
+                        <span style="background:#fdba74;border-radius:4px;aspect-ratio:1"></span>
+                        <span style="background:#a7f3d0;border-radius:4px;aspect-ratio:1"></span>
+                        <span style="background:#93c5fd;border-radius:4px;aspect-ratio:1"></span>
+                      </div>
+                      <div class="sty-lbl">🖼️ Gallery Grid</div>
+                    </div>
+                    <div class="sty" data-s="bento-mosaic" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#f4f1ec;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:6px">
+                        <span style="grid-row:1/-1;background:linear-gradient(135deg,#fb923c,#ff5a36);border-radius:5px"></span>
+                        <span style="background:#fff;border:1px solid #e7e2da;border-radius:5px"></span>
+                        <span style="background:#fff;border:1px solid #e7e2da;border-radius:5px"></span>
+                      </div>
+                      <div class="sty-lbl">🍱 Bento Mosaic</div>
+                    </div>
+                    <div class="sty" data-s="magazine-spread" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#faf6ee;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;position:relative">
+                        <span style="position:absolute;top:0;left:0;right:0;height:2px;background:#181410"></span>
+                        <span style="font-family:'Playfair Display',serif;font-weight:800;font-size:18px;color:#181410;line-height:1">Maison</span>
+                        <span style="font-family:'Inter',sans-serif;font-size:6px;letter-spacing:3px;color:#c33d3d;font-weight:700;margin-top:3px">EDITORIAL</span>
+                      </div>
+                      <div class="sty-lbl">📰 Magazine Spread</div>
+                    </div>
+                    <div class="sty" data-s="bistro-bookfold" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:radial-gradient(ellipse at top,#1e1408,#0a0704);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden">
+                        <!-- Arch shape -->
+                        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:52px;border:1.5px solid rgba(201,165,90,0.6);border-radius:50px 50px 6px 6px;background:linear-gradient(170deg,#fefcf5,#f4edd8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 4px">
+                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#3a0f14;font-weight:700;letter-spacing:.1em;text-transform:uppercase">SOUPE</span>
+                          <span style="width:28px;height:0.5px;background:rgba(201,165,90,0.4)"></span>
+                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#3a0f14;font-weight:700;letter-spacing:.1em;text-transform:uppercase">FOIE GRAS</span>
+                          <span style="width:28px;height:0.5px;background:rgba(201,165,90,0.4)"></span>
+                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#3a0f14;font-weight:700;letter-spacing:.1em;text-transform:uppercase">TARTE</span>
+                        </div>
+                        <!-- Gold glow -->
+                        <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
+                          <span style="width:14px;height:5px;border:1px solid rgba(201,165,90,0.5);border-radius:999px;font-size:3px;color:#c9a55a;display:flex;align-items:center;justify-content:center">Starters</span>
+                          <span style="width:14px;height:5px;border:1px solid rgba(201,165,90,0.5);border-radius:999px;font-size:3px;color:#c9a55a;display:flex;align-items:center;justify-content:center">Mains</span>
+                        </div>
+                      </div>
+                      <div class="sty-lbl">📖 Bistro Bookfold</div>
+                    </div>
+                    <div class="sty" data-s="classic-arched" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:linear-gradient(150deg,#2b1a0c,#0d0905);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+                        <div style="width:55px;height:58px;border:2px double #b8945a;border-radius:50px 50px 7px 7px;background:#fcfaf5;box-shadow:0 8px 18px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+                          <span style="font-family:'Cormorant Garamond',serif;font-size:9px;font-weight:700;color:#6b1d0f">MAISON</span><span style="width:30px;height:1px;background:#b8945a"></span><span style="font-family:'Cormorant Garamond',serif;font-size:6px;color:#3a2212">Tap to flip</span>
+                        </div>
+                      </div>
+                      <div class="sty-lbl">📖 Classic Flip Menu</div>
+                    </div>
+                    <div class="sty" data-s="elegant-noir-bookfold" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:linear-gradient(135deg,#f8fafc 0%,#f0f4f8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden">
+                        <!-- Arch shape with blue -->
+                        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:52px;border:1.5px solid rgba(30,90,160,0.6);border-radius:50px 50px 6px 6px;background:linear-gradient(170deg,#f0f4f8,#e8f0f8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 4px">
+                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#0d3a5c;font-weight:700;letter-spacing:.1em;text-transform:uppercase">ENTRÉE</span>
+                          <span style="width:28px;height:0.5px;background:rgba(30,90,160,0.4)"></span>
+                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#0d3a5c;font-weight:700;letter-spacing:.1em;text-transform:uppercase">PLAT</span>
+                          <span style="width:28px;height:0.5px;background:rgba(30,90,160,0.4)"></span>
+                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#0d3a5c;font-weight:700;letter-spacing:.1em;text-transform:uppercase">DESSERT</span>
+                        </div>
+                        <!-- Blue glow -->
+                        <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
+                          <span style="width:14px;height:5px;border:1px solid rgba(30,90,160,0.5);border-radius:999px;font-size:3px;color:#1e5aa0;display:flex;align-items:center;justify-content:center">Starters</span>
+                          <span style="width:14px;height:5px;border:1px solid rgba(30,90,160,0.5);border-radius:999px;font-size:3px;color:#1e5aa0;display:flex;align-items:center;justify-content:center">Mains</span>
+                        </div>
+                      </div>
+                      <div class="sty-lbl">✨ Elegant Noir</div>
+                    </div>
+                    <div class="sty" data-s="warm-cream-bookfold" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:linear-gradient(135deg,#faf6f0 0%,#f5ede3 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden">
+                        <!-- Arch shape with warm brown -->
+                        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:52px;border:1.5px solid rgba(160,120,80,0.6);border-radius:50px 50px 6px 6px;background:linear-gradient(170deg,#fef9f3,#f5ede3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 4px">
+                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#6b5a47;font-weight:700;letter-spacing:.1em;text-transform:uppercase">SOUPE</span>
+                          <span style="width:28px;height:0.5px;background:rgba(160,120,80,0.4)"></span>
+                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#6b5a47;font-weight:700;letter-spacing:.1em;text-transform:uppercase">PLAT</span>
+                          <span style="width:28px;height:0.5px;background:rgba(160,120,80,0.4)"></span>
+                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#6b5a47;font-weight:700;letter-spacing:.1em;text-transform:uppercase">TARTE</span>
+                        </div>
+                        <!-- Warm brown glow -->
+                        <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
+                          <span style="width:14px;height:5px;border:1px solid rgba(160,120,80,0.5);border-radius:999px;font-size:3px;color:#a0785c;display:flex;align-items:center;justify-content:center">Starters</span>
+                          <span style="width:14px;height:5px;border:1px solid rgba(160,120,80,0.5);border-radius:999px;font-size:3px;color:#a0785c;display:flex;align-items:center;justify-content:center">Mains</span>
+                        </div>
+                      </div>
+                      <div class="sty-lbl">🌾 Warm Cream</div>
+                    </div>
+                    <div class="sty" data-s="street-food-pop" onclick="selSty(this,'ri-styles')">
+                      <div class="sty-prev" style="background:#fff8e7;display:flex;align-items:center;justify-content:center;padding:6px;position:relative">
+                        <span style="position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(45deg,#ff3d00 0 5px,#ffcd00 5px 10px)"></span>
+                        <span style="background:#ffcd00;border:2px solid #1a1a1a;border-radius:8px;padding:4px 10px;font-family:'Karla',sans-serif;font-weight:800;font-size:11px;color:#1a1a1a;text-transform:uppercase;box-shadow:2px 2px 0 #1a1a1a">POP!</span>
+                      </div>
+                      <div class="sty-lbl">🌶️ Street Food Pop</div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              
+              <!-- Bottom Action Row -->
+              <div style="display:flex; gap:12px; margin-top:10px;">
+                <button class="btn btn-primary btn-lg" onclick="saveInfoApi()" style="padding: 12px 28px; border-radius: 12px; display: flex; align-items: center; gap: 8px;">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">save</span> Save Information
+                </button>
+                <button class="btn btn-secondary btn-lg" onclick="openPublicMenu()" style="padding: 12px 24px; border-radius: 12px; display: flex; align-items: center; gap: 8px;">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">open_in_new</span> Preview live menu
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR CODE -->
+        <div class="rs-section" id="rssec-qr">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">QR Code &amp; Table Standees</div>
+              <div class="sec-sub">Download, print, and distribute high-res interactive standees on your tables.</div>
+            </div>
+          </div>
+          
+          <div class="qr-layout">
+            
+            <!-- LEFT COLUMN: PREMIUM TABLE STANDEE PREVIEW -->
+            <div>
+              <div class="card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; border: 1.5px solid var(--border); background: #ffffff; box-shadow: var(--sh2); border-radius:24px; position: relative; overflow: hidden;">
+                <!-- Luxury Crimson/Gold Top Trim Bar -->
+                <div style="position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(90deg, var(--brand) 0%, var(--gold) 50%, var(--brand-d) 100%)"></div>
+                
+                <!-- Acrylic Standee Body -->
+                <div style="background:#FAF8F5; border:1px solid rgba(184,148,90,0.18); border-radius:20px; padding:20px 16px; width:100%; display:flex; flex-direction:column; align-items:center; gap:20px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.01);">
+                  
+                  <!-- DineWaves Brand Crest -->
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:-4px;">
+                    <span style="width:5px; height:5px; border-radius:50%; background:var(--brand); display:inline-block"></span>
+                    <span style="font-family:'Playfair Display',serif; font-size:11px; font-weight:800; letter-spacing:0.25em; text-transform:uppercase; color:var(--mid)">DineWaves</span>
+                    <span style="width:5px; height:5px; border-radius:50%; background:var(--brand); display:inline-block"></span>
+                  </div>
+
+                  <!-- QR Code Canvas Frame -->
+                  <div style="padding:14px; background:#ffffff; border:1px solid var(--border); border-radius:18px; box-shadow:0 8px 24px rgba(0,0,0,0.03); display:flex; align-items:center; justify-content:center;">
+                    <div id="rs-qr-main"></div>
+                  </div>
+                  
+                  <!-- Dynamic Table Number Tag (Only visible for Table Specific QRs) -->
+                  <div id="rs-qr-table-indicator" style="display:none; font-family:'Playfair Display',serif; font-size:12px; font-weight:900; letter-spacing:0.1em; color:var(--gold); border:1px dashed var(--gold); padding:2px 10px; border-radius:4px; margin-top:-8px; text-transform:uppercase;">Table 1</div>
+                  
+                  <!-- Restaurant Branding -->
+                  <div style="text-align:center;">
+                    <h4 id="rs-qr-name" style="margin:0 0 4px; font-size:21px; font-weight:800; color:var(--navy); font-family:'Playfair Display',serif;">My Restaurant</h4>
+                    
+                    <!-- Scan instructions tag with live pulsing indicator -->
+                    <div style="display:inline-flex; align-items:center; gap:6px; background:var(--brand-l); padding:4px 14px; border-radius:20px; border:1px solid rgba(133,28,0,0.08);">
+                      <span style="display:inline-block; width:5px; height:5px; border-radius:50%; background:var(--brand); animation:pulse 2s infinite"></span>
+                      <span style="font-size:11px; font-weight:700; color:var(--brand); text-transform:uppercase; letter-spacing:0.06em;">Scan for Digital Menu</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Action Button Controls -->
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:12px; width:100%; margin-top:24px;">
+                  <button class="btn btn-primary" onclick="dlQR('rs-qr-main')" style="width:100%; justify-content:center;">
+                    <svg style="width:15px; height:15px; fill:currentColor" viewBox="0 0 24 24">
+                      <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/>
+                    </svg>
+                    Download PNG
+                  </button>
+                  <button class="btn btn-secondary" onclick="copyLink()" style="width:100%; justify-content:center;">
+                    <svg style="width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2.5;" viewBox="0 0 24 24">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Copy Link
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <!-- RIGHT COLUMN: USEFUL INSTRUCTIONS & URL COPY COMPONENT -->
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="card" style="padding:24px; border:1px solid var(--border); background:#ffffff;">
+                <h3 style="font-family:'Playfair Display',serif; font-size:22px; font-weight:800; color:var(--navy); margin-bottom:10px;">
+                  Distribute your table standees
+                </h3>
+                <p style="font-size:14px; color:var(--mid); margin-bottom:24px; line-height:1.7;">
+                  Place this high-res QR code standee on table tents, menu covers, cash registers, and entrance posters. When scanned, your customers can view and place table orders instantly—no heavy app installs required.
+                </p>
+                
+                <!-- Steps Flow List -->
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                  <div style="display:flex; gap:12px; align-items:flex-start;">
+                    <div style="width:24px; height:24px; border-radius:50%; background:var(--brand-l); color:var(--brand); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">1</div>
+                    <div style="font-size:13.5px; color:var(--mid); line-height:1.4;">
+                      <strong>Download PNG:</strong> Click the button to download your unique restaurant QR code.
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:12px; align-items:flex-start;">
+                    <div style="width:24px; height:24px; border-radius:50%; background:var(--brand-l); color:var(--brand); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">2</div>
+                    <div style="font-size:13.5px; color:var(--mid); line-height:1.4;">
+                      <strong>Ngrok Tunnel:</strong> Run <code>launch.bat</code> (Windows) locally to route menu-views safely over the public internet.
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:12px; align-items:flex-start;">
+                    <div style="width:24px; height:24px; border-radius:50%; background:var(--brand-l); color:var(--brand); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">3</div>
+                    <div style="font-size:13.5px; color:var(--mid); line-height:1.4;">
+                      <strong>Place Stands:</strong> Insert the printed graphics inside DineWaves premium acrylic T-stands on each table.
+                    </div>
+                  </div>
+                  <div style="display:flex; gap:12px; align-items:flex-start;">
+                    <div style="width:24px; height:24px; border-radius:50%; background:var(--brand-l); color:var(--brand); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">4</div>
+                    <div style="font-size:13.5px; color:var(--mid); line-height:1.4;">
+                      <strong>Instant Live Updates:</strong> Update menu prices or add new dishes inside this dashboard—they appear instantly without re-printing QR codes!
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Link Copy Panel -->
+              <div class="card" style="padding:16px 20px; border:1px solid var(--border); background:#ffffff;">
+                <div style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;">
+                  Direct Customer Menu Link
+                </div>
+                <div style="background:var(--cream); border:1.5px solid var(--border); border-radius:12px; padding:12px 16px; display:flex; align-items:center; gap:12px;">
+                  <span style="font-size:13px; color:var(--mid); font-family:monospace; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" id="rs-qr-url">—</span>
+                  <button class="btn btn-sm btn-ghost" style="font-size:12px; font-weight:700; color:var(--brand); border:none; background:none; padding:0; cursor:pointer;" onclick="copyLink()">
+                    Copy URL
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRO QR DESIGN STUDIO -->
+          <div class="card" style="margin-top:30px; position:relative; overflow:hidden; border: 1px solid rgba(184, 148, 90, 0.2); box-shadow: var(--sh2); border-radius: 20px; background: white; padding: 24px;">
+            <div class="card-hd" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-family:'Playfair Display',serif; font-size: 18px; font-weight: 800; color: var(--navy);">✨ QR Customization Studio (Pro)</span>
+              <span class="pill pill-gold" style="font-size: 10px; font-weight: 800; text-transform: uppercase;">Pro Studio</span>
+            </div>
+            
+            <div id="qr-pro-lock" class="hidden" style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.9); backdrop-filter:blur(4px); z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 20px;">
+              <div style="font-size:36px; margin-bottom:12px; animation: pulse 2s infinite;">🔒</div>
+              <h3 style="font-size:18px; font-weight:800; color: var(--navy); margin-bottom:6px;">Premium Branding Suite</h3>
+              <p style="font-size:13px; color:var(--mid); max-width: 360px; margin-bottom:16px; line-height:1.5;">Upgrade to DineWaves Pro to unlock premium frame presets, custom color palettes, and merge your logo into the center of the QR code.</p>
+              <button class="btn btn-primary" onclick="rsSec('billing', document.getElementById('rnb-billing'))">Upgrade to Pro Now</button>
+            </div>
+
+            <!-- Workspace Tabs Switcher -->
+            <div class="studio-tabs" style="display: flex; gap: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 20px;">
+              <button class="studio-tab-btn active" id="stab-style" onclick="switchStudioTab('style')" style="background: none; border: none; padding: 8px 16px; font-size: 13px; font-weight: 700; color: var(--brand); cursor: pointer; border-radius: 8px; transition: all 0.2s;">🎨 Palette &amp; Frame</button>
+              <button class="studio-tab-btn" id="stab-logo" onclick="switchStudioTab('logo')" style="background: none; border: none; padding: 8px 16px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; border-radius: 8px; transition: all 0.2s;">🖼️ Center Brand Logo</button>
+            </div>
+
+            <!-- PANEL 1: PALETTE & FRAME -->
+            <div id="spanel-style" class="studio-panel">
+              <div style="margin-bottom: 20px;">
+                <label class="label" style="font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 8px; display: block;">1. Select Ornate Color Theme</label>
+                <div class="color-grid" id="qr-colors" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <div class="sw active" data-c="#000000" style="background:#000000; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Onyx Black"></div>
+                  <div class="sw" data-c="#851C00" style="background:#851C00; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="DineWaves Crimson"></div>
+                  <div class="sw" data-c="#1A2240" style="background:#1A2240; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Imperial Navy"></div>
+                  <div class="sw" data-c="#880808" style="background:#880808; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Rich Burgundy"></div>
+                  <div class="sw" data-c="#4A2E1B" style="background:#4A2E1B; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Gourmet Chocolate"></div>
+                  <div class="sw" data-c="#E0A899" style="background:#E0A899; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Classic Rose Gold"></div>
+                  <div class="sw" data-c="#4C1D95" style="background:#4C1D95; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Royal Purple"></div>
+                  <div class="sw" data-c="#581C87" style="background:#581C87; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Plum Violet"></div>
+                  <div class="sw" data-c="#D4AF37" style="background:#D4AF37; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Luxury Gold"></div>
+                  <div class="sw" data-c="#b8945a" style="background:#b8945a; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Bronze Gold"></div>
+                  <div class="sw" data-c="#2E4F4F" style="background:#2E4F4F; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Forest Sage"></div>
+                  <div class="sw" data-c="#064E3B" style="background:#064E3B; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Emerald Green"></div>
+                  <div class="sw" data-c="#115E59" style="background:#115E59; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Teal Velvet"></div>
+                  <div class="sw" data-c="#0369A1" style="background:#0369A1; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Ocean Blue"></div>
+                  <div class="sw" data-c="#9E2A2B" style="background:#9E2A2B; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; position: relative; border: 2px solid white; box-shadow: 0 0 0 1px #cbd5e1; transition: transform 0.2s;" onclick="setQRColor(this)" title="Sunset Terracotta"></div>
+                </div>
+              </div>
+
+              <div>
+                <label class="label" style="font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 8px; display: block;">2. Select Decorative Frame Preset</label>
+                <!-- Invisible style select menu to keep compatibility with save logic without breaking any route -->
+                <select id="qr-style-select" class="select hidden" onchange="setQRStyle(this.value)">
+                  <option value="modern" selected>Modern Minimalist</option>
+                  <option value="midnight">Midnight Glass</option>
+                  <option value="rustic">Rustic Wood</option>
+                  <option value="vibrant">Vibrant Gradient</option>
+                  <option value="cyberpunk">Cyberpunk Neon</option>
+                  <option value="botanic">Earthy Botanic</option>
+                  <option value="luxurious">Luxurious Gold</option>
+                  <option value="vintage">Vintage Stamp</option>
+                  <option value="royal">Royal Navy</option>
+                  <option value="classic">Classic Badge</option>
+                  <option value="organic">Organic Sage</option>
+                </select>
+                
+                <div class="visual-presets-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px;">
+                  <div class="visual-style-card active" data-style="modern" onclick="selectVisualStyle('modern')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">📱</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Modern</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Standard Clean</div>
+                  </div>
+                  <div class="visual-style-card" data-style="midnight" onclick="selectVisualStyle('midnight')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">🖤</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Midnight Glass</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Dark Minimalist</div>
+                  </div>
+                  <div class="visual-style-card" data-style="rustic" onclick="selectVisualStyle('rustic')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">🏡</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Rustic Wood</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Warm Ornate</div>
+                  </div>
+                  <div class="visual-style-card" data-style="vibrant" onclick="selectVisualStyle('vibrant')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">🌈</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Vibrant</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Bright Gradient</div>
+                  </div>
+                  <div class="visual-style-card" data-style="cyberpunk" onclick="selectVisualStyle('cyberpunk')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">👾</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Cyberpunk</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Neon Electra</div>
+                  </div>
+                  <div class="visual-style-card" data-style="botanic" onclick="selectVisualStyle('botanic')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">🌿</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Earthy Botanic</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Soft Borders</div>
+                  </div>
+                  <div class="visual-style-card" data-style="luxurious" onclick="selectVisualStyle('luxurious')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">👑</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Gold Crest</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Luxurious Ornate</div>
+                  </div>
+                  <div class="visual-style-card" data-style="vintage" onclick="selectVisualStyle('vintage')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">📮</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Vintage Stamp</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Classic Stamp</div>
+                  </div>
+                  <div class="visual-style-card" data-style="royal" onclick="selectVisualStyle('royal')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">🔵</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Royal Navy</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Structured Rigid</div>
+                  </div>
+                  <div class="visual-style-card" data-style="classic" onclick="selectVisualStyle('classic')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">🍂</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Classic Badge</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Framed Crest</div>
+                  </div>
+                  <div class="visual-style-card" data-style="organic" onclick="selectVisualStyle('organic')" style="border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; background: white; transition: all 0.2s;">
+                    <div style="font-size: 20px; margin-bottom: 6px;">🍃</div>
+                    <div style="font-size: 12px; font-weight: 700; color: var(--navy);">Organic Sage</div>
+                    <div style="font-size: 10px; color: var(--muted); margin-top: 2px;">Rounded Cream</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PANEL 2: CENTER BRAND LOGO -->
+            <div id="spanel-logo" class="studio-panel hidden">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="label" style="font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 8px;">Center Logo Identity</label>
+                <p style="font-size:13px; color:var(--mid); margin-bottom:12px; line-height:1.5;">
+                  Upload your brand identity logo to display it dynamically at the center of your table QR code standees. PNG format with transparent backgrounds is recommended.
+                </p>
+                
+                <div id="qr-logo-preview" style="display:none; align-items:center; gap:16px; margin-bottom:16px; background:#f8fafc; padding:12px; border-radius:12px; border:1px solid var(--border);">
+                  <img id="qr-logo-img" src="" style="width:48px; height:48px; border-radius:8px; object-fit:contain; border:1px solid var(--border); background:white;" loading="lazy" decoding="async">
+                  <div>
+                    <div style="font-size:13px; font-weight:700; color:var(--navy);">Active Brand Logo</div>
+                    <div style="font-size:11px; color:#10b981; font-weight:600; margin-top:2px;">Loaded &amp; Embedded Successfully</div>
+                  </div>
+                  <button class="btn btn-danger btn-sm" onclick="removeQRLogo()" style="margin-left:auto; padding:6px 12px; font-size:12px;">Remove</button>
+                </div>
+
+                <input type="file" id="qr-logo-input" accept="image/png, image/jpeg" style="display:none;" onchange="handleQRLogoUpload(this)">
+                
+                <div id="qr-upload-btn-container">
+                  <div class="upload-zone" onclick="document.getElementById('qr-logo-input').click()" style="padding: 24px; border: 2px dashed #cbd5e1; border-radius: 12px; text-align: center; cursor: pointer; transition: all 0.2s;">
+                    <span class="material-symbols-outlined" style="font-size: 32px; color: var(--muted); margin-bottom: 6px;">add_photo_alternate</span>
+                    <h5 style="margin: 0; font-size: 13px; font-weight: 700; color: var(--navy);">Choose Logo Image</h5>
+                    <p style="margin: 4px 0 0; font-size: 11px; color: var(--muted);">Supports high-res PNG / JPG files up to 5MB</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div style="margin-top:24px; border-top:1px solid #f1f5f9; padding-top:16px; display:flex; justify-content:flex-end;">
+              <button class="btn btn-primary" onclick="saveQRSettings()">Save Changes ⚡</button>
+            </div>
+          </div>
+
+          <!-- CARD 3: DYNAMIC TABLE-SPECIFIC QR CODES -->
+          <div class="card" id="table-qr-card" style="margin-top:30px; position:relative; overflow:hidden; border: 1px solid rgba(184, 148, 90, 0.2); box-shadow: var(--sh2); border-radius: 20px; background: white; padding: 24px;">
+            <!-- Premium Pro Lock Overlay -->
+            <div id="table-qr-pro-lock" class="hidden" style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.95); backdrop-filter:blur(5px); z-index:11; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 24px;">
+              <div style="font-size:40px; margin-bottom:12px;">🔒</div>
+              <h3 style="font-size:18px; font-weight:800; color:var(--navy); margin-bottom:8px;">Premium Dynamic Table QRs</h3>
+              <p style="font-size:13px; color:var(--mid); max-width:380px; margin-bottom:16px; line-height:1.5;">Ensure flawless ordering. Generate independent high-res QR stands for each dining table to prefill & verify guest tables during checkout.</p>
+              <button class="btn btn-primary btn-sm" onclick="rsSec('billing', document.getElementById('rnb-billing'))" style="padding: 10px 20px; font-weight: 700;">Upgrade to Pro / Premium Now</button>
+            </div>
+
+            <!-- Header -->
+            <div class="card-hd" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <span style="font-family:'Playfair Display',serif; font-size: 18px; font-weight: 800; color: var(--navy);">🍽️ Dynamic Table-Specific QR Codes</span>
+                <p style="margin: 4px 0 0; font-size:11px; color:var(--muted);">Prefill and lock table numbers automatically for guest convenience.</p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                <label style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--navy); cursor: pointer;">
+                  <input type="checkbox" id="table-qr-enabled-toggle" style="width: 16px; height: 16px; cursor: pointer;" onchange="toggleTableQRApi(this.checked)">
+                  Active on Checkout
+                </label>
+                <button class="btn btn-secondary btn-sm" id="batch-print-btn" onclick="openBatchPrintModal()" style="font-size:12px; font-weight:700; padding:6px 12px; display:flex; align-items:center; gap:6px;">
+                  <span class="material-symbols-outlined" style="font-size:16px;">print</span> Batch Print All QRs
+                </button>
+              </div>
+            </div>
+
+            <!-- Content Area: List Grid of Tables -->
+            <div id="table-qr-list" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:16px; max-height: 380px; overflow-y: auto; padding-right: 6px;">
+              <!-- Dynamically populated via app-v2.js -->
+            </div>
+          </div>
+        </div>
+        
+        <!-- CUSTOMERS CRM -->
+        <div class="rs-section" id="rssec-customers" style="position:relative; min-height:400px;">
+          
+          <!-- CRM PRO LOCK -->
+          <div id="customers-pro-lock" class="hidden" style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.9); backdrop-filter:blur(2px); z-index:10; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 40px;">
+            <div style="font-size:40px; margin-bottom:15px;">🔒</div>
+            <h3 style="font-size:20px; font-weight:700; margin-bottom:8px; color:var(--navy);">Premium CRM Access</h3>
+            <p style="font-size:14px; color:var(--mid); max-width:400px; margin-bottom:20px; line-height:1.6;">Upgrade to Pro to track customer visits, spending habits, average order values, and gather email CRM data.</p>
+            <button class="btn btn-primary" onclick="rsSec('billing', document.getElementById('rnb-billing'))">Upgrade to Pro</button>
+          </div>
+
+          <!-- CRM CONTENT -->
+          <div id="customers-content">
+            <div class="sec-hd">
+              <div>
+                <div class="sec-title">Customers CRM</div>
+                <div class="sec-sub">Track customer frequency, spending, and contact information.</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase;">Period:</span>
+                <select id="crm-period-select" class="input" style="width: auto; padding: 6px 12px; font-size: 13px; font-weight: 600; border-radius: 8px;" onchange="updatePeriodStats()">
+                  <option value="lastDay">Last 24 Hours</option>
+                  <option value="lastWeek" selected>Last 7 Days</option>
+                  <option value="lastMonth">Last 30 Days</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Stats Counters -->
+            <div class="stat-row">
+              <div class="card" style="padding:20px; display:flex; align-items:center; gap:16px;">
+                <div style="font-size:32px; background:rgba(26,34,64,0.05); padding:12px; border-radius:12px;">💰</div>
+                <div>
+                  <div style="font-size:12px; color:var(--muted); text-transform:uppercase; font-weight:700;">Total Earnings</div>
+                  <h3 id="crm-total-earnings" style="font-size:24px; font-weight:800; color:var(--navy); margin-top:2px;">₹0</h3>
+                  <span id="crm-total-orders-sub" style="font-size:11px; color:var(--muted)">from 0 orders</span>
+                </div>
+              </div>
+              <div class="card" style="padding:20px; display:flex; align-items:center; gap:16px;">
+                <div style="font-size:32px; background:rgba(26,34,64,0.05); padding:12px; border-radius:12px;">👥</div>
+                <div>
+                  <div style="font-size:12px; color:var(--muted); text-transform:uppercase; font-weight:700;">Total Customers</div>
+                  <h3 id="crm-total-customers" style="font-size:24px; font-weight:800; color:var(--navy); margin-top:2px;">0</h3>
+                  <span id="crm-avg-spend-sub" style="font-size:11px; color:var(--muted)">Avg. Spend: ₹0</span>
+                </div>
+              </div>
+              <div class="card" style="padding:20px; display:flex; align-items:center; gap:16px;">
+                <div style="font-size:32px; background:rgba(26,34,64,0.05); padding:12px; border-radius:12px;">📈</div>
+                <div>
+                  <div style="font-size:12px; color:var(--muted); text-transform:uppercase; font-weight:700;">Period Sales</div>
+                  <h3 id="crm-period-earnings" style="font-size:24px; font-weight:800; color:var(--navy); margin-top:2px;">₹0</h3>
+                  <span style="font-size:11px; color:var(--muted)">earnings in selected period</span>
+                </div>
+              </div>
+              <div class="card" style="padding:20px; display:flex; align-items:center; gap:16px;">
+                <div style="font-size:32px; background:rgba(26,34,64,0.05); padding:12px; border-radius:12px;">⚡</div>
+                <div>
+                  <div style="font-size:12px; color:var(--muted); text-transform:uppercase; font-weight:700;">Period Orders</div>
+                  <h3 id="crm-period-orders" style="font-size:24px; font-weight:800; color:var(--navy); margin-top:2px;">0</h3>
+                  <span style="font-size:11px; color:var(--muted)">orders placed in period</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top Customers podium highlights -->
+            <div id="crm-top-row" style="display:flex; gap:16px; margin-bottom:20px; flex-wrap:wrap;">
+              <!-- Dynamically populated top 3 customers -->
+            </div>
+
+            <!-- Interactive Search & Filtering Controls -->
+            <div class="card" style="padding:16px; margin-bottom:20px; display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+              <div style="flex:1; min-width:240px;">
+                <input type="text" id="crm-search-input" placeholder="🔍 Search name, email, or mobile..." class="input" style="padding:8px 14px; font-size:13px;" oninput="filterAndRenderCustomers()">
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:13px; font-weight:600; color:var(--navy)">Filter:</span>
+                <select id="crm-filter-select" class="input" style="width:170px; padding:6px 12px; font-size:13px;" onchange="filterAndRenderCustomers()">
+                  <option value="all">All Customers</option>
+                  <option value="high-spenders">High Spenders (> ₹1k)</option>
+                  <option value="vip">VIPs (> ₹5k)</option>
+                  <option value="loyal">Loyal (Visits >= 3)</option>
+                  <option value="inactive">Inactive (> 30 days)</option>
+                  <option value="new">New (Last 7 days)</option>
+                </select>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="font-size:13px; font-weight:600; color:var(--navy)">Sort:</span>
+                <select id="crm-sort-select" class="input" style="width:180px; padding:6px 12px; font-size:13px;" onchange="filterAndRenderCustomers()">
+                  <option value="spend-desc">Total Spend (High to Low)</option>
+                  <option value="spend-asc">Total Spend (Low to High)</option>
+                  <option value="visits-desc">Visits (High to Low)</option>
+                  <option value="visits-asc">Visits (Low to High)</option>
+                  <option value="last-visit-desc">Last Visit (Newest)</option>
+                  <option value="last-visit-asc">Last Visit (Oldest)</option>
+                  <option value="name-asc">Name (A to Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Customers Table -->
+            <div class="card">
+              <div style="overflow-x:auto;">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Frequency</th>
+                      <th>Total Spend</th>
+                      <th>Last Visit</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customers-tbody">
+                    <!-- Customers loaded dynamically -->
+                  </tbody>
+                </table>
+                <div id="customers-empty" class="empty hidden">
+                  <div class="empty-ico">👥</div>
+                  <div class="empty-txt">No customer data yet. Customers will appear here once they place orders.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="rs-section" id="rssec-settings">
+          <div class="sec-hd">
+            <div>
+              <div class="sec-title">Settings</div>
+              <div class="sec-sub">Account and menu preferences.</div>
+            </div>
+          </div>
+          <div style="max-width:540px">
+            <!-- TABLE ORDERING SETTINGS CARD -->
+            <div class="card" style="margin-bottom:14px" id="settings-table-ordering-card">
+              <div class="card-hd">Table Ordering & Payments</div>
+              <div style="padding: 16px;">
+                <div class="form-group" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                  <div>
+                    <label class="label" style="margin-bottom:2px; font-weight:700;">Enable Table Ordering</label>
+                    <div style="font-size:12px; color:var(--muted)">Allow customers to order directly from the QR menu.</div>
+                  </div>
+                  <input type="checkbox" id="sett-table-ordering-enabled" style="width:20px; height:20px; cursor:pointer;" onchange="toggleTableSettingsFields()">
+                </div>
+
+                <div class="form-group" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                  <div>
+                    <label class="label" style="margin-bottom:2px; font-weight:700;">Enable Dynamic Table QR Codes</label>
+                    <div style="font-size:12px; color:var(--muted)">Generate table-specific QR codes to prefill and lock table numbers at checkout.</div>
+                  </div>
+                  <input type="checkbox" id="sett-table-qr-enabled" style="width:20px; height:20px; cursor:pointer;">
+                </div>
+                
+                <div id="table-ordering-details-fields">
+                  <div class="form-group" style="margin-bottom:18px;">
+                    <label class="label">Number of Tables</label>
+                    <input type="number" id="sett-table-count" class="input" min="1" placeholder="E.g. 15">
+                    <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="sett-table-limit-note">Configure the number of tables printed on QR codes. Starter max 10, Pro max 30.</div>
+                  </div>
+
+                  <div class="form-group" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+                    <div>
+                      <label class="label" style="margin-bottom:2px; font-weight:700;">Enable Online Payments</label>
+                      <div style="font-size:12px; color:var(--muted)">Let customers pay directly from their phones.</div>
+                    </div>
+                    <input type="checkbox" id="sett-payment-enabled" style="width:20px; height:20px; cursor:pointer;" onchange="togglePaymentFields()">
+                  </div>
+
+                  <div id="table-payment-details-fields" style="padding: 12px; background: rgba(0,0,0,0.02); border-radius:12px; border:1px solid var(--border); margin-bottom:18px;">
+                    <div class="form-group">
+                      <label class="label">Razorpay Linked Merchant Account ID</label>
+                      <input type="text" id="sett-razorpay-account" class="input" placeholder="E.g. acc_xxxxxxxxxxxxx">
+                      <div style="font-size:11px; color:var(--muted); margin-top:4px;">Find this in your Razorpay Dashboard Settings. Payments split 99.5% to your account.</div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label class="label">UPI VPA (Optional Fallback)</label>
+                      <input type="text" id="sett-razorpay-vpa" class="input" placeholder="E.g. merchant@upi">
+                    </div>
+                  </div>
+                </div>
+
+                <div id="settings-table-error" class="err-msg hidden" style="margin-bottom:14px;"></div>
+                <button class="btn btn-primary btn-sm" onclick="saveTableOrderingSettings()">Save Table Settings</button>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:14px">
+              <div class="card-hd">Change Password</div>
+              <div class="pw-form">
+                <div class="form-group"><label class="label">Current Password</label><input id="pw-cur" class="input"
+                    type="password"></div>
+                <div class="form-group"><label class="label">New Password</label><input id="pw-new" class="input"
+                    type="password"></div>
+                <div class="form-group"><label class="label">Confirm New Password</label><input id="pw-conf"
+                    class="input" type="password"></div>
+                <button class="btn btn-primary btn-sm" onclick="changePw()">Update Password</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-hd">Danger Zone</div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <h4>Sign out everywhere</h4>
+                  <p>End your current session on all devices.</p>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="doLogout()">Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BILLING & PLAN -->
+        <div class="rs-section" id="rssec-billing">
+          <div class="sec-hd" style="margin-bottom: 24px;">
+            <div>
+              <div class="sec-title" style="font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 800; color: var(--navy);">Billing &amp; Subscriptions</div>
+              <div class="sec-sub">Manage your active tier, renew duration, or upgrade to unleash premium features.</div>
+            </div>
+          </div>
+
+          <!-- Current Active Subscription Details (Aesthetic Hero) -->
+          <div class="card" style="padding: 24px; background: linear-gradient(135deg, var(--gold-l) 0%, #ffffff 100%); border: 1.5px solid var(--gold); border-radius: 20px; box-shadow: var(--sh2); margin-bottom: 28px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
+            <!-- Subtle glowing gold orb -->
+            <div style="position: absolute; top: -40px; right: -40px; width: 120px; height: 120px; background: rgba(184, 148, 90, 0.12); border-radius: 50%; filter: blur(25px); pointer-events: none;"></div>
+            
+            <div style="position: relative; z-index: 2; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+              <span style="font-size: 36px; background: white; padding: 12px; border-radius: 16px; box-shadow: var(--sh1); border: 1px solid var(--border); display: inline-block;">👑</span>
+              <div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <h3 id="billing-plan-name" style="margin: 0; font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 800; color: var(--navy);">Pro Plan</h3>
+                  <span class="pill pill-green" id="billing-status-pill">Active</span>
+                </div>
+                <div style="font-size: 13.5px; color: var(--mid); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <span>Time Remaining:</span>
+                  <strong id="billing-remaining-days" style="color: var(--brand); font-weight: 700;">—</strong>
+                  <span style="color: var(--muted);">•</span>
+                  <span id="billing-end-date-lbl" style="font-weight: 600; color: var(--navy);">Expires on: —</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="billing-upcoming-plans" style="position: relative; z-index: 2; min-width: 220px;"></div>
+          </div>
+
+          <!-- Dynamic Upgrade & Extension Center -->
+          <div style="margin-bottom: 28px;">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 16px;">Select Subscriptions &amp; Tiers</h3>
+            
+            <!-- Beautiful 3-Column Plan Card Deck -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 24px;">
+              
+              <!-- Standard Plan Card -->
+              <div class="card billing-plan-card" data-plan="standard" onclick="selectBillingPlan('standard')" style="padding: 24px; background: white; border-radius: 16px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em;">Starter Setup</span>
+                    <span class="plan-badge" style="font-size: 10px; font-weight: 700; background: var(--cream); color: var(--mid); padding: 4px 10px; border-radius: 20px;">Standard</span>
+                  </div>
+                  <h4 style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; color: var(--navy); margin: 0 0 6px;">Standard Plan</h4>
+                  <p style="font-size: 12px; color: var(--muted); margin-bottom: 16px;">Perfect for simple menus and quick QR setup.</p>
+                  <div style="margin-bottom: 20px;">
+                    <span style="font-size: 24px; font-weight: 800; color: var(--navy);">₹750</span>
+                    <span style="font-size: 12px; color: var(--muted);">/ month + GST</span>
+                  </div>
+                  <div style="height: 1px; background: #f1f5f9; margin-bottom: 16px;"></div>
+                  <ul style="margin: 0 0 0 16px; padding: 0; font-size: 12px; color: var(--mid); display: flex; flex-direction: column; gap: 8px;">
+                    <li>Up to 100 Menu Items</li>
+                    <li>Basic Theme Settings</li>
+                    <li>Standard Digital QR</li>
+                    <li>Email support</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Pro Plan Card (Featured) -->
+              <div class="card billing-plan-card" data-plan="pro" onclick="selectBillingPlan('pro')" style="padding: 24px; background: white; border-radius: 16px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; position: relative; border-color: rgba(184, 148, 90, 0.35);">
+                <!-- Luxury Gold Best Value Ribbon -->
+                <div style="position: absolute; top: 12px; right: 12px; background: var(--gold); color: var(--navy); font-size: 9px; font-weight: 800; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; letter-spacing: 0.04em;">Best Value</div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; margin-right: 80px;">
+                    <span style="font-size: 11px; font-weight: 700; color: var(--brand); text-transform: uppercase; letter-spacing: 0.05em;">Designer Custom</span>
+                  </div>
+                  <h4 style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; color: var(--navy); margin: 0 0 6px;">Pro Plan</h4>
+                  <p style="font-size: 12px; color: var(--muted); margin-bottom: 16px;">Ideal for active dining floors &amp; visual customization.</p>
+                  <div style="margin-bottom: 20px;">
+                    <span style="font-size: 24px; font-weight: 800; color: var(--navy);">₹1,000</span>
+                    <span style="font-size: 12px; color: var(--muted);">/ month + GST</span>
+                  </div>
+                  <div style="height: 1px; background: #f1f5f9; margin-bottom: 16px;"></div>
+                  <ul style="margin: 0 0 0 16px; padding: 0; font-size: 12px; color: var(--mid); display: flex; flex-direction: column; gap: 8px;">
+                    <li>Up to 200 Menu Items</li>
+                    <li>Designer Theme Palette</li>
+                    <li>Premium QR Studio</li>
+                    <li>Priority Customer Support</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Premium Plan Card -->
+              <div class="card billing-plan-card" data-plan="premium" onclick="selectBillingPlan('premium')" style="padding: 24px; background: white; border-radius: 16px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.05em;">Complete Elite</span>
+                    <span class="plan-badge" style="font-size: 10px; font-weight: 700; background: var(--gold-l); color: var(--gold); padding: 4px 10px; border-radius: 20px;">Signature</span>
+                  </div>
+                  <h4 style="font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; color: var(--navy); margin: 0 0 6px;">Premium Plan</h4>
+                  <p style="font-size: 12px; color: var(--muted); margin-bottom: 16px;">For high-volume restaurants &amp; signature brands.</p>
+                  <div style="margin-bottom: 20px;">
+                    <span style="font-size: 24px; font-weight: 800; color: var(--navy);">₹1,500</span>
+                    <span style="font-size: 12px; color: var(--muted);">/ month + GST</span>
+                  </div>
+                  <div style="height: 1px; background: #f1f5f9; margin-bottom: 16px;"></div>
+                  <ul style="margin: 0 0 0 16px; padding: 0; font-size: 12px; color: var(--mid); display: flex; flex-direction: column; gap: 8px;">
+                    <li><strong>Unlimited Menu Items</strong></li>
+                    <li>Stunning 3D Menu Flipbook</li>
+                    <li>Full Bespoke Branding</li>
+                    <li>24/7 Priority Support Call</li>
+                  </ul>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Checkout Box & Compatibility Containers -->
+          <div class="card" style="padding: 24px; background: white; max-width: 600px; margin: 0 auto;">
+            <div class="card-hd" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 800; color: var(--navy);">Confirm Purchase or Extension</div>
+            
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <!-- Target Select Box (Preserved & Styled) -->
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="label" style="font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; display: block;">Selected Target Tier</label>
+                <select id="upgrade-plan-select" class="select" onchange="selectBillingPlan(this.value)" style="width: 100%; font-size: 14px; height: 42px;">
+                  <option value="standard">Standard Plan (₹750/mo + GST)</option>
+                  <option value="pro">Pro Plan (₹1,000/mo + GST)</option>
+                  <option value="premium">Premium Plan (₹1,500/mo + GST)</option>
+                </select>
+              </div>
+
+              <!-- Dynamic Feature Details (Preserved and styled) -->
+              <div id="billing-plan-desc" style="padding: 16px; background: var(--cream); border-radius: 12px; border: 1.5px solid var(--border); font-size: 13px; color: var(--mid); line-height: 1.6;">
+              </div>
+
+              <button class="btn btn-primary btn-lg" id="billing-extend-btn" onclick="preRenewPlan()" style="width: 100%; justify-content: center; font-weight: 700; font-size: 14px; padding: 14px; background: var(--brand); border-color: var(--brand); box-shadow: 0 4px 14px rgba(133,28,0,0.15);">
+                Proceed to Payment &amp; Extend Subscription ⚡
+              </button>
+              
+              <p style="font-size: 11.5px; color: var(--muted); text-align: center; margin: 0; line-height: 1.4;">Active days remain protected. Upgrades apply instantly and extend your current validity date seamlessly.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ======================
+     MODALS
+====================== -->
+
+  <!-- Add Restaurant Modal -->
+  <div class="overlay" id="modal-add-rest">
+    <div class="modal">
+      <div class="modal-hd">
+        <div class="modal-title">Add New Restaurant</div>
+        <button class="modal-x" onclick="closeModal('modal-add-rest')">&times;</button>
+      </div>
+      <div
+        style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">
+        Restaurant Details</div>
+      <div class="grid2">
+        <div class="form-group"><label class="label">Restaurant Name *</label><input id="nr-name" class="input"
+            placeholder="The Golden Fork"></div>
+        <div class="form-group"><label class="label">Cuisine Type</label><select id="nr-type" class="select">
+            <option value="">Select…</option>
+            <option>Fine Dining</option>
+            <option>North Indian</option>
+            <option>South Indian</option>
+            <option>Chinese / Asian</option>
+            <option>Italian / Pizza</option>
+            <option>Cafe & Coffee</option>
+            <option>Bar & Grill</option>
+            <option>Vegan / Vegetarian</option>
+            <option>Bakery</option>
+            <option>Other</option>
+          </select></div>
+      </div>
+      <div class="form-group"><label class="label">Restaurant Template</label><select id="nr-template" class="select">
+          <option value="">None</option>
+          <option value="fine_dining">Fine Dining</option>
+          <option value="casual">Casual Dining</option>
+          <option value="indian">Indian</option>
+          <option value="cafe">Cafe & Coffee</option>
+        </select></div>
+      <div class="form-group"><label class="label">Tagline</label><input id="nr-tagline" class="input"
+          placeholder="Farm to table, crafted with love"></div>
+      <div class="grid2">
+        <div class="form-group"><label class="label">Address</label><input id="nr-address" class="input"
+            placeholder="Sector 17, Chandigarh"></div>
+        <div class="form-group"><label class="label">Phone</label><input id="nr-phone" class="input"
+            placeholder="+91 98765 43210"></div>
+      </div>
+      <div style="height:1px;background:var(--border);margin:16px 0"></div>
+      <div
+        style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">
+        Owner Account (will be created automatically)</div>
+      <div class="grid2">
+        <div class="form-group"><label class="label">Owner Name</label><input id="nr-oname" class="input"
+            placeholder="Rahul Sharma"></div>
+        <div class="form-group"><label class="label">Owner Email *</label><input id="nr-oemail" class="input"
+            type="email" placeholder="owner@restaurant.com"></div>
+      </div>
+      <!-- 8 chars — matches MIN_PASSWORD_LENGTH in utils/onboardingService.js.
+           The placeholder used to say "Min 6 characters", so an admin would
+           type a 6-char password and get a server rejection. -->
+      <div class="form-group"><label class="label">Owner Password *</label><input id="nr-opass" class="input"
+          type="password" minlength="8" autocomplete="new-password" placeholder="Min 8 characters"></div>
+      <p style="font-size:12px;color:var(--muted);margin:-6px 0 4px;">
+        The owner receives a welcome email and activates their own trial — the
+        restaurant stays offline until they do.
+      </p>
+      <div id="nr-err" class="err-msg hidden"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-add-rest')">Cancel</button>
+        <button class="btn btn-primary" onclick="createRestaurant()">Create Restaurant</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add User Modal -->
+  <div class="overlay" id="modal-add-user">
+    <div class="modal">
+      <div class="modal-hd">
+        <div class="modal-title">Add User</div>
+        <button class="modal-x" onclick="closeModal('modal-add-user')">&times;</button>
+      </div>
+      <div class="form-group"><label class="label">Name</label><input id="nu-name" class="input"
+          placeholder="Full name"></div>
+      <div class="form-group"><label class="label">Email *</label><input id="nu-email" class="input" type="email"
+          placeholder="user@example.com"></div>
+      <div class="form-group"><label class="label">Password *</label><input id="nu-pass" class="input" type="password"
+          placeholder="Min 6 characters"></div>
+      <div class="grid2">
+        <div class="form-group"><label class="label">Role *</label>
+          <select id="nu-role" class="select" onchange="toggleRestaurantField()">
+            <option value="owner">owner</option>
+            <option value="staff">staff</option>
+            <option value="super_admin">super_admin</option>
+          </select>
+        </div>
+        <div class="form-group" id="nu-rest-group"><label class="label">Assign Restaurant</label><select id="nu-rest"
+            class="select">
+            <option value="">— Select restaurant —</option>
+          </select></div>
+      </div>
+      <div id="nu-err" class="err-msg hidden"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-add-user')">Cancel</button>
+        <button class="btn btn-primary" onclick="createUser()">Create User</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Restaurant Modal -->
+  <div class="overlay" id="modal-edit-rest">
+    <div class="modal">
+      <div class="modal-hd">
+        <div class="modal-title">Edit Restaurant</div>
+        <button class="modal-x" onclick="closeModal('modal-edit-rest')">&times;</button>
+      </div>
+      <input type="hidden" id="er-id">
+      <div class="grid2">
+        <div class="form-group"><label class="label">Name *</label><input id="er-name" class="input"></div>
+        <div class="form-group"><label class="label">Cuisine</label><select id="er-type" class="select">
+            <option value="">—</option>
+            <option>Fine Dining</option>
+            <option>North Indian</option>
+            <option>South Indian</option>
+            <option>Chinese / Asian</option>
+            <option>Italian / Pizza</option>
+            <option>Cafe & Coffee</option>
+            <option>Bar & Grill</option>
+            <option>Vegan / Vegetarian</option>
+            <option>Other</option>
+          </select></div>
+      </div>
+      <div class="form-group"><label class="label">Tagline</label><input id="er-tagline" class="input"></div>
+      <div class="grid2">
+        <div class="form-group"><label class="label">Address</label><input id="er-address" class="input"></div>
+        <div class="form-group"><label class="label">Phone</label><input id="er-phone" class="input"></div>
+      </div>
+      <div class="grid2">
+        <div class="form-group"><label class="label">Hours</label><input id="er-hours" class="input"></div>
+        <div class="form-group"><label class="label">Website</label><input id="er-website" class="input"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-edit-rest')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveRestaurant()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Password Modal -->
+  <div class="overlay" id="modal-reset-pw">
+    <div class="modal">
+      <div class="modal-hd">
+        <div class="modal-title">Reset Password</div>
+        <button class="modal-x" onclick="closeModal('modal-reset-pw')">&times;</button>
+      </div>
+      <input type="hidden" id="rp-uid">
+      <p style="font-size:14px;color:var(--mid);margin-bottom:18px">Set a new password for <strong
+          id="rp-email">user</strong></p>
+      <div class="form-group"><label class="label">New Password *</label><input id="rp-pass" class="input"
+          type="password" placeholder="Min 6 characters"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-reset-pw')">Cancel</button>
+        <button class="btn btn-primary" onclick="resetUserPw()">Reset Password</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time Picker Modal -->
+  <div class="overlay" id="modal-time-picker">
+    <div class="modal" style="max-width: 480px;">
+      <div class="modal-hd">
+        <div class="modal-title" style="display:flex; align-items:center; gap:8px;">
+          <span class="material-symbols-outlined" style="color:var(--brand); font-weight:700;">schedule</span> Set Opening Hours
+        </div>
+        <button class="modal-x" onclick="closeModal('modal-time-picker')">&times;</button>
+      </div>
+
+      <p style="font-size: 13.5px; color: var(--mid); margin-bottom: 20px;">
+        Choose the opening and closing hours for your restaurant.
+      </p>
+
+      <!-- Range Grid -->
+      <div class="time-picker-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <!-- Start Time -->
+        <div style="background: var(--cream); padding: 14px; border-radius: 12px; border: 1.5px solid var(--border);">
+          <div style="font-size: 12px; font-weight: 700; color: var(--brand); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.05em;">Opens At</div>
+          <div style="display: flex; gap: 4px;">
+            <select id="tp-start-hour" class="select" onchange="updateTimePickerPreview()" style="padding: 6px 10px; font-size: 14px; font-weight: 600; min-height:36px;">
+              <option value="01">01</option>
+              <option value="02">02</option>
+              <option value="03">03</option>
+              <option value="04">04</option>
+              <option value="05">05</option>
+              <option value="06">06</option>
+              <option value="07">07</option>
+              <option value="08">08</option>
+              <option value="09">09</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12" selected>12</option>
+            </select>
+            <select id="tp-start-min" class="select" onchange="updateTimePickerPreview()" style="padding: 6px 10px; font-size: 14px; font-weight: 600; min-height:36px;">
+              <option value="00" selected>00</option>
+              <option value="15">15</option>
+              <option value="30">30</option>
+              <option value="45">45</option>
+            </select>
+            <select id="tp-start-ampm" class="select" onchange="updateTimePickerPreview()" style="padding: 6px 10px; font-size: 14px; font-weight: 600; min-height:36px;">
+              <option value="AM">AM</option>
+              <option value="PM" selected>PM</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- End Time -->
+        <div style="background: var(--cream); padding: 14px; border-radius: 12px; border: 1.5px solid var(--border);">
+          <div style="font-size: 12px; font-weight: 700; color: var(--brand); text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.05em;">Closes At</div>
+          <div style="display: flex; gap: 4px;">
+            <select id="tp-end-hour" class="select" onchange="updateTimePickerPreview()" style="padding: 6px 10px; font-size: 14px; font-weight: 600; min-height:36px;">
+              <option value="01">01</option>
+              <option value="02">02</option>
+              <option value="03">03</option>
+              <option value="04">04</option>
+              <option value="05">05</option>
+              <option value="06">06</option>
+              <option value="07">07</option>
+              <option value="08">08</option>
+              <option value="09">09</option>
+              <option value="10">10</option>
+              <option value="11" selected>11</option>
+              <option value="12">12</option>
+            </select>
+            <select id="tp-end-min" class="select" onchange="updateTimePickerPreview()" style="padding: 6px 10px; font-size: 14px; font-weight: 600; min-height:36px;">
+              <option value="00">00</option>
+              <option value="15">15</option>
+              <option value="30" selected>30</option>
+              <option value="45">45</option>
+            </select>
+            <select id="tp-end-ampm" class="select" onchange="updateTimePickerPreview()" style="padding: 6px 10px; font-size: 14px; font-weight: 600; min-height:36px;">
+              <option value="AM">AM</option>
+              <option value="PM" selected>PM</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Presets Area -->
+      <div style="margin-bottom: 20px;">
+        <div style="font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 10px;">Quick Presets:</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button class="cur-btn" onclick="applyTimePreset('12:00 PM', '11:00 PM')">12:00 PM - 11:00 PM</button>
+          <button class="cur-btn" onclick="applyTimePreset('11:00 AM', '11:00 PM')">11:00 AM - 11:00 PM</button>
+          <button class="cur-btn" onclick="applyTimePreset('09:00 AM', '10:00 PM')">09:00 AM - 10:00 PM</button>
+          <button class="cur-btn" onclick="applyTimePreset('12:00 PM', '11:30 PM')">12:00 PM - 11:30 PM</button>
+          <button class="cur-btn" onclick="applyTimePreset('24 Hours', '')">Open 24 Hours</button>
+        </div>
+      </div>
+
+      <!-- Current Selection Live Preview -->
+      <div style="background: var(--cream); border: 1.5px dashed var(--gold); padding: 12px; border-radius: 10px; text-align: center; margin-bottom: 20px;">
+        <span style="font-size: 12px; color: var(--mid); display: block; margin-bottom: 4px;">Opening Hours String Preview</span>
+        <strong id="time-picker-preview" style="font-size: 16px; color: var(--navy);">12:00 PM - 11:30 PM</strong>
+      </div>
+
+      <div class="modal-footer" style="margin-top: 0; padding-top: 16px;">
+        <button class="btn btn-secondary" onclick="closeModal('modal-time-picker')">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmTimePickerSelection()">Set Hours</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Batch Print Full-Screen Overlay Modal -->
+  <div class="overlay" id="modal-batch-print" style="background: rgba(15, 23, 42, 0.98); z-index: 9999; overflow-y: auto; padding: 40px 20px;">
+    <div style="max-width: 1100px; margin: 0 auto; background: white; border-radius: 24px; box-shadow: var(--sh3); padding: 32px; position: relative;" class="batch-print-dialog">
+      
+      <!-- Non-Printable Header Toolbar -->
+      <div class="no-print" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;">
+        <div>
+          <h2 style="font-family:'Playfair Display',serif; font-size: 24px; font-weight: 800; color: var(--navy); margin: 0;">🖨️ Restaurant Batch Print Studio</h2>
+          <p style="margin: 4px 0 0; font-size: 13px; color: var(--muted);">Generate and print visual acrylic table standees with automatic prefilled parameters.</p>
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-secondary" onclick="closeModal('modal-batch-print')" style="padding: 10px 20px;">Close Window</button>
+          <button class="btn btn-primary" id="btn-trigger-batch-print" onclick="triggerSystemPrint()" style="padding: 10px 24px; font-weight: 700; display: flex; align-items: center; gap: 8px;">
+            <span class="material-symbols-outlined" id="batch-print-icon" style="font-size: 18px;">print</span> <span id="batch-print-btn-text">Print Standee Sheets</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instructions alert for the owner -->
+      <div class="no-print" style="background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px 18px; border-radius: 12px; margin-bottom: 24px; display: flex; align-items: flex-start; gap: 12px;">
+        <span class="material-symbols-outlined" style="color: #3b82f6; font-size: 20px; margin-top: 2px;">info</span>
+        <div style="font-size: 13px; color: #1e3a8a; line-height: 1.5;">
+          <strong>Tip for Professional Printing:</strong> In the browser print popup, set <strong>Margins</strong> to "None" or "Default", and enable <strong>Background graphics</strong> to preserve the elegant gold trims, ivory cards, and crimson highlights.
+        </div>
+      </div>
+
+      <!-- Printable Container of Grid Items -->
+      <div id="batch-print-sheets-container" class="print-grid-layout">
+        <!-- Generates copies of Standee Cards dynamically inside app-v2.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================
+     CHECKOUT VIEW
+====================== -->
+  <section id="checkout-view" class="hidden">
+    <div class="checkout-container">
+      <div class="checkout-card">
+        <div class="checkout-header">
+          <div class="logo">
+            <div class="logo-mark"><svg width="18" height="18" viewBox="0 -960 960 960" fill="white">
+<path d="M280-80v-366q-51-14-85.5-56T160-600v-280h80v280h40v-280h80v280h40v-280h80v280q0 56-34.5 98T360-446v366h-80Zm400 0v-320H560v-280q0-83 58.5-141.5T760-880v800h-80Z"/>
+</svg></div>
+            <span class="logo-text">Dine<em>Wave</em></span>
+          </div>
+          <h2 class="checkout-title">Activate Your Subscription</h2>
+          <p class="checkout-sub">Complete your payment to unlock your restaurant dashboard.</p>
+        </div>
+
+        <div class="plan-summary">
+          <div class="summary-row">
+            <span class="summary-label">Selected Plan</span>
+            <span class="summary-value" id="checkout-plan-name">Pro Plan</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Base Price</span>
+            <span class="summary-value" id="checkout-base-price">₹1,000</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">GST (18%)</span>
+            <span class="summary-value" id="checkout-gst">₹270</span>
+          </div>
+          <div class="divider"></div>
+          <div class="summary-row total">
+            <span class="summary-label">Total Amount</span>
+            <span class="summary-value" id="checkout-total">₹1,769</span>
+          </div>
+        </div>
+
+        <div class="checkout-features">
+          <div class="feature"><span class="material-symbols-outlined">check_circle</span> Unlimited Menu Items</div>
+          <div class="feature"><span class="material-symbols-outlined">check_circle</span> High-Res QR Code</div>
+          <div class="feature"><span class="material-symbols-outlined">check_circle</span> 24/7 Priority Support</div>
+        </div>
+
+        <div style="margin-top: 1.5rem; padding: 1rem; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; align-items: flex-start; gap: 12px;">
+          <input type="checkbox" id="checkout-autopay" style="width: 20px; height: 20px; margin-top: 2px; cursor: pointer;">
+          <label for="checkout-autopay" style="font-size: 13px; color: #475569; cursor: pointer; line-height: 1.4;">
+            <strong style="color: #1e293b; display: block; margin-bottom: 2px;">Enable Autopay (Optional)</strong>
+            Automatically renew my subscription before it expires. You can disable this anytime from settings.
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-full btn-lg" id="pay-now-btn" style="margin-top: 2rem;">
+          Proceed to Payment →
+        </button>
+
+        <p class="secure-text">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            style="display:inline; vertical-align:middle;">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          Secure payment via Razorpay
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    #checkout-view {
+      position: fixed;
+      inset: 0;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .checkout-container {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .checkout-card {
+      background: white;
+      padding: 3rem;
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+    }
+
+    .checkout-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .checkout-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 1.5rem 0 0.5rem;
+      color: #1e293b;
+    }
+
+    .checkout-sub {
+      color: #64748b;
+      font-size: 0.95rem;
+    }
+
+    .plan-summary {
+      background: #f1f5f9;
+      padding: 2rem;
+      border-radius: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      color: #475569;
+    }
+
+    .summary-value {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .summary-row.total {
+      margin-top: 1rem;
+      font-size: 1.25rem;
+      color: #1e293b;
+      font-weight: 800;
+    }
+
+    .divider {
+      height: 1px;
+      background: #cbd5e1;
+      margin: 1rem 0;
+    }
+
+    .checkout-features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .feature .material-symbols-outlined {
+      color: #10b981;
+      font-size: 1.25rem;
+    }
+
+    .secure-text {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 1.5rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ATOMIC PAYWALL ENFORCEMENT */
+    body.paywall-active .screen:not(#screen-paywall) {
+      display: none !important;
+    }
+
+    body.paywall-active #screen-paywall {
+      display: flex !important;
+    }
+
+    body.paywall-active #rs-paywall {
+      display: flex !important;
+    }
+
+    /* Segmented Control styles */
+    .segmented-control .segment-btn.active {
+      background: white !important;
+      color: var(--brand) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .segmented-control .segment-btn:hover:not(.active) {
+      color: var(--dark) !important;
+      background: rgba(0, 0, 0, 0.02) !important;
+    }
+
+    /* Upload Panel Styles */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg);
+      transition: all 0.2s;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--brand);
+      background: rgba(200, 65, 26, 0.02);
+    }
+
+    .upload-preview-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: white;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 15px;
+    }
+
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 16px;
+      margin-top: 15px;
+    }
+
+    .image-grid-card {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .image-grid-card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .image-grid-thumb-container {
+      width: 100%;
+      height: 140px;
+      background: #0f172a;
+      /* Slate 900 premium dark background */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .image-grid-thumb {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.7);
+      /* Translucent overlay */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .image-grid-thumb-container:hover .preview-overlay {
+      opacity: 1;
+    }
+
+    .image-grid-actions {
+      display: flex;
+      padding: 8px;
+      gap: 4px;
+      border-top: 1.5px solid var(--border);
+      background: var(--bg);
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .image-grid-actions button {
+      padding: 6px;
+      font-size: 11px;
+      border-radius: 6px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-grid-actions .btn-move {
+      background: white;
+      border: 1px solid var(--border);
+      color: var(--mid);
+    }
+
+    .image-grid-actions .btn-move:hover {
+      background: var(--cream);
+      color: var(--dark);
+    }
+
+    .image-grid-actions .btn-delete {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .image-grid-actions .btn-delete:hover {
+      background: #fecaca;
+    }
+  </style>
+
+  <!-- PAYWALL OVERLAY -->
+  <div id="screen-paywall" class="screen">
+    <div id="rs-paywall">
+      <div class="paywall-content">
+        <div class="paywall-icon">🔒</div>
+        <h2>Activate Your Restaurant</h2>
+        <p>Your restaurant dashboard is currently locked. Complete your subscription to start managing your menu and
+          accepting orders.</p>
+
+        <div class="paywall-plan">
+          <div class="plan-info">
+            <strong id="pw-plan-name">Pro Plan</strong>
+            <span id="pw-plan-price">₹1,000 / month + GST</span>
+          </div>
+          <button class="btn btn-primary" id="pw-btn" onclick="initiateRazorpayFromPaywall()">Unlock Dashboard
+            →</button>
+        </div>
+
+        <div class="paywall-footer">
+          Secure payment processed via Razorpay.
+          <div style="margin-top: 15px; border-top: 1px solid #f1f5f9; padding-top: 15px;">
+            <a href="javascript:void(0)" onclick="logout()"
+              style="color: #64748b; text-decoration: underline; font-weight: 500; font-size: 0.85rem;">
+              Sign out and return to login
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- Add Team Member Modal -->
+  <div class="overlay" id="modal-add-team-member">
+    <div class="modal">
+      <div class="modal-hd">
+        <div class="modal-title">Add Team Member</div>
+        <button class="modal-x" onclick="closeModal('modal-add-team-member')">&times;</button>
+      </div>
+      <div id="team-err" class="login-err" style="margin-bottom:12px; display:none;"></div>
+      <div class="form-group"><label class="label">Full Name *</label><input id="nt-name" class="input"
+          placeholder="e.g. Rahul Singh"></div>
+      <div class="form-group"><label class="label">Email Address *</label><input id="nt-email" class="input"
+          type="email" placeholder="staff@restaurant.com"></div>
+      <div class="form-group"><label class="label">Password *</label><input id="nt-pass" class="input" type="password"
+          placeholder="Min 6 characters"></div>
+      <div class="form-group">
+        <label class="label">Role</label>
+        <select id="nt-role" class="select">
+          <option value="manager">Manager (Full Access)</option>
+          <option value="staff">Staff (Limited Access)</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-add-team-member')">Cancel</button>
+        <button class="btn btn-primary" onclick="addTeamMember()">Add Member</button>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    #rs-paywall {
+      position: fixed;
+      inset: 0;
+      background: #F8FAFC;
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+      user-select: none;
+    }
+
+    #rs-paywall.hidden {
+      display: none !important;
+    }
+
+    .paywall-content {
+      max-width: 480px;
+      background: white;
+      padding: 3rem;
+      border-radius: 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .paywall-icon {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .paywall-content h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .paywall-content p {
+      color: #64748b;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .paywall-plan {
+      background: #f1f5f9;
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+
+    .plan-info strong {
+      display: block;
+      font-size: 1.1rem;
+    }
+
+    .plan-info span {
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+
+    .paywall-footer {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+  </style>
+
+  <!-- PAYMENT PROMPT SCREEN -->
+  <div id="screen-payment-prompt" class="screen">
+    <div
+      style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg, #1A2240 0%, #a62900 100%);padding:20px;">
+      <div
+        style="background:white;border-radius:16px;padding:40px;max-width:420px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,0.3);">
+
+        <div style="text-align:center;margin-bottom:30px;">
+          <div style="font-size:48px;margin-bottom:16px;">🔒</div>
+          <h2 style="margin:0;font-size:24px;color:#1a2240;margin-bottom:8px;">Subscription Required</h2>
+          <p style="margin:0;color:#6b7280;font-size:14px;">Your subscription for <strong
+              id="payment-rest-name"></strong> is inactive.</p>
+        </div>
+
+        <div style="background:#f3f4f6;border-radius:8px;padding:20px;margin-bottom:24px;text-align:center;">
+          <p style="margin:0;font-size:13px;color:#6b7280;margin-bottom:8px;">Unlock your dashboard with a subscription:
+          </p>
+          <div style="font-size:28px;font-weight:bold;color:#a62900;">₹1,000/month</div>
+          <p style="margin:8px 0 0 0;font-size:12px;color:#9ca3af;">+ GST • Cancel anytime</p>
+        </div>
+
+        <div
+          style="background:#fef2f2;border-left:4px solid #a62900;padding:12px;margin-bottom:24px;border-radius:4px;">
+          <p style="margin:0;font-size:12px;color:#7f1d1d;"><strong>✓</strong> Instant menu
+            updates<br><strong>✓</strong> Beautiful digital menus<br><strong>✓</strong> Premium QR
+            codes<br><strong>✓</strong> Team management</p>
+        </div>
+
+        <input type="hidden" id="payment-rest-id" value="">
+
+        <button onclick="proceedToPayment()"
+          style="width:100%;padding:14px;background:#a62900;color:white;border:none;border-radius:8px;font-weight:700;font-size:16px;cursor:pointer;margin-bottom:12px;transition:background 0.2s;">
+          💳 Unlock Now
+        </button>
+
+        <button onclick="skipPaymentForNow()"
+          style="width:100%;padding:14px;background:transparent;color:#a62900;border:2px solid #a62900;border-radius:8px;font-weight:600;font-size:16px;cursor:pointer;transition:all 0.2s;">
+          ← Back to Login
+        </button>
+
+        <p style="text-align:center;margin-top:16px;font-size:12px;color:#9ca3af;">
+          Secure payment via Razorpay. Need help? <a href="mailto:support@dinewaves.com"
+            style="color:#a62900;text-decoration:none;">Contact support</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="/portal/app-v2.js?v=22"></script>
+    
+</body>
+
+</html>

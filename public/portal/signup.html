@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sign Up | DineWaves</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1WKKLXP3HJ"></script>
+    <script>
+        fetch("/api/auth/me", {credentials: "include"}).then(r => {
+            if(r.ok) { window.location.href = "/portal"; }
+        }).catch(e=>{});
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-1WKKLXP3HJ');
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --primary-dark: #020617;
+            --primary-glow: rgba(15, 23, 42, 0.15);
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --ring: rgba(15, 23, 42, 0.1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .auth-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        /* ── Brand panel (Premium Dark Mode) ─────────────────────────────── */
+        .brand-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #fff;
+            background: #0f172a;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .brand-panel::before,
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: pulse-slow 12s ease-in-out infinite alternate;
+        }
+
+        .brand-panel::before {
+            width: 500px; height: 500px;
+            top: -100px; left: -100px;
+            background: rgba(99, 102, 241, 0.15); /* subtle indigo glow */
+        }
+
+        .brand-panel::after {
+            width: 400px; height: 400px;
+            bottom: -50px; right: -50px;
+            background: rgba(56, 189, 248, 0.15); /* subtle sky blue glow */
+            animation-delay: -5s;
+        }
+
+        @keyframes pulse-slow {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(20px, 30px); }
+        }
+
+        .brand-inner { position: relative; z-index: 10; }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo .logo-mark {
+            width: 44px; height: 44px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 24px -1px rgba(0,0,0,0.2);
+        }
+
+        .brand-logo .logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .brand-headline {
+            position: relative;
+            z-index: 10;
+            font-size: 3rem;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin: 0 0 1.25rem;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-sub {
+            position: relative;
+            z-index: 10;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #94a3b8;
+            max-width: 32ch;
+            margin: 0 0 2.5rem;
+            font-weight: 400;
+        }
+
+        .brand-features {
+            position: relative;
+            z-index: 10;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .brand-features li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .brand-features .tick {
+            flex: 0 0 auto;
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: #fff;
+        }
+
+        .brand-quote {
+            position: relative;
+            z-index: 10;
+            font-size: 0.95rem;
+            color: #94a3b8;
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+            padding-left: 1.25rem;
+            line-height: 1.5;
+        }
+
+        /* ── Form panel (Clean Minimalist) ──────────────────────────────── */
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--bg);
+        }
+
+        .signup-card {
+            background: var(--surface);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.05), 0 0 0 1px rgba(15, 23, 42, 0.02);
+            width: 100%;
+            max-width: 460px;
+            animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            display: none;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.03em;
+            color: var(--primary);
+        }
+
+        .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin: 0 0 0.5rem;
+            color: var(--text);
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+
+        .input-wrap { position: relative; }
+
+        .input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: #fff;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .input::placeholder { color: #94a3b8; }
+
+        .input:focus {
+            outline: none;
+            border-color: #94a3b8;
+            box-shadow: 0 0 0 4px var(--ring);
+        }
+
+        .input:hover {
+            border-color: #cbd5e1;
+        }
+
+        select.input { appearance: none; cursor: pointer; }
+
+        .pw-toggle {
+            position: absolute;
+            top: 50%;
+            right: 0.5rem;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.4rem 0.6rem;
+            border-radius: 0.4rem;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .pw-toggle:hover {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            margin-top: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+        }
+
+        .btn:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1); }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .footer a:hover { color: var(--primary); text-decoration: underline; }
+
+        .err {
+            background: #fef2f2;
+            color: #b91c1c;
+            padding: 0.85rem 1rem;
+            border: 1px solid #fecaca;
+            border-radius: 0.75rem;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 960px) {
+            .auth-wrap { grid-template-columns: minmax(0, 1fr); }
+            .brand-panel { display: none; }
+            .logo { display: flex; }
+            .signup-card { padding: 2rem 1.5rem; border-radius: 1rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); }
+            .form-panel { padding: 1rem; }
+        }
+
+        /* ── Mobile hardening ──────────────────────────────────────────────
+           The signup page had a single 960px breakpoint and no phone-specific
+           rules, so on a 360–390px screen the 2-up field grid, the country
+           <select> and the time inputs overflowed horizontally. */
+        html, body { max-width: 100%; overflow-x: clip; }
+        .auth-wrap, .form-panel, .signup-card { max-width: 100%; min-width: 0; }
+        .signup-card input, .signup-card select, .signup-card textarea { max-width: 100%; }
+
+        @media (max-width: 600px) {
+            .form-panel { padding: 0.75rem; }
+            .signup-card { padding: 1.5rem 1.15rem; margin: 0; }
+            /* Collapse any 2-column field rows to a single column. */
+            .signup-card .row,
+            .signup-card .grid-2,
+            .signup-card .field-row { grid-template-columns: minmax(0, 1fr) !important; display: grid !important; }
+            /* 16px prevents iOS from zooming the viewport on focus — that zoom
+               is what left the page horizontally scrollable after tapping a
+               field and never scrolling back. */
+            .signup-card input,
+            .signup-card select,
+            .signup-card textarea { font-size: 16px !important; }
+            .title { font-size: 1.5rem; }
+            .subtitle { max-width: 100%; }
+            /* Full-width, thumb-sized primary actions. */
+            #submit-btn,
+            #wiz-next-btn,
+            #wiz-back-btn { width: 100%; min-height: 48px; }
+        }
+
+        /* Respect the iOS home indicator / Chrome bottom bar. */
+        @supports (padding: max(0px)) {
+            .form-panel { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+        }
+    </style>
+</head>
+
+<body>
+  <div class="auth-wrap">
+    <!-- ── Brand panel ─────────────────────────────── -->
+    <aside class="brand-panel">
+        <div class="brand-inner brand-logo">
+            <div class="logo-mark"><svg width="22" height="22" viewBox="0 -960 960 960" fill="white">
+<path d="M280-80v-366q-51-14-85.5-56T160-600v-280h80v280h40v-280h80v280h40v-280h80v280q0 56-34.5 98T360-446v366h-80Zm400 0v-320H560v-280q0-83 58.5-141.5T760-880v800h-80Z"/>
+</svg></div>
+            <span class="logo-text">DineWaves</span>
+        </div>
+        <div class="brand-inner">
+            <h2 class="brand-headline">Elevate your<br>dining experience.</h2>
+            <p class="brand-sub">Launch a premium, interactive digital menu that delights your guests and accelerates your growth.</p>
+            <ul class="brand-features">
+                <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Stunning interface design</li>
+                <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Real-time menu updates</li>
+                <li><span class="tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6L5 8.5L9.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Frictionless table ordering</li>
+            </ul>
+        </div>
+        <p class="brand-quote">"A masterpiece of digital hospitality."</p>
+    </aside>
+
+    <!-- ── Form panel ──────────────────────────────── -->
+    <main class="form-panel">
+    <div class="signup-card">
+        <div class="logo">
+            <div class="logo-mark"><svg width="18" height="18" viewBox="0 -960 960 960" fill="white">
+<path d="M280-80v-366q-51-14-85.5-56T160-600v-280h80v280h40v-280h80v280h40v-280h80v280q0 56-34.5 98T360-446v366h-80Zm400 0v-320H560v-280q0-83 58.5-141.5T760-880v800h-80Z"/>
+</svg></div>
+            <span class="logo-text">DineWaves</span>
+        </div>
+        <h1 class="title">Create your account</h1>
+        <p class="subtitle">Join DineWaves and start growing your restaurant.</p>
+
+        <div id="err" class="err"></div>
+
+        <!-- ── 2-step signup wizard ─────────────────────────────────
+             Step 1: About your restaurant · Step 2: Owner account
+             Only the active step is visible; a small progress row + back/next
+             buttons at the bottom manage flow. Prevents overwhelming the user
+             with one huge form. -->
+        <div id="wiz-progress" style="display:flex;align-items:center;gap:8px;margin:0 0 1.75rem;font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-muted);">
+            <span id="wiz-dot-1" style="width:22px;height:22px;border-radius:999px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;">1</span>
+            <span id="wiz-lbl-1" style="color:var(--text);">Restaurant</span>
+            <span style="flex:1;height:2px;background:var(--border);border-radius:2px;"></span>
+            <span id="wiz-dot-2" style="width:22px;height:22px;border-radius:999px;background:var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:11px;">2</span>
+            <span id="wiz-lbl-2">Account</span>
+        </div>
+
+        <form id="signup-form" novalidate>
+            <!-- Honeypot. Real users never see or fill this; bots fill every
+                 field they find. The server rejects any submission carrying a
+                 value. Kept out of the tab order and hidden from a11y tools. -->
+            <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+                <label>Company website<input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <!-- ── Step 1: Restaurant details ────────────────────────── -->
+            <section class="wiz-step" data-step="1">
+                <p style="font-size:0.72rem;font-weight:800;letter-spacing:0.12em;color:var(--text-muted);text-transform:uppercase;margin:0 0 0.75rem;">About your restaurant</p>
+                <div class="form-group">
+                    <label class="label">Restaurant Name *</label>
+                    <input type="text" id="restaurantName" class="input" placeholder="The Golden Fork" required>
+                </div>
+                <div class="form-group">
+                    <label class="label">Cuisine Type *</label>
+                    <select id="cuisineType" class="input" required style="cursor:pointer;">
+                        <option value="">Select a type…</option>
+                        <option>Cafe &amp; Coffee</option>
+                        <option>Fine Dining</option>
+                        <option>North Indian</option>
+                        <option>South Indian</option>
+                        <option>Chinese / Asian</option>
+                        <option>Italian / Pizza</option>
+                        <option>Sushi &amp; Japanese</option>
+                        <option>Mexican</option>
+                        <option>Steakhouse / BBQ</option>
+                        <option>Seafood</option>
+                        <option>Bar &amp; Grill</option>
+                        <option>Brunch</option>
+                        <option>Vegan / Vegetarian</option>
+                        <option>Street Food</option>
+                        <option>Bakery</option>
+                        <option>Other</option>
+                    </select>
+                    <p style="font-size:0.72rem;color:var(--text-muted);margin:6px 0 0;">We'll pre-build a starter menu for you based on this — you can edit everything later.</p>
+                </div>
+                <div class="form-group">
+                    <label class="label">Tagline / Motto</label>
+                    <input type="text" id="tagline" class="input" placeholder="e.g. Small-batch coffee, wholesome bites">
+                </div>
+                <div class="form-group">
+                    <label class="label">Address / Location</label>
+                    <input type="text" id="address" class="input" placeholder="e.g. Indiranagar, Bangalore">
+                </div>
+                <div class="form-group">
+                    <label class="label">Opening Hours</label>
+                    <div style="display: flex; gap: 12px; align-items: center;"><input type="time" id="hours_open" class="input" style="flex:1;"><span>to</span><input type="time" id="hours_close" class="input" style="flex:1;"></div>
+                </div>
+                <div class="form-group">
+                    <label class="label">Website (optional)</label>
+                    <input type="url" id="website" class="input" placeholder="https://www.yourrestaurant.com">
+                </div>
+
+                <button type="button" id="wiz-next-btn" class="btn" style="margin-top:0.75rem;">Continue &rarr;</button>
+            </section>
+
+            <!-- ── Step 2: Owner account ─────────────────────────────── -->
+            <section class="wiz-step" data-step="2" style="display:none;">
+                <p style="font-size:0.72rem;font-weight:800;letter-spacing:0.12em;color:var(--text-muted);text-transform:uppercase;margin:0 0 0.75rem;">Owner account</p>
+                <div class="form-group">
+                    <label class="label">Full Name *</label>
+                    <input type="text" id="name" class="input" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label class="label">Phone Number *</label>
+                    <input type="tel" id="phone" class="input" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="form-group">
+                    <label class="label">Email Address *</label>
+                    <input type="email" id="email" class="input" placeholder="you@example.com" required>
+                </div>
+            <div class="form-group">
+                <label class="label">Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="password" class="input" placeholder="••••••••" required minlength="8" autocomplete="new-password">
+                    <button type="button" class="pw-toggle" data-target="password" aria-label="Show password">Show</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="label">Confirm Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="confirm-password" class="input" placeholder="••••••••" required minlength="8">
+                    <button type="button" class="pw-toggle" data-target="confirm-password" aria-label="Show password">Show</button>
+                </div>
+                <span id="pw-match-hint" style="font-size:0.8rem;margin-top:4px;display:none;"></span>
+            </div>
+            <div class="form-group">
+                <label class="label">Country / Region</label>
+                <select id="country" class="input" required>
+                    <option value="INR">India (INR)</option>
+                    <option value="USD">United States (USD)</option>
+                    <option value="AED">United Arab Emirates (AED)</option>
+                    <option value="GBP">United Kingdom (GBP)</option>
+                    <option value="EUR">Europe (EUR)</option>
+                    <option value="SGD">Singapore (SGD)</option>
+                    <option value="USD">Rest of World (USD)</option>
+                </select>
+            </div>
+            <button type="submit" id="submit-btn" class="btn">Create Account →</button>
+            <button type="button" id="wiz-back-btn" style="display:block;width:100%;margin-top:0.75rem;background:none;border:none;color:var(--text-muted);font-size:0.9rem;font-weight:600;cursor:pointer;padding:0.5rem;">&larr; Back to restaurant details</button>
+            </section>
+        </form>
+
+        <div class="footer">
+            Already have an account? <a href="/portal">Sign In</a>
+        </div>
+    </div>
+    </main>
+  </div>
+
+    <script>
+        fetch("/api/auth/me", {credentials: "include"}).then(r => {
+            if(r.ok) { window.location.href = "/portal"; }
+        }).catch(e=>{});
+        // Password show/hide toggles
+        document.querySelectorAll('.pw-toggle').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.dataset.target);
+                if (!input) return;
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.textContent = show ? 'Hide' : 'Show';
+            });
+        });
+
+        // ── 2-step wizard controller ────────────────────────────────
+        // Step 1 requires restaurant name + cuisine type before you can advance.
+        // Step 2 is the owner account; submits the form.
+        function wizGoto(step) {
+            document.querySelectorAll('.wiz-step').forEach(el => {
+                el.style.display = (Number(el.dataset.step) === step) ? '' : 'none';
+            });
+            // Progress indicator
+            const d1 = document.getElementById('wiz-dot-1');
+            const d2 = document.getElementById('wiz-dot-2');
+            const l1 = document.getElementById('wiz-lbl-1');
+            const l2 = document.getElementById('wiz-lbl-2');
+            const brand = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#0f172a';
+            const border = getComputedStyle(document.documentElement).getPropertyValue('--border').trim() || '#e2e8f0';
+            const text = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#0f172a';
+            const muted = getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim() || '#64748b';
+            if (step >= 1) { d1.style.background = brand; d1.style.color = '#fff'; l1.style.color = text; }
+            if (step >= 2) { d2.style.background = brand; d2.style.color = '#fff'; l2.style.color = text; }
+            else           { d2.style.background = border; d2.style.color = muted; l2.style.color = muted; }
+            // Scroll to top of the card so the user isn't lost mid-page.
+            const card = document.querySelector('.signup-card');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        document.getElementById('wiz-next-btn').addEventListener('click', () => {
+            const errEl = document.getElementById('err');
+            const restaurantName = document.getElementById('restaurantName').value.trim();
+            const cuisineType    = document.getElementById('cuisineType').value;
+            if (!restaurantName) {
+                errEl.textContent = 'Please enter your restaurant name to continue.';
+                errEl.style.display = 'block';
+                return;
+            }
+            if (!cuisineType) {
+                errEl.textContent = 'Please pick a cuisine type — we use it to pre-build your starter menu.';
+                errEl.style.display = 'block';
+                return;
+            }
+            errEl.style.display = 'none';
+            wizGoto(2);
+        });
+        document.getElementById('wiz-back-btn').addEventListener('click', () => {
+            document.getElementById('err').style.display = 'none';
+            wizGoto(1);
+        });
+
+        // ── Canonical onboarding contract ───────────────────────────────
+        // Every CTA in the product links here with the same four params:
+        //   ?plan=<standard|pro|premium>
+        //   &period=<monthly|quarterly|halfyearly|annual>
+        //   &currency=<INR|USD|GBP|EUR|AED|SGD>
+        //   &intent=<trial|buy>
+        // The URL is the source of truth; localStorage is only a fallback for
+        // visitors who arrive without params (e.g. a bare /portal/signup link).
+        const VALID_PLANS = ['standard', 'pro', 'premium'];
+        const VALID_PERIODS = ['monthly', 'quarterly', 'halfyearly', 'annual'];
+        const VALID_CURRENCIES = ['INR', 'USD', 'GBP', 'EUR', 'AED', 'SGD'];
+
+        // localStorage throws in Safari private mode / in-app webviews. Every
+        // bare call below used to be able to abort this script and leave the
+        // signup form completely unwired.
+        function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const pick = (param, key, allowed, fallback) => {
+            let v = (urlParams.get(param) || lsGet(key) || '').toString().trim();
+            if (param === 'currency') v = v.toUpperCase(); else v = v.toLowerCase();
+            if (v === 'yearly') v = 'annual';
+            return allowed.includes(v) ? v : fallback;
+        };
+
+        const plan = pick('plan', 'selectedPlan', VALID_PLANS, 'pro');
+        const period = pick('period', 'selectedBillingPeriod', VALID_PERIODS, 'annual');
+        const curr = pick('currency', 'selectedCurrency', VALID_CURRENCIES, 'INR');
+        const intent = 'buy';
+
+        lsSet('signupIntent', intent);
+
+        // Reflect the chosen intent in the heading + button copy so the user
+        // knows whether they're starting a trial or buying directly.
+        const titleEl = document.querySelector('.title');
+        const subtitleEl = document.querySelector('.subtitle');
+        const submitBtnEl = document.getElementById('submit-btn');
+        if (titleEl) titleEl.textContent = 'Create your account';
+            if (subtitleEl) subtitleEl.textContent = 'Set up your account, then complete payment to activate instantly.';
+            if (submitBtnEl) submitBtnEl.textContent = 'Continue to Payment →';
+
+        lsSet('selectedPlan', plan);
+        lsSet('selectedBillingPeriod', period);
+        lsSet('selectedCurrency', curr);
+        const countrySelect = document.getElementById('country');
+        if (countrySelect && [...countrySelect.options].some(o => o.value === curr)) {
+            countrySelect.value = curr;
+        }
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById('err');
+            const btn = document.getElementById('submit-btn');
+
+            const val = (id) => {
+                const el = document.getElementById(id);
+                return el ? el.value.trim() : '';
+            };
+
+            const restaurantName = val('restaurantName');
+            const cuisineType    = val('cuisineType');
+            const tagline        = val('tagline');
+            const address        = val('address');
+            const hOpen          = val('hours_open');
+            const hClose         = val('hours_close');
+            const hours          = (hOpen && hClose) ? `${hOpen} to ${hClose}` : '';
+            const website        = val('website');
+            const name           = val('name');
+            const phone          = val('phone');
+            const email          = val('email');
+            const password       = document.getElementById('password').value;
+            const confirmPassword= document.getElementById('confirm-password').value;
+            const currency       = val('country') || curr;
+            const honeypot       = val('company_website'); // bot trap, see markup
+
+            // `intent` was resolved once at page load from the URL (with a
+            // localStorage fallback). Re-reading localStorage here meant a
+            // private-mode visitor always fell back to 'trial' even when they
+            // had clicked "Buy now".
+            const intentNow = intent;
+            const defaultBtnLabel = 'Continue to Payment →';
+
+            const fail = (msg) => {
+                errEl.textContent = msg;
+                errEl.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = defaultBtnLabel;
+                errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+
+            // ── Client-side validation mirrors utils/onboardingService.js ──
+            // Keep these rules in sync with the server so a field can never be
+            // accepted here and rejected there (or vice versa).
+            if (!restaurantName) return fail('Please enter your restaurant name.');
+            if (!cuisineType)    return fail('Please pick a cuisine type — we use it to pre-build your starter menu.');
+            if (!name)           return fail('Please enter your full name.');
+            if (!phone)          return fail('Please enter a phone number.');
+            if (!/^\+?[0-9]{7,15}$/.test(phone.replace(/[\s\-()]/g, ''))) {
+                return fail('Please enter a valid phone number (7–15 digits).');
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                return fail('Please enter a valid email address.');
+            }
+            // 8 chars — matches MIN_PASSWORD_LENGTH on the server. The form
+            // previously enforced nothing, so users hit a server-side rejection
+            // only AFTER filling in the entire two-step wizard.
+            if (password.length < 8) return fail('Password must be at least 8 characters.');
+            if (password !== confirmPassword) return fail('Passwords do not match. Please try again.');
+
+            lsSet('selectedCurrency', currency);
+
+            errEl.style.display = 'none';
+            // Guard against double-submit — a double-tap on a slow connection
+            // fired register twice and the second call returned
+            // "Email already in use" for an account that had just been created.
+            if (btn.disabled) return;
+            btn.disabled = true;
+            btn.textContent = 'Creating account…';
+
+            try {
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        password,
+                        restaurantName,
+                        phone,
+                        currency,
+                        plan,          // normalized at page load
+                        period,        // normalized at page load
+                        intent: intentNow,
+                        cuisineType,
+                        tagline,
+                        address,
+                        hours,
+                        website,
+                        honeypot
+                    })
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                // Account created returns 200 + needsTrialStart. A legacy
+                // deployment may still answer 403 SUBSCRIPTION_INACTIVE; both
+                // mean "the account exists", so continue to the portal, which
+                // shows the correct activation screen for the chosen intent.
+                const accountCreated =
+                    (res.ok && (data.needsTrialStart || data.user)) ||
+                    (res.status === 403 && data.code === 'SUBSCRIPTION_INACTIVE');
+
+                if (accountCreated) {
+                    try {
+                        if (typeof gtag === 'function') {
+                            gtag('event', 'sign_up', {
+                                method: 'restaurant_signup',
+                                selected_plan: plan,
+                                billing_period: period,
+                                checkout_intent: intentNow,
+                                currency
+                            });
+                        }
+                    } catch (_) { /* analytics must never block the funnel */ }
+                    window.location.href = '/portal';
+                    return;
+                }
+
+                throw new Error(data.error || 'Signup failed. Please try again.');
+            } catch (err) {
+                // A network failure has no `.message` worth showing the user.
+                const msg = (err && err.message && err.message !== 'Failed to fetch')
+                    ? err.message
+                    : 'We could not reach the server. Please check your connection and try again.';
+                fail(msg);
+            }
+        });
+    </script>
+    
+</body>
+
+</html>

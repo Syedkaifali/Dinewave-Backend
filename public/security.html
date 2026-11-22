@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Security &amp; Data Protection — DineWaves</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DineWaves" />
+    <meta property="og:title" content="Security &amp; Data Protection — DineWaves" />
+    <meta property="og:description" content="How DineWaves protects your restaurant and guest data. GDPR-aligned. India DPDP 2023 aligned. Payments through PCI-DSS-certified partners." />
+    <meta property="og:url" content="https://www.dinewaves.com/security" />
+    <meta property="og:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Security &amp; Data Protection — DineWaves" />
+    <meta name="twitter:description" content="How DineWaves protects your restaurant and guest data. GDPR-aligned. India DPDP 2023 aligned. Payments through PCI-DSS-certified partners." />
+    <meta name="twitter:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="description" content="How DineWaves protects your restaurant and guest data — infrastructure, encryption, access control, backups, PCI-DSS partners, GDPR, and India DPDP 2023." />
+    <link rel="canonical" href="https://www.dinewaves.com/security" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="/css/tailwind.min.css?v=1785119059028"/>
+    <link rel="stylesheet" href="/css/polish.css?v=1785119059028" />
+
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .doc h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; margin-top: 3rem; margin-bottom: 1rem; color: #851c00; }
+        .doc h3 { font-weight: 700; font-size: 1.05rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #1a1c1c; }
+        .doc p { margin-bottom: 1rem; line-height: 1.75; color: #4a3a34; }
+        .doc ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.25rem; color: #4a3a34; }
+        .doc li { margin-bottom: 0.35rem; line-height: 1.65; }
+        .doc strong { color: #1a1c1c; font-weight: 700; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+    <!-- Minimal top bar -->
+    <header class="fixed top-4 inset-x-4 max-w-container-max mx-auto z-50 bg-white/85 backdrop-blur-xl border border-slate-200/60 rounded-2xl shadow-[0_8px_30px_rgba(0,0,0,0.03)]">
+        <div class="flex justify-between items-center w-full px-6 h-16">
+            <a href="/" class="flex items-center gap-2.5">
+                <div class="w-9 h-9 bg-primary/10 rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary text-2xl">restaurant_menu</span>
+                </div>
+                <span class="text-lg font-black tracking-tight text-slate-900" style="font-family:'Playfair Display',serif">DineWaves</span>
+            </a>
+            <a href="https://wa.me/917440700785?text=Hi%20DineWaves%2C%20I%20have%20a%20security%20question."
+               target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 bg-primary text-white text-xs uppercase tracking-widest font-bold px-5 py-2.5 rounded-xl hover:bg-slate-900 transition-all">
+                <span class="material-symbols-outlined text-[18px]">shield</span>
+                Ask a security question
+            </a>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop">
+        <div class="max-w-3xl mx-auto">
+            <!-- Header -->
+            <div class="mb-12">
+                <span class="text-primary text-[10px] font-black uppercase tracking-widest">Security &amp; data protection</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mt-3 mb-4" style="font-family:'Playfair Display',serif">Straight talk about how your data is handled.</h1>
+                <p class="text-slate-600 text-lg leading-relaxed">
+                    We&rsquo;re not going to hand-wave with "military-grade encryption" or "SOC 2 Type II" if we don&rsquo;t have it. Here is exactly what protects your restaurant and your guests today, and what we&rsquo;re working toward.
+                </p>
+            </div>
+
+            <!-- Quick trust bar -->
+            <div class="grid sm:grid-cols-3 gap-3 mb-16">
+                <div class="bg-white border border-outline-variant/20 rounded-2xl p-5">
+                    <span class="material-symbols-outlined text-primary mb-2">lock</span>
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">In transit</div>
+                    <div class="font-bold text-on-surface mt-1">HTTPS · TLS 1.2+</div>
+                </div>
+                <div class="bg-white border border-outline-variant/20 rounded-2xl p-5">
+                    <span class="material-symbols-outlined text-primary mb-2">shield</span>
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Payments</div>
+                    <div class="font-bold text-on-surface mt-1">PCI-DSS partners</div>
+                </div>
+                <div class="bg-white border border-outline-variant/20 rounded-2xl p-5">
+                    <span class="material-symbols-outlined text-primary mb-2">public</span>
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Data residency</div>
+                    <div class="font-bold text-on-surface mt-1">India + EU regions</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-outline-variant/20 p-8 md:p-10 doc">
+                <h2>1. Infrastructure</h2>
+                <p>
+                    DineWaves runs on <strong>Google Cloud Firebase &amp; Firestore</strong>. Data is stored in Google&rsquo;s multi-region datacenters (defaulting to Mumbai / <code>asia-south1</code> for restaurants that request India data residency, and EU regions for European customers). Google Cloud maintains ISO 27001, ISO 27017, ISO 27018, SOC 1/2/3, and PCI-DSS certifications, which we inherit at the infrastructure layer.
+                </p>
+
+                <h2>2. Encryption</h2>
+                <ul>
+                    <li><strong>In transit:</strong> HTTPS everywhere (TLS 1.2 minimum, HSTS enforced). No plaintext HTTP is served, even on marketing pages.</li>
+                    <li><strong>At rest:</strong> All Firestore data is AES-256 encrypted at rest by default. Media assets in Cloud Storage are encrypted with Google-managed keys.</li>
+                    <li><strong>Passwords:</strong> Restaurant admin passwords are hashed with <strong>bcrypt</strong> (cost factor 12). We do not store, log, or transmit plaintext passwords at any point.</li>
+                </ul>
+
+                <h2>3. Payments</h2>
+                <p>
+                    Card and UPI details <strong>never touch DineWaves servers</strong>. When guest payments are enabled, the transaction is handled entirely by our processor partners:
+                </p>
+                <ul>
+                    <li><strong>India:</strong> Razorpay (PCI-DSS Level 1 certified).</li>
+                    <li><strong>International:</strong> Stripe (PCI-DSS Level 1 certified).</li>
+                </ul>
+                <p>
+                    DineWaves receives only a transaction reference and status. Payouts settle directly from the processor to your restaurant&rsquo;s bank on the processor&rsquo;s standard cycle. We do not act as a payment aggregator and never hold your funds.
+                </p>
+
+                <h2>4. Access control</h2>
+                <ul>
+                    <li>Role-based access (Owner, Manager, Kitchen, Staff) inside each restaurant workspace.</li>
+                    <li>Session cookies are <code>HttpOnly</code>, <code>SameSite</code>-guarded, and marked <code>Secure</code> in production. Sessions expire after 7 days of inactivity.</li>
+                    <li>Server-side rate limiting on authentication endpoints (20 attempts / 15 min) and write endpoints (120 requests / min).</li>
+                    <li>Content Security Policy is enforced at the HTTP layer; the site is not vulnerable to arbitrary third-party script injection.</li>
+                </ul>
+
+                <h2>5. Backups &amp; disaster recovery</h2>
+                <p>
+                    Firestore data is continuously replicated across multiple availability zones within the chosen region. We take <strong>daily point-in-time backups</strong>. Recovery is measured in minutes, not hours. In the unlikely event of a regional outage, we can restore into an alternate region within the same jurisdiction.
+                </p>
+
+                <h2>6. India DPDP 2023 alignment</h2>
+                <p>
+                    We treat restaurant owners as our <em>Data Principals</em> and process guest data as <em>Data Fiduciaries</em> on behalf of the restaurant. In practice:
+                </p>
+                <ul>
+                    <li>We collect only the minimum guest data needed for the ordering flow (name and phone number if the guest chooses to share them; nothing more).</li>
+                    <li>Guests can request deletion by asking the restaurant, or by writing to us on WhatsApp; we honour requests within 30 days.</li>
+                    <li>We do not sell guest data to third parties. Ever.</li>
+                    <li>Restaurants can export or delete their entire workspace at any time from the owner portal.</li>
+                </ul>
+
+                <h2>7. GDPR alignment (for EU customers)</h2>
+                <p>
+                    We honour Data Subject Access Requests (DSAR), Right to Erasure, and Data Portability under Articles 15, 17, and 20 of GDPR. EU customer data can be pinned to EU regions on request. Our sub-processors (Google Cloud, Razorpay/Stripe) are GDPR-compliant and appear in our processor register (send a request on WhatsApp for the current list).
+                </p>
+
+                <h2>8. What we do not have — yet</h2>
+                <p>
+                    In the spirit of not over-promising:
+                </p>
+                <ul>
+                    <li>We are <strong>not</strong> SOC 2 Type II certified. We plan to pursue it once the customer base warrants the audit cost.</li>
+                    <li>We do <strong>not</strong> currently run a formal public bug-bounty programme, but we honour responsible disclosure via WhatsApp or <a class="text-primary underline" href="mailto:security@dinewaves.com">security@dinewaves.com</a> and will credit reporters publicly on request.</li>
+                    <li>We do <strong>not</strong> support SSO/SAML for restaurant portals yet.</li>
+                </ul>
+
+                <h2>9. Report a vulnerability</h2>
+                <p>
+                    If you find a security issue, please tell us privately first. WhatsApp <strong><a class="text-primary underline" href="https://wa.me/917440700785">+91 74407 00785</a></strong> or email <strong><a class="text-primary underline" href="mailto:security@dinewaves.com">security@dinewaves.com</a></strong>. We&rsquo;ll acknowledge within 24 hours and keep you updated on the fix timeline. We commit to public credit and, once we start our bounty programme, retroactive rewards for prior responsible disclosures.
+                </p>
+
+                <h2>10. Sub-processor list</h2>
+                <ul>
+                    <li>Google Cloud (Firebase, Firestore, Cloud Storage) — hosting, database, media storage</li>
+                    <li>Razorpay — Indian payments (guest checkout + DineWaves&rsquo; own SaaS billing)</li>
+                    <li>Stripe — international payments (guest checkout, when enabled)</li>
+                    <li>Google Analytics — anonymised website traffic (opt-in via cookie banner)</li>
+                    <li>Nodemailer / SMTP — transactional email (subscription receipts, password resets)</li>
+                </ul>
+                <p class="text-sm text-slate-500 italic mt-6">Last updated: <span id="updatedOn">this month</span>. We&rsquo;ll bump this date whenever a sub-processor changes.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gradient-to-b from-white to-slate-50 border-t border-slate-200/60">
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-16 md:py-20">
+            <div class="grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-12">
+
+                <!-- Brand cell (wide) -->
+                <div class="col-span-2 md:col-span-4">
+                    <div class="flex items-center gap-2.5 mb-5">
+                        <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary text-2xl">restaurant_menu</span>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-slate-900 tracking-tight">DineWaves</span>
+                    </div>
+                    <p class="text-sm text-slate-500 leading-relaxed mb-6 max-w-xs">
+                        Digital QR menus that let your team move faster and your guests order easier. Made for modern hospitality.
+                    </p>
+
+                    <!-- Real brand SVG social icons -->
+                    <div class="flex gap-2.5">
+                        <a aria-label="Instagram" href="https://www.instagram.com/dinewaves_/" target="_blank" rel="noopener"
+                           class="dw-social" style="--dw-social-hover:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                        <a aria-label="WhatsApp" href="https://wa.me/917440700785" target="_blank" rel="noopener"
+                           class="dw-social" style="--dw-social-hover:#25D366;">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                        <a aria-label="LinkedIn" href="https://www.linkedin.com/company/dinewaves/" target="_blank" rel="noopener"
+                           class="dw-social" style="--dw-social-hover:#0A66C2;">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a aria-label="Email" href="mailto:dinewaves@gmail.com"
+                           class="dw-social" style="--dw-social-hover:#a62900;">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product -->
+                <div class="col-span-1 md:col-span-2">
+                    <h5 class="text-[10px] font-black uppercase tracking-[0.15em] text-slate-900 mb-5">Product</h5>
+                    <ul class="space-y-3.5 text-sm">
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/pricing">Pricing</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/portal/signup">Sign Up</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/menu/the-golden-fork" target="_blank">Sample Menu</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/features">Features</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div class="col-span-1 md:col-span-2">
+                    <h5 class="text-[10px] font-black uppercase tracking-[0.15em] text-slate-900 mb-5">Company</h5>
+                    <ul class="space-y-3.5 text-sm">
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/about">About</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/contact">Contact</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/faq">FAQ</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/blog/">Blog</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/partners">Partners</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cities -->
+                <div class="col-span-1 md:col-span-2">
+                    <h5 class="text-[10px] font-black uppercase tracking-[0.15em] text-slate-900 mb-5">Cities</h5>
+                    <ul class="space-y-3.5 text-sm">
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/mumbai">Mumbai</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/delhi">Delhi</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/bangalore">Bangalore</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/hyderabad">Hyderabad</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/pune">Pune</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/chennai">Chennai</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal + status -->
+                <div class="col-span-1 md:col-span-2">
+                    <h5 class="text-[10px] font-black uppercase tracking-[0.15em] text-slate-900 mb-5">Legal</h5>
+                    <ul class="space-y-3.5 text-sm">
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/privacy">Privacy</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/terms">Terms</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/refund-cancellation">Refund</a></li>
+                        <li><a class="text-slate-500 hover:text-primary transition-colors" href="/security">Security</a></li>
+                        <li>
+                            <a class="text-slate-500 hover:text-primary transition-colors inline-flex items-center gap-1.5" href="/status">
+                                <span class="relative flex h-1.5 w-1.5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                                </span>
+                                All systems operational
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="border-t border-slate-200/60">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-6 flex flex-col md:flex-row items-center justify-between gap-3">
+                <p class="text-xs text-slate-400">© 2026 DineWaves. Every restaurant, every table, one clear menu.</p>
+                <div class="flex items-center gap-4 text-xs text-slate-400">
+                    <a href="mailto:dinewaves@gmail.com" class="hover:text-primary transition-colors">dinewaves@gmail.com</a>
+                    <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                    <a href="https://wa.me/917440700785" target="_blank" rel="noopener" class="hover:text-primary transition-colors">+91 74407 00785</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        (function () {
+            var el = document.getElementById('updatedOn');
+            if (!el) return;
+            el.textContent = new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+        })();
+    </script>
+    <script src="/js/dw-whatsapp.js?v=1785119059028" defer></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+﻿"Issue","Type","Pages affected"
+"Meta Description tag missing ","Error","8"
+"Blocked by robots.txt ","Error","1"
+"Title too long ","Warning","5"
+"Alt attribute for images is missing ","Warning","1"
+"H1 tag missing ","Notice","2"

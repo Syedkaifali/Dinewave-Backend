@@ -1,0 +1,5 @@
+{
+  "release": "release-2026-05-14-api-gate",
+  "description": "requireSubscription on /api/restaurants and /api/team; session subscription gate reset after payment",
+  "verifyUrl": "https://dinewaves-b0471.web.app/deploy-version.json"
+}

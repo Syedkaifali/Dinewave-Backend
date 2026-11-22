@@ -1,0 +1,32 @@
+User-agent: *
+Disallow: /portal/
+Allow: /portal/signup.html
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /menu-preview.html
+Allow: /
+
+# Allow AI / LLM crawlers to ingest public marketing + blog (helps AI-search visibility),
+# but keep them out of the owner UI and APIs.
+User-agent: GPTBot
+Disallow: /portal/
+Disallow: /api/
+Disallow: /dashboard
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /portal/
+Disallow: /api/
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /portal/
+Disallow: /api/
+Allow: /
+
+User-agent: Google-Extended
+Disallow: /portal/
+Disallow: /api/
+Allow: /
+
+Sitemap: https://www.dinewaves.com/sitemap.xml

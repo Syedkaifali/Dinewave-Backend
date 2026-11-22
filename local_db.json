@@ -1,0 +1,3001 @@
+{
+  "users": {
+    "0f79dac6-ed7e-4554-83a3-54861f87bd57": {
+      "name": "Admin User",
+      "email": "admin@dinewaves.com",
+      "password_hash": "$2b$10$VRgSPVegWdZA6ahG39tIheML.EKhZWY22WYwqlNFxUvYnEEDORmIu",
+      "role": "super_admin",
+      "active": 1,
+      "created_at": "2026-07-16T23:23:48.489Z",
+      "last_login": "2026-07-28T00:33:08.589Z"
+    },
+    "e8e8ca83-cca5-4419-bf26-1f7d8dce378a": {
+      "name": "Rahul Sharma",
+      "email": "demo@restaurant.com",
+      "password_hash": "$2b$10$kDqZzhz/UHI9Yq7sRhr5G.7XSvTENPGTNSpu0Hs9SV.faywwyueZW",
+      "role": "owner",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "active": 1,
+      "subscription_status": "active",
+      "plan": "pro",
+      "subscription_end_date": "2030-12-31T23:59:59.000Z",
+      "created_at": "2026-07-16T23:23:48.583Z",
+      "last_login": "2026-07-30T02:32:01.254Z"
+    },
+    "955cd2dd-4b7f-4ffc-b6bd-98769f0d53f9": {
+      "name": "skaif",
+      "email": "skaif@gmail.com",
+      "password_hash": "$2b$10$2w2BnWvLQ4IRhVIlfB/T0eRANa1rwIC9u01nwssPsdmegaSXTLp1W",
+      "role": "manager",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "active": 1,
+      "created_at": "2026-07-27T04:07:06.392Z"
+    }
+  },
+  "restaurants": {
+    "df485814-6c2c-4a9c-b1c0-8a68713458f0": {
+      "name": "The Golden Fork",
+      "slug": "the-golden-fork",
+      "owner_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "type": "",
+      "tagline": "Delightful family dining experience",
+      "address": "Sector 17, Chandigarh",
+      "phone": "+91 98765 43210",
+      "hours": "08:00 AM - 10:00 PM",
+      "website": "www.goldenfork.com",
+      "currency": "€",
+      "brand_color": "#1A2240",
+      "theme": "gallery-grid",
+      "active": 1,
+      "created_at": "2026-07-16T23:23:48.583Z",
+      "is_table_ordering_enabled": true,
+      "table_count": 9,
+      "payment_enabled": false,
+      "gateway": "razorpay",
+      "razorpay_account_id": "",
+      "razorpay_vpa": "",
+      "qr_color": "#000000",
+      "qr_style": "modern",
+      "menu_type": "digital",
+      "menu_pdf_url": "",
+      "menu_images": [],
+      "is_table_qr_enabled": false
+    }
+  },
+  "categories": {
+    "7551d051-9a44-42be-b981-2ce26f1d36cb": {
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Espresso & Brews",
+      "description": "Premium single-origin beans roasted to perfection",
+      "sort_order": 0,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "61b4f4c7-a415-4d79-ad80-2dd2b854afbc": {
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Shakes & Coolers",
+      "description": "Refreshing beverages for any time of day",
+      "sort_order": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "d8314b97-a485-4218-8841-35cbb0eb1d7f": {
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "All-Day Breakfast",
+      "description": "Delicious starts to your morning or afternoon",
+      "sort_order": 2,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "22b72b8d-77e0-4035-a170-e2128456d589": {
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Gourmet Sandwiches",
+      "description": "Served warm with a side of sea salt crisps",
+      "sort_order": 3,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "6fad5f92-211e-4fa5-a185-f3712f446978": {
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Pastries & Bakery",
+      "description": "Freshly baked in-house every morning",
+      "sort_order": 4,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    }
+  },
+  "items": {
+    "04288371-86fc-4a94-a0ad-4af31552d559": {
+      "category_id": "7551d051-9a44-42be-b981-2ce26f1d36cb",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Classic Cappuccino",
+      "description": "Double shot espresso with equal parts steamed milk and milk foam",
+      "price": 140,
+      "badge": "Popular",
+      "image_url": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 0,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "5432491b-be91-4392-b0a6-4b4edf73642b": {
+      "category_id": "7551d051-9a44-42be-b981-2ce26f1d36cb",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Artisanal Cafe Latte",
+      "description": "Espresso topped with smooth, silky micro-foamed milk",
+      "price": 150,
+      "badge": "",
+      "image_url": "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 1,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "d6cfdef1-7f67-40cb-bf52-1245c692b19a": {
+      "category_id": "7551d051-9a44-42be-b981-2ce26f1d36cb",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Iced Hazelnut Latte",
+      "description": "Chilled latte flavored with premium roasted hazelnut syrup",
+      "price": 180,
+      "badge": "Best Seller",
+      "image_url": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 2,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "3ae27a2e-0b74-4668-af27-8b362be79c1d": {
+      "category_id": "7551d051-9a44-42be-b981-2ce26f1d36cb",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Nitro Cold Brew",
+      "description": "Slow-steeped cold brew nitrogen-infused for a creamy draft texture",
+      "price": 160,
+      "badge": "New ✨",
+      "image_url": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 3,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "701d5dfe-bfd1-4145-9174-d8e5cda91b26": {
+      "category_id": "61b4f4c7-a415-4d79-ad80-2dd2b854afbc",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Belgian Chocolate Shake",
+      "description": "Rich Belgian dark chocolate blended with thick cream and ice cream",
+      "price": 190,
+      "badge": "Indulgent",
+      "image_url": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 0,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "8847bce5-4f78-41ce-bc19-a3cdb9109873": {
+      "category_id": "61b4f4c7-a415-4d79-ad80-2dd2b854afbc",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Mint Lime Mojito",
+      "description": "Fresh mint leaves, lime chunks, muddled and topped with soda",
+      "price": 150,
+      "badge": "Refreshing",
+      "image_url": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 1,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "c9cf1bcc-272a-4320-b7c4-b8cef14ae7f9": {
+      "category_id": "61b4f4c7-a415-4d79-ad80-2dd2b854afbc",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Chilled Cold Coffee with Ice Cream",
+      "description": "Creamy blended cold coffee crowned with a vanilla scoop",
+      "price": 170,
+      "badge": "Classic",
+      "image_url": "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 2,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "93fb431d-8e1c-4e1e-9c60-311930ab1f95": {
+      "category_id": "d8314b97-a485-4218-8841-35cbb0eb1d7f",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Buttermilk Pancakes",
+      "description": "Fluffy pancakes served with fresh berries, butter, and warm maple syrup",
+      "price": 180,
+      "badge": "",
+      "image_url": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 0,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "48b08d8f-428c-4d7b-b281-4b7b2739966c": {
+      "category_id": "d8314b97-a485-4218-8841-35cbb0eb1d7f",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Mushroom & Cheese Omelette",
+      "description": "Three-egg fluffy omelette stuffed with sautéed wild mushrooms and cheddar",
+      "price": 160,
+      "badge": "New ✨",
+      "image_url": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 1,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "6e19e221-f2b6-498b-b10b-4e8d0606e788": {
+      "category_id": "22b72b8d-77e0-4035-a170-e2128456d589",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Grilled Pesto Caprese",
+      "description": "Sourdough with fresh basil pesto, tomato slices, and melted mozzarella",
+      "price": 220,
+      "badge": "Vegetarian 🌿",
+      "image_url": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 0,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "57052dd3-6eb3-4932-abb4-08f141fda985": {
+      "category_id": "22b72b8d-77e0-4035-a170-e2128456d589",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Classic Chicken Club Triple Stack",
+      "description": "Toasted bread with grilled chicken, crisp bacon, lettuce, tomato, and mayo",
+      "price": 250,
+      "badge": "Popular",
+      "image_url": "https://images.unsplash.com/photo-1567234669003-dce7a7a88821?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 1,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.369Z"
+    },
+    "105b0e91-b6cf-40cf-bc1c-229b0463fcc0": {
+      "category_id": "6fad5f92-211e-4fa5-a185-f3712f446978",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Butter Croissant",
+      "description": "Classic flaky, laminated french pastry",
+      "price": 110,
+      "badge": "",
+      "image_url": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 0,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.371Z"
+    },
+    "358ab0fe-0c03-4382-9b19-66719b12ca5d": {
+      "category_id": "6fad5f92-211e-4fa5-a185-f3712f446978",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "name": "Blueberry Crumble Muffin",
+      "description": "Moist muffin bursting with fresh blueberries and topped with sugar streusel",
+      "price": 120,
+      "badge": "",
+      "image_url": "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?auto=format&fit=crop&w=400&q=80",
+      "sort_order": 1,
+      "active": 1,
+      "created_at": "2026-07-27T23:51:41.371Z"
+    }
+  },
+  "activity_log": {
+    "9f1ddb35-c0b0-4c5b-ab75-68c80891df48": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784332394,
+        "nanoseconds": 917000000
+      }
+    },
+    "03b05ad1-adbd-4f2d-9e3f-a914c335c556": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784332419,
+        "nanoseconds": 469000000
+      }
+    },
+    "e5f53658-5f44-4e3c-ac7b-313daea8b059": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784332427,
+        "nanoseconds": 477000000
+      }
+    },
+    "537938fe-531a-4875-84e9-758ca2e952c2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784332445,
+        "nanoseconds": 941000000
+      }
+    },
+    "df7efa79-66d7-4e6e-8288-5e6a2efaef22": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784333277,
+        "nanoseconds": 886000000
+      }
+    },
+    "c34e0b96-04b5-40e9-acb4-86ce33d0456f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784333289,
+        "nanoseconds": 810000000
+      }
+    },
+    "1e832979-a1f4-4974-8c06-0dc36a50c7dc": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784333301,
+        "nanoseconds": 898000000
+      }
+    },
+    "881a1b96-4d40-4858-9d8f-8806b135454b": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784333319,
+        "nanoseconds": 894000000
+      }
+    },
+    "94f2bee7-df3b-45b2-8068-8892e7ce1ff8": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784333330,
+        "nanoseconds": 803000000
+      }
+    },
+    "78365216-484f-4449-8b66-494d0a217223": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784333339,
+        "nanoseconds": 517000000
+      }
+    },
+    "c7579ab7-03dd-4260-a374-349ff299aff6": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784412872,
+        "nanoseconds": 255000000
+      }
+    },
+    "12743049-7a5e-46c7-885d-97a6bbe3ae18": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784412888,
+        "nanoseconds": 379000000
+      }
+    },
+    "ccf7a3fa-8dc9-4d0d-95c5-73c630e938cb": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784412898,
+        "nanoseconds": 903000000
+      }
+    },
+    "01ed36ef-3921-4a83-81f5-9ae7b7021191": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784412911,
+        "nanoseconds": 219000000
+      }
+    },
+    "597ec718-2d8b-4935-8ac9-67814353352b": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784412917,
+        "nanoseconds": 963000000
+      }
+    },
+    "aa211372-5e08-4c9e-8470-ccaf827260a6": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784412921,
+        "nanoseconds": 590000000
+      }
+    },
+    "3d5d40b7-72a3-472d-98f4-9b18f2fd0048": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421560,
+        "nanoseconds": 575000000
+      }
+    },
+    "25d8894e-e702-422e-8bb2-a524fb3fd872": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421570,
+        "nanoseconds": 885000000
+      }
+    },
+    "8f4f7365-9793-4c10-8219-5b39e024adcc": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421586,
+        "nanoseconds": 790000000
+      }
+    },
+    "aa4e981c-a871-4d00-bcfe-b97a8e4e0750": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421594,
+        "nanoseconds": 123000000
+      }
+    },
+    "4e6ff0e5-047f-49be-96ea-55026998065f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421604,
+        "nanoseconds": 11000000
+      }
+    },
+    "4149daef-4654-4b8b-9c54-f58f8761913c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421656,
+        "nanoseconds": 815000000
+      }
+    },
+    "f52df7f3-90c7-4f55-a83b-768e9a57340f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421664,
+        "nanoseconds": 419000000
+      }
+    },
+    "e65f21a8-4829-498b-8f5f-1d74e708644b": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421673,
+        "nanoseconds": 912000000
+      }
+    },
+    "a4e57c5b-ebd5-42f4-b386-9136788eee30": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421687,
+        "nanoseconds": 982000000
+      }
+    },
+    "40f953ad-928d-4577-a9bb-124cbb93e3e2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421695,
+        "nanoseconds": 350000000
+      }
+    },
+    "55c3e6d8-003e-4839-95c3-49e630fca735": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421702,
+        "nanoseconds": 992000000
+      }
+    },
+    "6d1602ee-65b9-4daf-84b0-ab6dba83c3d2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784421727,
+        "nanoseconds": 277000000
+      }
+    },
+    "aa951c19-fed1-4bde-a39f-41818956945b": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423500,
+        "nanoseconds": 500000000
+      }
+    },
+    "630eeb5d-1909-471a-8172-cc4bc22d794c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423533,
+        "nanoseconds": 987000000
+      }
+    },
+    "3c6645c8-a5df-4e3b-9a9a-0e1b92297742": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423542,
+        "nanoseconds": 887000000
+      }
+    },
+    "15cc0106-728e-404e-8bf7-8b4ff639fe0c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423550,
+        "nanoseconds": 994000000
+      }
+    },
+    "239e288d-9ab1-4b3c-b620-3348c2a1263d": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423560,
+        "nanoseconds": 277000000
+      }
+    },
+    "d906a730-f8c1-4933-9657-e2baba9ea25c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423584,
+        "nanoseconds": 437000000
+      }
+    },
+    "892a736d-4b50-4a0e-8175-36dc8e4e92ff": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423603,
+        "nanoseconds": 408000000
+      }
+    },
+    "56972e88-f2c5-4db4-affc-9ba88fa76340": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423626,
+        "nanoseconds": 159000000
+      }
+    },
+    "104c4f01-a191-412a-99b1-31e4a727a598": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423640,
+        "nanoseconds": 273000000
+      }
+    },
+    "260dab8c-e04e-483b-a06c-762cc7af8be0": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423647,
+        "nanoseconds": 987000000
+      }
+    },
+    "6191a608-49e7-4616-a75a-c840276f5ab2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423662,
+        "nanoseconds": 934000000
+      }
+    },
+    "50cb1786-5716-4c7f-8fee-68a9200f254c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423736,
+        "nanoseconds": 657000000
+      }
+    },
+    "15661dd3-05c1-4b11-ad8c-ecdefb1d486e": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423747,
+        "nanoseconds": 304000000
+      }
+    },
+    "743f2d5c-a27f-433b-9ba0-95acb8be5e3c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423988,
+        "nanoseconds": 330000000
+      }
+    },
+    "f3d4aa96-e6e0-4ba6-ae28-04c06ca1f597": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784423994,
+        "nanoseconds": 149000000
+      }
+    },
+    "535a3527-2667-4130-8ab6-53d9933dfd66": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784424678,
+        "nanoseconds": 799000000
+      }
+    },
+    "8c34a344-ecd6-45e9-bcb5-e0575f52f08b": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784424691,
+        "nanoseconds": 496000000
+      }
+    },
+    "d6a33790-9bd5-48d6-b078-e7f3530a6687": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784424727,
+        "nanoseconds": 735000000
+      }
+    },
+    "30734567-2e3e-47cc-8620-a2dae83681e7": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784424752,
+        "nanoseconds": 292000000
+      }
+    },
+    "ff673236-7bb0-461c-8f36-7e80b1cf5c2d": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784424781,
+        "nanoseconds": 135000000
+      }
+    },
+    "8fcc8545-e01b-4eae-b90f-ec64df9567f8": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784424790,
+        "nanoseconds": 862000000
+      }
+    },
+    "83be65b4-15b9-4b1d-a7b9-8751be6f5e01": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784424805,
+        "nanoseconds": 729000000
+      }
+    },
+    "ab8d84c0-b58e-42cf-8534-5772122c9026": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784424821,
+        "nanoseconds": 880000000
+      }
+    },
+    "ca9c4519-13ee-44dc-a69c-232651d1dce2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472199,
+        "nanoseconds": 291000000
+      }
+    },
+    "ee6d89ae-40dd-4563-b5ce-0ccec595fe56": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472209,
+        "nanoseconds": 609000000
+      }
+    },
+    "5f3ec000-a456-4952-a2c4-11e61b5f45b8": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472226,
+        "nanoseconds": 765000000
+      }
+    },
+    "2871472a-26ec-464a-8e57-09d51e3a9e65": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472235,
+        "nanoseconds": 76000000
+      }
+    },
+    "e9be4efe-fda5-498f-9d09-9dadb88d4a7d": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472250,
+        "nanoseconds": 39000000
+      }
+    },
+    "88d4de56-3699-41cd-a831-0e9afa90463f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472265,
+        "nanoseconds": 46000000
+      }
+    },
+    "5fd1301b-acc7-47d2-9b50-32b37f307c99": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472283,
+        "nanoseconds": 867000000
+      }
+    },
+    "3191978c-6678-4e57-9269-f277a790a86c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472290,
+        "nanoseconds": 972000000
+      }
+    },
+    "10129690-8009-4e13-9ad4-275209ee1631": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472308,
+        "nanoseconds": 269000000
+      }
+    },
+    "026b4677-864b-46ea-b2f0-929a63715c47": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472325,
+        "nanoseconds": 640000000
+      }
+    },
+    "e4d98a79-3d50-47c0-bae1-a93bbea5a1cc": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472343,
+        "nanoseconds": 304000000
+      }
+    },
+    "f949f300-8547-456c-9b0c-ec97b14a8c9b": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472352,
+        "nanoseconds": 633000000
+      }
+    },
+    "8d4bde0f-1d10-46de-b39e-c2e109418fe6": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472360,
+        "nanoseconds": 462000000
+      }
+    },
+    "c90dd5fb-0aea-4603-a828-c93b80f0d51f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472368,
+        "nanoseconds": 411000000
+      }
+    },
+    "26e7d81b-f04d-405d-b58a-e66e4efbdd36": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472382,
+        "nanoseconds": 481000000
+      }
+    },
+    "2e653fb3-2b5c-4fe3-aa90-848c3fa1d061": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472389,
+        "nanoseconds": 52000000
+      }
+    },
+    "344d92a3-fded-4281-8958-a04d09788f13": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472397,
+        "nanoseconds": 31000000
+      }
+    },
+    "8ac57e57-6983-4d7c-8e06-c65e77db53ef": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472404,
+        "nanoseconds": 572000000
+      }
+    },
+    "38b79873-41bf-480a-9922-ec29e8463e06": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472447,
+        "nanoseconds": 91000000
+      }
+    },
+    "b13cec2c-5f99-48c3-9264-e047d5a77648": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472457,
+        "nanoseconds": 357000000
+      }
+    },
+    "3015f844-99a0-42a7-ad41-73a52d93cdd6": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472464,
+        "nanoseconds": 718000000
+      }
+    },
+    "188aba3d-c3bc-45ff-a694-7a443b4cd1d8": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472476,
+        "nanoseconds": 343000000
+      }
+    },
+    "73c86ef2-6293-4791-bd84-08e6392af536": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472484,
+        "nanoseconds": 857000000
+      }
+    },
+    "5b9bb087-86ba-4baf-a36f-d6eb08fbf086": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472495,
+        "nanoseconds": 97000000
+      }
+    },
+    "a027a137-2b9a-4ba9-b9f2-ffc426d9ff30": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472503,
+        "nanoseconds": 68000000
+      }
+    },
+    "4d96cd07-45b3-4b26-a7a0-ee4e349e61a4": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472512,
+        "nanoseconds": 298000000
+      }
+    },
+    "c793bcf9-28b3-4e8d-b57f-445cdf486028": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472522,
+        "nanoseconds": 584000000
+      }
+    },
+    "6491807a-e1c1-4037-b39c-493f7da2017f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472530,
+        "nanoseconds": 524000000
+      }
+    },
+    "9ec62ad7-6f9d-4be1-b8b0-565569bfb73d": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472537,
+        "nanoseconds": 525000000
+      }
+    },
+    "b6ec0e04-2864-4cdd-a8de-a991887a5e6f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472537,
+        "nanoseconds": 919000000
+      }
+    },
+    "f6e4a78e-1285-451e-aaf1-108306c6105e": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472544,
+        "nanoseconds": 664000000
+      }
+    },
+    "bb51f897-9da7-49d7-b4ee-b73e2c856077": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472549,
+        "nanoseconds": 581000000
+      }
+    },
+    "0062a80c-8f55-439b-9a42-b872cf2cf1f8": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472555,
+        "nanoseconds": 165000000
+      }
+    },
+    "8544f7b9-4d02-4f5b-bdad-2aa9ee7ee5bf": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784472563,
+        "nanoseconds": 197000000
+      }
+    },
+    "0558c043-9db7-446d-ac93-fecc23604458": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474607,
+        "nanoseconds": 828000000
+      }
+    },
+    "05169943-179a-498e-aabc-11f29cb513f1": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "table_ordering_settings_updated",
+      "details": "Table ordering toggled to true, tables: 10",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474614,
+        "nanoseconds": 797000000
+      }
+    },
+    "bdf7d804-a0e6-4c64-88df-5ba74244fcf5": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474641,
+        "nanoseconds": 763000000
+      }
+    },
+    "42c7af2e-883b-4ca1-a7b6-27539896b663": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474648,
+        "nanoseconds": 505000000
+      }
+    },
+    "78d0cfec-c352-4cf0-bd0a-923aaa59a33c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474656,
+        "nanoseconds": 876000000
+      }
+    },
+    "06252123-1bda-460f-ab74-0084dcd2bbe0": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474666,
+        "nanoseconds": 746000000
+      }
+    },
+    "39df9816-f2e5-48d0-a16f-2a69a91d3a9d": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474673,
+        "nanoseconds": 898000000
+      }
+    },
+    "f0dcc2aa-2050-4402-9ae0-24ffb4829a1c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474698,
+        "nanoseconds": 72000000
+      }
+    },
+    "76a4cb72-1028-45cf-a768-e8a8eff9f47b": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474705,
+        "nanoseconds": 881000000
+      }
+    },
+    "c7174134-76b2-45d3-8072-fc8c650878c3": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474712,
+        "nanoseconds": 619000000
+      }
+    },
+    "74910dde-829c-409e-8059-697184517a2f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474720,
+        "nanoseconds": 176000000
+      }
+    },
+    "44e1af71-e465-41b2-bb70-1be1d36d4cfc": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474726,
+        "nanoseconds": 924000000
+      }
+    },
+    "73f9b207-3dfa-4420-b629-9929072df3fd": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474733,
+        "nanoseconds": 333000000
+      }
+    },
+    "f5604b8f-2d32-40db-9b80-d2c7107b26cd": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474739,
+        "nanoseconds": 517000000
+      }
+    },
+    "83dbf1f7-e8df-4403-8212-818a40d319c8": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474748,
+        "nanoseconds": 80000000
+      }
+    },
+    "2a85975f-0454-43a8-89ed-a7490d70fdfa": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474757,
+        "nanoseconds": 832000000
+      }
+    },
+    "a92ac814-33a0-4c0e-bb5e-ca046ce410a4": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784474766,
+        "nanoseconds": 647000000
+      }
+    },
+    "93faa8b0-9ddc-47bc-9ae2-1c01bd63edad": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784475720,
+        "nanoseconds": 860000000
+      }
+    },
+    "7e4d8b17-85fd-4d42-9d7f-f7f4dd478c65": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784475733,
+        "nanoseconds": 740000000
+      }
+    },
+    "365fb809-e160-4e50-9d9d-e780a0f7bcdb": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784475798,
+        "nanoseconds": 747000000
+      }
+    },
+    "76644b45-4630-4cb2-9674-267205e0c68f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784475811,
+        "nanoseconds": 144000000
+      }
+    },
+    "dbaacce5-0760-4899-9722-2a88b5508520": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784476574,
+        "nanoseconds": 454000000
+      }
+    },
+    "c111dcb5-aebc-46a9-9461-c65683c3b6ba": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784476601,
+        "nanoseconds": 618000000
+      }
+    },
+    "63a79ab2-d63f-41d4-96cb-4b3af5c3e0b2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784478957,
+        "nanoseconds": 244000000
+      }
+    },
+    "14523dcf-efbf-45b0-9c35-f527d0ee4919": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784478964,
+        "nanoseconds": 430000000
+      }
+    },
+    "ff291537-9077-42fc-b836-7b2a2c98eba2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784478970,
+        "nanoseconds": 186000000
+      }
+    },
+    "1b9f528f-1828-494c-9b1c-1b280c19968b": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784479038,
+        "nanoseconds": 850000000
+      }
+    },
+    "0c8354cc-acb4-440a-b623-15fd2860b3a9": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784479051,
+        "nanoseconds": 718000000
+      }
+    },
+    "fde486e1-386f-4ea5-8cf9-2be6c7c934b8": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784479059,
+        "nanoseconds": 339000000
+      }
+    },
+    "7784a034-3329-4165-9276-a4e8823d61df": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784479065,
+        "nanoseconds": 28000000
+      }
+    },
+    "efef2cec-ec46-4a43-afcd-f183c28c6fb8": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784481012,
+        "nanoseconds": 343000000
+      }
+    },
+    "5976c590-59f8-4b4c-91fe-97ebd3677c8e": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784481022,
+        "nanoseconds": 308000000
+      }
+    },
+    "abd80ad2-d0fe-42e7-b298-70e0ac4acda9": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784495550,
+        "nanoseconds": 710000000
+      }
+    },
+    "625153cf-7eb4-485d-8a43-8295ae3ae5d2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784495556,
+        "nanoseconds": 516000000
+      }
+    },
+    "660b10af-339e-47da-8f7c-95476e0610d0": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784495563,
+        "nanoseconds": 154000000
+      }
+    },
+    "7055d4b0-2e91-4236-b22f-6f5da6b56869": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784495569,
+        "nanoseconds": 661000000
+      }
+    },
+    "a68b5b8b-4c33-44db-9da6-1593d4e5799f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784495576,
+        "nanoseconds": 595000000
+      }
+    },
+    "b8ee57bf-044d-4a29-b925-4bb76249e179": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784496544,
+        "nanoseconds": 972000000
+      }
+    },
+    "4b39110c-7f16-4caa-98f0-4c04b302308c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1784496551,
+        "nanoseconds": 647000000
+      }
+    },
+    "75813785-a5e3-4ac7-a630-01533aaa577c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785125122,
+        "nanoseconds": 250000000
+      }
+    },
+    "be965165-e84f-47f5-a996-cf6c7b087c6c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "team_member_added",
+      "details": "skaif@gmail.com",
+      "ip_address": null,
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785125226,
+        "nanoseconds": 399000000
+      }
+    },
+    "0309d1de-5623-4809-b5b0-e248d3f7db19": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785125251,
+        "nanoseconds": 72000000
+      }
+    },
+    "ce8edfd4-4e9a-439c-972c-6b7b8f55642c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785125261,
+        "nanoseconds": 55000000
+      }
+    },
+    "d6ca2e57-c800-4905-8875-30758137fc24": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785125271,
+        "nanoseconds": 142000000
+      }
+    },
+    "c9e75b2a-8a28-4125-af5f-ae746e5f3c35": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785125281,
+        "nanoseconds": 776000000
+      }
+    },
+    "a20eab67-7f6f-433d-a332-f8ea60711304": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785125340,
+        "nanoseconds": 358000000
+      }
+    },
+    "c563b529-0e86-4a4d-9308-e0b8f01136ee": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785129085,
+        "nanoseconds": 951000000
+      }
+    },
+    "6012a83d-8de1-43c5-97b8-57843e20f281": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785129093,
+        "nanoseconds": 680000000
+      }
+    },
+    "914ad060-4bff-4324-a76a-b92fbfe4e7c4": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785129107,
+        "nanoseconds": 737000000
+      }
+    },
+    "df2622e6-4594-42f4-be59-7f5b23633061": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785131352,
+        "nanoseconds": 519000000
+      }
+    },
+    "bb130928-961b-48eb-9b58-bcc53970901c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785131489,
+        "nanoseconds": 472000000
+      }
+    },
+    "eac1282e-27d2-49ac-849e-51046d7ff108": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785132619,
+        "nanoseconds": 656000000
+      }
+    },
+    "03591b9d-dde0-44c6-aec4-75a86221b229": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785178247,
+        "nanoseconds": 131000000
+      }
+    },
+    "37051470-3d6d-4eeb-b599-d21908a387d7": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "table_ordering_settings_updated",
+      "details": "Table ordering toggled to true, tables: 15",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785185122,
+        "nanoseconds": 874000000
+      }
+    },
+    "e16a4645-535e-4655-b9fe-00d05abd8f7a": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "table_ordering_settings_updated",
+      "details": "Table ordering toggled to true, tables: 9",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785185281,
+        "nanoseconds": 106000000
+      }
+    },
+    "2dd9416b-2d50-4054-8b5c-3d32dc9dbc1f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "menu_settings_updated",
+      "details": "type: pdf",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785186061,
+        "nanoseconds": 54000000
+      }
+    },
+    "ce69cbe4-f0d3-422c-8d13-81c5c98c5190": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "menu_settings_updated",
+      "details": "type: images",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785186061,
+        "nanoseconds": 811000000
+      }
+    },
+    "6efdfcdc-327a-4bc6-af88-95389405bb6e": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "menu_settings_updated",
+      "details": "type: digital",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785186063,
+        "nanoseconds": 814000000
+      }
+    },
+    "d2edf00f-1327-4067-8b12-d0b42a89970a": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785187823,
+        "nanoseconds": 149000000
+      }
+    },
+    "a8e9b63f-26f9-41fd-b1ea-1e0f7dbd8b87": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "table_ordering_settings_updated",
+      "details": "Table ordering toggled to true, tables: 9",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785189640,
+        "nanoseconds": 495000000
+      }
+    },
+    "32dd0b5d-a54f-458d-9ce3-2d4c3fcdddb3": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "table_ordering_settings_updated",
+      "details": "Table ordering toggled to true, tables: 9",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785189643,
+        "nanoseconds": 752000000
+      }
+    },
+    "2c311f6e-37b4-4695-9854-8291aa80a1d0": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "table_ordering_settings_updated",
+      "details": "Table ordering toggled to true, tables: 9",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785189644,
+        "nanoseconds": 971000000
+      }
+    },
+    "69d03781-7f64-468d-8b7c-bb12021299dc": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "table_ordering_settings_updated",
+      "details": "Table ordering toggled to true, tables: 9",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785189647,
+        "nanoseconds": 578000000
+      }
+    },
+    "5ef8f618-ca05-4441-8dfb-70aacccb25ea": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785190570,
+        "nanoseconds": 254000000
+      }
+    },
+    "0602f6c3-e9c4-4a03-85e1-70b508c7a910": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "table_ordering_settings_updated",
+      "details": "Table ordering toggled to true, tables: 9",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785190673,
+        "nanoseconds": 232000000
+      }
+    },
+    "36421385-37b7-448a-8db0-69902aef4b15": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785191787,
+        "nanoseconds": 425000000
+      }
+    },
+    "3cd5066b-c652-491d-aa05-10e5afc3b307": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Multi-Cuisine Family Restaurant",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785191812,
+        "nanoseconds": 567000000
+      }
+    },
+    "de97dc6f-2172-4a5f-aa25-9b511ab70467": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785191852,
+        "nanoseconds": 58000000
+      }
+    },
+    "554ef923-0286-485f-90c6-1c4f40027e4a": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785191860,
+        "nanoseconds": 456000000
+      }
+    },
+    "8aa5c5b0-9755-416d-a11f-13510aca77cc": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785191884,
+        "nanoseconds": 933000000
+      }
+    },
+    "47e29b89-75d8-4c56-b4bf-97e94fbcf564": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Artisanal Café & Coffee Shop",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785191923,
+        "nanoseconds": 625000000
+      }
+    },
+    "d1ee5b07-dcec-4e4b-8465-3aa658f2c811": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Artisanal Café & Coffee Shop",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785192287,
+        "nanoseconds": 49000000
+      }
+    },
+    "2367789b-91ed-428e-b0fb-39d8fb6bb3da": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Curated Cocktail Bar & Lounge",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785192297,
+        "nanoseconds": 775000000
+      }
+    },
+    "d7651690-ee9e-4798-8f86-45fd01f4c19d": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Hotel Premium Room Service",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785192306,
+        "nanoseconds": 180000000
+      }
+    },
+    "aed140b8-adb3-4c36-970f-c95c5ae5231a": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Artisanal Café & Coffee Shop",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785192691,
+        "nanoseconds": 376000000
+      }
+    },
+    "567c82c6-efd4-47d6-912d-68b926b62936": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Curated Cocktail Bar & Lounge",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785192721,
+        "nanoseconds": 460000000
+      }
+    },
+    "f480bbb6-dfb0-4313-8a4b-6a70288ea085": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Multi-Cuisine Family Restaurant",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785193038,
+        "nanoseconds": 594000000
+      }
+    },
+    "9f239074-1a55-47ca-a8eb-066a4ce79163": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785194131,
+        "nanoseconds": 55000000
+      }
+    },
+    "937d806b-fb67-4113-9893-d25c78278e6f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Artisanal Café & Coffee Shop",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785194155,
+        "nanoseconds": 538000000
+      }
+    },
+    "9992954d-0e89-41ce-81cc-af45562747f2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Curated Cocktail Bar & Lounge",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785194191,
+        "nanoseconds": 716000000
+      }
+    },
+    "871ce708-15c2-4c2b-a1b9-36bfeb89106b": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Hotel Premium Room Service",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785194203,
+        "nanoseconds": 434000000
+      }
+    },
+    "3e272101-bb4c-49e5-a9c6-8ea60c9353f3": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Amritsari Highway Dhaba Special",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785194268,
+        "nanoseconds": 798000000
+      }
+    },
+    "b0693605-1586-4cd4-bddf-cf7e235d28a5": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Artisanal Café & Coffee Shop",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785194280,
+        "nanoseconds": 292000000
+      }
+    },
+    "27411fe1-e49e-455d-a5de-c68ebd89f217": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Curated Cocktail Bar & Lounge",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785194286,
+        "nanoseconds": 143000000
+      }
+    },
+    "7c9f0ad7-a641-4069-b7ee-7df6cea84bac": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Multi-Cuisine Family Restaurant",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785194294,
+        "nanoseconds": 544000000
+      }
+    },
+    "1dfc5a0e-b5d2-49d4-9b60-26433de843f3": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196289,
+        "nanoseconds": 803000000
+      }
+    },
+    "7d7ab90b-c242-4cf1-ace8-cfb180109125": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "template_applied",
+      "details": "Artisanal Café & Coffee Shop",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196301,
+        "nanoseconds": 374000000
+      }
+    },
+    "808edb3f-83ba-41c0-b204-bad80d7b09e1": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196316,
+        "nanoseconds": 327000000
+      }
+    },
+    "7b448cd3-c860-46b9-9ed3-7c6b850656d4": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196330,
+        "nanoseconds": 545000000
+      }
+    },
+    "0d44b98c-9187-4e63-b8c4-198466850745": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196343,
+        "nanoseconds": 474000000
+      }
+    },
+    "63050644-0635-43d6-ac1b-edcc0f7fb095": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196357,
+        "nanoseconds": 315000000
+      }
+    },
+    "a6c764f8-a969-415d-bc6d-5d1893d90ef7": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196625,
+        "nanoseconds": 896000000
+      }
+    },
+    "cf2e0b37-dd60-40b3-9fd8-7ae3497dc70d": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196870,
+        "nanoseconds": 143000000
+      }
+    },
+    "eeeab022-f6f9-4ee7-82a5-ced4724b21d9": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196875,
+        "nanoseconds": 945000000
+      }
+    },
+    "1f571be7-3212-4252-8258-3fe61bd17892": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196882,
+        "nanoseconds": 259000000
+      }
+    },
+    "a102df2c-1105-4496-9dc0-89b29919bd55": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785196888,
+        "nanoseconds": 308000000
+      }
+    },
+    "b84a066e-7d1f-4c85-bc4d-e6144d0f6ebb": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197028,
+        "nanoseconds": 585000000
+      }
+    },
+    "1ab486ef-9d82-4a22-89b2-8d206f089836": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197193,
+        "nanoseconds": 883000000
+      }
+    },
+    "cdda028a-9147-43ba-ad94-1c5891e8c2e2": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197217,
+        "nanoseconds": 279000000
+      }
+    },
+    "0a1ef458-8a53-4766-9d14-b9e891ba2966": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197337,
+        "nanoseconds": 434000000
+      }
+    },
+    "47e0e3e1-f50d-41da-ac9f-35ee4f68da8c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197350,
+        "nanoseconds": 770000000
+      }
+    },
+    "884fb48f-cdf2-4647-bcbf-1d19dbc0e0a5": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197358,
+        "nanoseconds": 17000000
+      }
+    },
+    "f995769d-9391-4c65-b5de-86707dc114a0": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197630,
+        "nanoseconds": 250000000
+      }
+    },
+    "62c53c3a-3cde-4890-81f0-699cba605bda": {
+      "user_id": "0f79dac6-ed7e-4554-83a3-54861f87bd57",
+      "restaurant_id": null,
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197767,
+        "nanoseconds": 211000000
+      }
+    },
+    "f6a052b1-a09d-403e-aaa1-7e301885d96f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197934,
+        "nanoseconds": 933000000
+      }
+    },
+    "45634dcf-2f93-44ba-a0a0-554876613458": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785197938,
+        "nanoseconds": 62000000
+      }
+    },
+    "8cf799f6-0b30-41f3-8b84-4d4b5fb2ddbb": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785198066,
+        "nanoseconds": 162000000
+      }
+    },
+    "c38b6a88-2d3e-4055-a00a-f619e0eb6e6c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785198072,
+        "nanoseconds": 75000000
+      }
+    },
+    "a09441fe-aeba-43f8-8dc8-72048f3bd318": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785198076,
+        "nanoseconds": 963000000
+      }
+    },
+    "d00b755c-528f-4feb-bdbe-7f97a6f2163e": {
+      "user_id": "0f79dac6-ed7e-4554-83a3-54861f87bd57",
+      "restaurant_id": null,
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785198788,
+        "nanoseconds": 594000000
+      }
+    },
+    "512532b8-cffa-4955-9df7-47f6761af048": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785198832,
+        "nanoseconds": 231000000
+      }
+    },
+    "a3591d1c-a3e1-4573-93ca-24e9bb234a57": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785199179,
+        "nanoseconds": 116000000
+      }
+    },
+    "6b99d48c-4943-450c-ad13-d958ba00c9e5": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785199185,
+        "nanoseconds": 408000000
+      }
+    },
+    "aed42539-ff25-414e-8980-47961b186dfe": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785201837,
+        "nanoseconds": 663000000
+      }
+    },
+    "8ba52307-6124-4037-a028-c57a68dedb85": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785201844,
+        "nanoseconds": 964000000
+      }
+    },
+    "f0020bbc-bd55-419c-9115-2a7563b4ce86": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785201857,
+        "nanoseconds": 350000000
+      }
+    },
+    "a893e4d5-117c-477b-aba2-650d219d1d7f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785202821,
+        "nanoseconds": 582000000
+      }
+    },
+    "c27e0ecc-92ae-4f58-af6b-24fa2d6016cb": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785202826,
+        "nanoseconds": 987000000
+      }
+    },
+    "442bf65b-44f0-461a-b73f-19b2789c0a46": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785202836,
+        "nanoseconds": 512000000
+      }
+    },
+    "a5fea167-ad78-4f31-9823-7c0536bf3e3c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785279036,
+        "nanoseconds": 449000000
+      }
+    },
+    "3506a09f-6317-46e7-96e3-a04935f340e9": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785280059,
+        "nanoseconds": 205000000
+      }
+    },
+    "6ea845ed-6702-4204-817a-18709ff3d423": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785280075,
+        "nanoseconds": 425000000
+      }
+    },
+    "3abf714a-a1aa-4a28-9826-5848116ba9ec": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785280080,
+        "nanoseconds": 108000000
+      }
+    },
+    "17640664-d744-4b6e-b03c-ef5cf41ddb48": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785280815,
+        "nanoseconds": 768000000
+      }
+    },
+    "b308d1a9-8a78-4663-9f9f-f8da8f598403": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785281170,
+        "nanoseconds": 316000000
+      }
+    },
+    "5d9fb7d4-114b-41c4-8c4e-ba0b22c29446": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785282003,
+        "nanoseconds": 228000000
+      }
+    },
+    "b34b0c3c-15d2-4a72-88e9-ee744b07ffb0": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785282014,
+        "nanoseconds": 214000000
+      }
+    },
+    "a5c8a446-5e58-4d51-bfef-b123fe791c1c": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785282015,
+        "nanoseconds": 670000000
+      }
+    },
+    "ac667409-b6ae-484c-9727-f8183ca637be": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785282028,
+        "nanoseconds": 412000000
+      }
+    },
+    "80560d89-4e5a-401e-86f4-76534435eae5": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785369802,
+        "nanoseconds": 172000000
+      }
+    },
+    "6c5a46c1-a53c-40f9-b7ac-80dea1d1a372": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785372814,
+        "nanoseconds": 257000000
+      }
+    },
+    "2283eeaf-b572-4098-800a-ad4f55897456": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785372864,
+        "nanoseconds": 808000000
+      }
+    },
+    "9d85ea2e-ce55-4b8a-86df-80ca2fc6f857": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785374398,
+        "nanoseconds": 542000000
+      }
+    },
+    "acb013fb-a71e-4c34-b408-3e2775b46320": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785374423,
+        "nanoseconds": 67000000
+      }
+    },
+    "d643e149-c6fd-465b-a71c-dd64a2e46591": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785376750,
+        "nanoseconds": 280000000
+      }
+    },
+    "050e9e61-8ad8-4ca1-8397-3abe7a923972": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785376754,
+        "nanoseconds": 689000000
+      }
+    },
+    "4633f4f2-bbbe-4956-822b-35aa6774d08f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785376764,
+        "nanoseconds": 267000000
+      }
+    },
+    "a82f9405-9662-4fd5-a576-cead16a4af15": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785376770,
+        "nanoseconds": 725000000
+      }
+    },
+    "fc943032-e9ec-4e41-9373-465123c8f82f": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "login",
+      "details": "User logged in",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785378721,
+        "nanoseconds": 257000000
+      }
+    },
+    "a4f2b501-6305-49c1-ae3f-c33517835db6": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785378753,
+        "nanoseconds": 271000000
+      }
+    },
+    "915b295d-a6d9-457f-b8f3-02439a11010d": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785378782,
+        "nanoseconds": 158000000
+      }
+    },
+    "deb40293-8540-48b9-90ac-7ae93f23cb93": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785378797,
+        "nanoseconds": 364000000
+      }
+    },
+    "17e3bb44-ad75-43ad-8bfd-4566bbbe7e5e": {
+      "user_id": "e8e8ca83-cca5-4419-bf26-1f7d8dce378a",
+      "restaurant_id": "df485814-6c2c-4a9c-b1c0-8a68713458f0",
+      "action": "restaurant_info_updated",
+      "details": "The Golden Fork",
+      "ip_address": "::1",
+      "created_at": {
+        "_type": "timestamp",
+        "seconds": 1785378803,
+        "nanoseconds": 127000000
+      }
+    }
+  },
+  "orders": {},
+  "pending_orders": {},
+  "processed_webhooks": {}
+}

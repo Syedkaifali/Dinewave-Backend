@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DineWaves - Platform for Premium Digital QR Menus</title>
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DineWaves" />
+    <meta property="og:title" content="DineWaves - Platform for Premium Digital QR Menus" />
+    <meta property="og:description" content="The leading web-app platform for restaurants to develop digital menus, capture customer orders, and integrate live kitchen display systems." />
+    <meta property="og:url" content="https://www.dinewaves.com/" />
+    <meta property="og:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DineWaves - Platform for Premium Digital QR Menus" />
+    <meta name="twitter:description" content="The leading web-app platform for restaurants to develop digital menus, capture customer orders, and integrate live kitchen display systems." />
+    <meta name="twitter:image" content="https://www.dinewaves.com/images/og-social.png" />
+    <meta name="description" content="The leading web-app platform for restaurants to develop digital menus, capture customer orders, and integrate live kitchen display systems." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0066cc',
+                        'primary-focus': '#0071e3',
+                        'primary-on-dark': '#2997ff',
+                        ink: '#1d1d1f',
+                        body: '#1d1d1f',
+                        'body-muted': '#86868b',
+                        canvas: '#ffffff',
+                        parchment: '#f5f5f7',
+                        'tile-1': '#161617',
+                        'tile-2': '#1b1b1c',
+                        'nav-black': '#121212',
+                        'hairline': '#e0e0e0',
+                        'surface-pearl': '#fafafc'
+                    },
+                    fontFamily: {
+                        display: ['"SF Pro Display"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+                        text: ['"SF Pro Text"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'product': '0 20px 40px rgba(0,0,0,0.12)',
+                        'product-dark': '0 30px 60px rgba(0,0,0,0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #ffffff;
+            color: #1d1d1f;
+            overflow-x: hidden;
+        }
+        /* Custom typography mappings from Apple Design System specifications */
+        .hero-display {
+            font-family: "SF Pro Display", -apple-system, sans-serif;
+            font-size: 56px;
+            font-weight: 600;
+            line-height: 1.07;
+            letter-spacing: -0.28px;
+        }
+        @media(max-width: 768px) {
+            .hero-display { font-size: 40px; }
+        }
+        .display-lg {
+            font-family: "SF Pro Display", -apple-system, sans-serif;
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+        @media(max-width: 768px) {
+            .display-lg { font-size: 32px; }
+        }
+        .lead {
+            font-family: "SF Pro Display", -apple-system, sans-serif;
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.25;
+            letter-spacing: 0.1px;
+        }
+        @media(max-width: 768px) {
+            .lead { font-size: 19px; }
+        }
+        .tagline {
+            font-family: "SF Pro Display", -apple-system, sans-serif;
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.19;
+            letter-spacing: 0.231px;
+        }
+        .body-large {
+            font-family: "SF Pro Text", -apple-system, sans-serif;
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.47;
+            letter-spacing: -0.374px;
+        }
+        .fine-print {
+            font-family: "SF Pro Text", -apple-system, sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: -0.12px;
+        }
+        
+        /* Interactive scale transitions */
+        .btn-press-scale {
+            transition: transform 0.12s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.15s ease;
+        }
+        .btn-press-scale:active {
+            transform: scale(0.96);
+        }
+        
+        /* Custom slide animation for interactive alerts */
+        @keyframes kds-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .kds-active-pulse {
+            animation: kds-pulse 1.5s infinite;
+        }
+    </style>
+
+    <!-- Global Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.dinewaves.com/#website",
+          "url": "https://www.dinewaves.com/",
+          "name": "DineWaves",
+          "description": "Premium Digital QR Menu Platform for Restaurants in India",
+          "publisher": {
+            "@id": "https://www.dinewaves.com/#organization"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.dinewaves.com/#organization",
+          "name": "DineWaves",
+          "url": "https://www.dinewaves.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.dinewaves.com/favicon.png"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+91-7387340003",
+            "contactType": "customer support",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Hindi"]
+          },
+          "sameAs": [
+            "https://www.instagram.com/dinewaves/"
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.dinewaves.com/#software",
+          "name": "DineWaves Digital Menu",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "offers": {
+            "@type": "Offer",
+            "price": "750",
+            "priceCurrency": "INR"
+          }
+        }
+      ]
+    }
+    </script>
+
+</head>
+<body class="font-text antialiased">
+    <h1 class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;">DineWaves: Premium Digital QR Menu Platform & Restaurant Management System</h1>
+
+    <!-- Global Nav -->
+    <nav class="bg-nav-black text-white h-[44px] flex items-center justify-between px-6 lg:px-24 w-full z-50 fixed top-0 left-0 border-b border-white/5">
+        <div class="flex items-center space-x-8">
+            <span class="font-display text-[14px] font-semibold tracking-tight text-white select-none">DineWaves</span>
+            <div class="hidden md:flex space-x-6">
+                <a href="#demo" class="text-[12px] opacity-80 hover:opacity-100 transition-opacity">Showcase</a>
+                <a href="#kds" class="text-[12px] opacity-80 hover:opacity-100 transition-opacity">Chef Board</a>
+                <a href="#estimator" class="text-[12px] opacity-80 hover:opacity-100 transition-opacity">Estimator</a>
+                <a href="#pricing" class="text-[12px] opacity-80 hover:opacity-100 transition-opacity">Pricing</a>
+            </div>
+        </div>
+        <div class="flex items-center space-x-6 text-[12px]">
+            <a href="#" class="opacity-80 hover:opacity-100 transition-opacity">Support</a>
+            <a href="#pricing" class="bg-primary hover:bg-primary-focus text-white px-3 py-1 rounded-full btn-press-scale text-[11px] font-semibold">Buy Now</a>
+        </div>
+    </nav>
+
+    <!-- Sub Nav Frosted -->
+    <div class="sticky top-[44px] bg-[#ffffff]/85 backdrop-blur-md h-[52px] border-b border-hairline flex items-center justify-between px-6 lg:px-24 z-40">
+        <div class="text-[19px] font-semibold tracking-tight text-ink font-display">DineWaves Pro</div>
+        <div class="flex items-center space-x-6 text-[12px]">
+            <span class="text-ink font-medium">Overview</span>
+            <a href="#estimator" class="text-ink opacity-65 hover:opacity-100">Savings Estimator</a>
+            <a href="#kds" class="text-ink opacity-65 hover:opacity-100 font-medium text-primary">Live Demos &gt;</a>
+        </div>
+    </div>
+
+    <!-- MAIN PRODUCT GALLERY -->
+
+    <!-- Section 1: Hero (Pure White Canvas) -->
+    <section class="bg-canvas pt-28 pb-16 text-center flex flex-col items-center min-h-[85vh] justify-center px-4">
+        <span class="text-[11px] font-semibold tracking-[0.25em] uppercase text-body-muted mb-3 block">DINEWAVES ECOSYSTEM</span>
+        <h1 class="hero-display text-ink tracking-tight">Re-engineer your margin.</h1>
+        <p class="lead text-body-muted mt-3 max-w-2xl mx-auto leading-relaxed">
+            The photography-first digital experience that eliminates reprint costs, captures repeat walk-ins, and synchronizes your kitchen in real time.
+        </p>
+        
+        <div class="mt-8 flex justify-center space-x-6">
+            <a href="#pricing" class="btn-primary btn-press-scale shadow-sm">Get DineWaves</a>
+            <a href="#demo" class="text-primary hover:underline text-[17px] flex items-center font-medium">Try the Menu Simulator &gt;</a>
+        </div>
+
+        <div class="product-render w-full max-w-4xl px-4 mt-12 transition-transform duration-500 hover:scale-[1.01]">
+            <!-- Whispering soft drop-shadow under the product image resting on the canvas -->
+            <img src="../images/hero.png" alt="DineWaves Dashboard" class="w-full h-auto rounded-2xl shadow-product" />
+        </div>
+    </section>
+
+    <!-- Section 2: Margin Losses (Near-Black Tile 1) -->
+    <section class="bg-tile-1 text-white py-24 px-6 lg:px-24 border-t border-[#222]">
+        <div class="max-w-5xl mx-auto text-center mb-20">
+            <span class="text-[11px] font-bold tracking-[0.25em] text-[#ff9f0a] uppercase block mb-3">MARGIN BLEED CONTROL</span>
+            <h2 class="display-lg text-white">Three profit killers hiding in plain sight.</h2>
+            <p class="body-large text-[#86868b] mt-4 max-w-2xl mx-auto">
+                Physical paper menus are not just slow—they silently bleed restaurant profits through printing overhead, missed cross-sells, and service delays.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Killer 1 -->
+            <div class="bg-white/5 border border-white/5 rounded-2xl p-8 flex flex-col justify-between hover:border-white/10 transition-colors">
+                <div>
+                    <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center mb-6 text-lg">💸</div>
+                    <h3 class="text-lg font-semibold mb-3 text-white">Price Reprint Friction</h3>
+                    <p class="text-sm text-[#86868b] leading-relaxed">
+                        Updating a single ingredient price or removing an out-of-stock item shouldn't require printing hundreds of physical copies. Push menu edits live in 10 seconds.
+                    </p>
+                </div>
+                <a href="#estimator" class="text-primary-on-dark text-sm mt-6 font-semibold hover:underline">Calculate your printing bleed &gt;</a>
+            </div>
+
+            <!-- Killer 2 -->
+            <div class="bg-white/5 border border-white/5 rounded-2xl p-8 flex flex-col justify-between hover:border-white/10 transition-colors">
+                <div>
+                    <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center mb-6 text-lg">📈</div>
+                    <h3 class="text-lg font-semibold mb-3 text-white">Missed Smart Upsells</h3>
+                    <p class="text-sm text-[#86868b] leading-relaxed">
+                        Paper menus can't suggest drink pairings, extra toppings, or dynamic starters. DineWaves prompts smart recommendations at the peak of ordering intent.
+                    </p>
+                </div>
+                <a href="#demo" class="text-primary-on-dark text-sm mt-6 font-semibold hover:underline">See interactive upsells &gt;</a>
+            </div>
+
+            <!-- Killer 3 -->
+            <div class="bg-white/5 border border-white/5 rounded-2xl p-8 flex flex-col justify-between hover:border-white/10 transition-colors">
+                <div>
+                    <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center mb-6 text-lg">⏱️</div>
+                    <h3 class="text-lg font-semibold mb-3 text-white">Table Turn Idle Time</h3>
+                    <p class="text-sm text-[#86868b] leading-relaxed">
+                        The cumulative 15 minutes guests spend waiting to flag down a waiter, review a paper card, or pay the check slows table velocity. DineWaves cuts wait times to zero.
+                    </p>
+                </div>
+                <a href="#estimator" class="text-primary-on-dark text-sm mt-6 font-semibold hover:underline">See table velocity impact &gt;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Interactive Live Menu Simulator (Pure White Canvas) -->
+    <section id="demo" class="bg-canvas py-24 px-6 lg:px-24">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <!-- Left Side: Interactive Customizer -->
+            <div class="lg:col-span-5 space-y-8 text-left">
+                <span class="inline-block bg-primary/10 text-primary font-bold text-xs px-4 py-1.5 rounded-full border border-primary/20 uppercase tracking-widest">LIVE SIMULATOR</span>
+                <h3 class="display-lg text-ink">A photography-first guest experience.</h3>
+                <p class="body-large text-[#86868b]">
+                    Interact with the device model on the right. Swap between categories using Apple-style option chips to see how beautifully DineWaves displays dishes, flags diet choices, and logs selections.
+                </p>
+
+                <!-- Category Chips -->
+                <div class="space-y-3">
+                    <label class="text-[11px] text-[#7a7a7a] font-bold block uppercase tracking-wider">Select Category:</label>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="setMockCategory('starters')" id="cat-starters" class="px-4 py-2 bg-primary text-white rounded-full text-xs font-semibold transition-all btn-press-scale shadow-sm">Starters</button>
+                        <button onclick="setMockCategory('mains')" id="cat-mains" class="px-4 py-2 bg-slate-100 text-ink rounded-full text-xs font-semibold transition-all btn-press-scale hover:bg-slate-200">Main Dishes</button>
+                        <button onclick="setMockCategory('desserts')" id="cat-desserts" class="px-4 py-2 bg-slate-100 text-ink rounded-full text-xs font-semibold transition-all btn-press-scale hover:bg-slate-200">Desserts</button>
+                    </div>
+                </div>
+
+                <!-- Simulated Order State -->
+                <div class="p-6 bg-parchment rounded-2xl border border-hairline flex justify-between items-center">
+                    <div class="text-left">
+                        <p class="text-[11px] text-[#7a7a7a] font-bold uppercase tracking-wider mb-1">Simulated Cart</p>
+                        <h4 class="text-sm font-bold text-ink" id="cart-item-name">No dishes selected</h4>
+                    </div>
+                    <div class="text-right">
+                        <span id="mock-cart-count" class="bg-primary text-white text-xs px-3 py-1.5 rounded-full font-bold select-none">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Phone simulator displaying a rich menu -->
+            <div class="lg:col-span-7 flex justify-center items-center">
+                <!-- Phone Wrapper (iPhone mockup with premium details) -->
+                <div class="relative w-[300px] h-[610px] bg-black rounded-[48px] p-3 shadow-product border-4 border-[#2d2d2f]">
+                    <!-- Gloss screen glare -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/10 rounded-[44px] pointer-events-none z-30"></div>
+                    <!-- Inner Screen Container -->
+                    <div class="w-full h-full bg-[#fafafc] rounded-[38px] overflow-hidden flex flex-col relative">
+                        <!-- Camera punch hole -->
+                        <div class="absolute top-2.5 left-1/2 -translate-x-1/2 w-20 h-5 bg-black rounded-full z-45 flex items-center justify-between px-3 text-[9px] text-white">
+                            <span class="font-bold">DineWaves</span>
+                            <div class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
+                        </div>
+
+                        <!-- Menu Header inside phone -->
+                        <div class="bg-white border-b border-slate-100 pt-10 pb-4 px-4 text-center">
+                            <h4 class="font-serif font-black text-slate-800 text-sm tracking-wide">THE GOLDEN FORK</h4>
+                            <p class="text-[8px] text-[#b8945a] tracking-widest uppercase mt-0.5">Premium Fine Dining</p>
+                        </div>
+
+                        <!-- Dynamic Dishes Container -->
+                        <div class="flex-1 overflow-y-auto px-4 py-4 space-y-4" id="phone-dishes-list">
+                            <!-- Starters -->
+                            <div class="dish-item starters-list flex justify-between items-center bg-white border border-slate-100 p-3 rounded-2xl shadow-sm hover:scale-[1.01] transition-transform">
+                                <div class="text-left space-y-1">
+                                    <span class="text-[9px] bg-green-50 text-green-600 font-bold px-1.5 py-0.5 rounded">VEG</span>
+                                    <h5 class="text-xs font-black text-slate-800">Paneer Tikka</h5>
+                                    <p class="text-[10px] text-slate-400 leading-tight">Clay-oven roasted cottage cheese, mint chutney</p>
+                                    <p class="text-xs font-bold text-slate-800">₹320</p>
+                                </div>
+                                <button onclick="addToMockCart('Paneer Tikka', 320)" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm btn-press-scale">+</button>
+                            </div>
+
+                            <div class="dish-item starters-list flex justify-between items-center bg-white border border-slate-100 p-3 rounded-2xl shadow-sm hover:scale-[1.01] transition-transform">
+                                <div class="text-left space-y-1">
+                                    <span class="text-[9px] bg-red-50 text-red-600 font-bold px-1.5 py-0.5 rounded">NON-VEG</span>
+                                    <h5 class="text-xs font-black text-slate-800">Tandoori Chicken</h5>
+                                    <p class="text-[10px] text-slate-400 leading-tight">Classic spiced roasted chicken</p>
+                                    <p class="text-xs font-bold text-slate-800">₹380</p>
+                                </div>
+                                <button onclick="addToMockCart('Tandoori Chicken', 380)" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm btn-press-scale">+</button>
+                            </div>
+
+                            <!-- Mains (hidden by default) -->
+                            <div class="dish-item mains-list hidden flex justify-between items-center bg-white border border-slate-100 p-3 rounded-2xl shadow-sm">
+                                <div class="text-left space-y-1">
+                                    <span class="text-[9px] bg-green-50 text-green-600 font-bold px-1.5 py-0.5 rounded">VEG</span>
+                                    <h5 class="text-xs font-black text-slate-800">Dal Makhani</h5>
+                                    <p class="text-[10px] text-slate-400 leading-tight">Slow-cooked black lentils, rich cream</p>
+                                    <p class="text-xs font-bold text-slate-800">₹390</p>
+                                </div>
+                                <button onclick="addToMockCart('Dal Makhani', 390)" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm btn-press-scale">+</button>
+                            </div>
+
+                            <div class="dish-item mains-list hidden flex justify-between items-center bg-white border border-slate-100 p-3 rounded-2xl shadow-sm">
+                                <div class="text-left space-y-1">
+                                    <span class="text-[9px] bg-red-50 text-red-600 font-bold px-1.5 py-0.5 rounded">NON-VEG</span>
+                                    <h5 class="text-xs font-black text-slate-800">Butter Chicken</h5>
+                                    <p class="text-[10px] text-slate-400 leading-tight">Tender chicken in butter gravy</p>
+                                    <p class="text-xs font-bold text-slate-800">₹450</p>
+                                </div>
+                                <button onclick="addToMockCart('Butter Chicken', 450)" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm btn-press-scale">+</button>
+                            </div>
+
+                            <!-- Desserts (hidden by default) -->
+                            <div class="dish-item desserts-list hidden flex justify-between items-center bg-white border border-slate-100 p-3 rounded-2xl shadow-sm">
+                                <div class="text-left space-y-1">
+                                    <span class="text-[9px] bg-green-50 text-green-600 font-bold px-1.5 py-0.5 rounded">VEG</span>
+                                    <h5 class="text-xs font-black text-slate-800">Gulab Jamun</h5>
+                                    <p class="text-[10px] text-slate-400 leading-tight">Warm milk solids dumplings, syrup</p>
+                                    <p class="text-xs font-bold text-slate-800">₹180</p>
+                                </div>
+                                <button onclick="addToMockCart('Gulab Jamun', 180)" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm btn-press-scale">+</button>
+                            </div>
+
+                            <div class="dish-item desserts-list hidden flex justify-between items-center bg-white border border-slate-100 p-3 rounded-2xl shadow-sm">
+                                <div class="text-left space-y-1">
+                                    <span class="text-[9px] bg-green-50 text-green-600 font-bold px-1.5 py-0.5 rounded">VEG</span>
+                                    <h5 class="text-xs font-black text-slate-800">Kulfi Falooda</h5>
+                                    <p class="text-[10px] text-slate-400 leading-tight">Rich creamy frozen saffron ice-cream</p>
+                                    <p class="text-xs font-bold text-slate-800">₹220</p>
+                                </div>
+                                <button onclick="addToMockCart('Kulfi Falooda', 220)" class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-sm btn-press-scale">+</button>
+                            </div>
+                        </div>
+
+                        <!-- Phone Bottom bar / Home Indicator mockup -->
+                        <div class="bg-white border-t border-slate-100 h-12 flex items-center justify-center z-40 relative">
+                            <div class="w-24 h-1 bg-slate-300 rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Live KDS / Chef Board Simulator (Near-Black Tile 2) -->
+    <section id="kds" class="bg-[#161617] text-white py-24 px-6 lg:px-24 border-t border-[#222]">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            <!-- Left Side: Interactive KDS Simulator -->
+            <div class="lg:col-span-7">
+                <div class="bg-white border border-slate-200/60 rounded-3xl p-8 space-y-6 shadow-product-dark text-slate-900 transition-all duration-300 relative" id="kds-card-container">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse" id="kds-alert-pulse"></span>
+                            <span class="text-xs font-black uppercase tracking-wider text-slate-500" id="kds-kpi-badge">LIVE WEBSOCKET ROUTING</span>
+                        </div>
+                        <span class="text-xs text-slate-400 font-bold">Order Ref: <b class="text-slate-800">#DW-9823</b></span>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-2xl flex justify-between items-start" id="kds-order-status-block">
+                        <div class="text-left space-y-1">
+                            <h5 class="text-sm font-black text-slate-800">Table 4 Order</h5>
+                            <p class="text-[11px] text-slate-400" id="kds-order-time">Placed 1m ago</p>
+                        </div>
+                        <span class="text-[9px] bg-amber-500/10 text-amber-600 font-extrabold px-2.5 py-1 rounded-full uppercase" id="kds-state-badge">PENDING</span>
+                    </div>
+
+                    <!-- KDS Item list -->
+                    <div class="space-y-3" id="kds-item-rows">
+                        <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                            <span class="text-sm font-bold text-slate-800">1x Paneer Tikka</span>
+                            <span class="bg-red-50 text-red-600 text-[9px] font-black px-2 py-0.5 rounded uppercase">MILD SPICY</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2">
+                            <span class="text-sm font-bold text-slate-800">1x Butter Chicken</span>
+                            <span class="bg-slate-100 text-slate-500 text-[9px] font-black px-2 py-0.5 rounded uppercase">REGULAR</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 pt-2">
+                        <button onclick="updateKdsState('preparing')" id="kds-btn-start" class="bg-[#111827] text-white text-xs font-bold py-3.5 px-4 rounded-xl shadow-md btn-press-scale">Start Cooking</button>
+                        <button onclick="updateKdsState('ready')" id="kds-btn-ready" class="bg-primary text-white text-xs font-bold py-3.5 px-4 rounded-xl shadow-md btn-press-scale">Mark Ready</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Content -->
+            <div class="lg:col-span-5 space-y-8 text-left">
+                <span class="inline-block bg-primary/10 text-primary font-bold text-xs px-4 py-1.5 rounded-full border border-primary/20 uppercase tracking-widest">CHEF PORTAL SUITE</span>
+                <h3 class="display-lg text-white">Live Kitchen Display Board.</h3>
+                <p class="body-large text-[#86868b] leading-relaxed">
+                    Tap the interactive buttons on the Chef Board Simulator to transition the order from <b class="text-white">Pending</b> to <b class="text-white">Preparing</b> and then <b class="text-white">Ready</b>. Orders entered on phones immediately pop onto the screen with modifiers rendered in clear badges.
+                </p>
+                <div class="space-y-4 pt-4 border-t border-slate-800">
+                    <p class="text-sm text-[#86868b]"><span class="text-white font-bold">Instantly synced:</span> Orders route instantly to save wait times.</p>
+                    <p class="text-sm text-[#86868b]"><span class="text-white font-bold">Interactive Feedback:</span> Tap states to simulate live workflow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Real-Time Savings Estimator (Parchment Canvas) -->
+    <section id="estimator" class="bg-parchment py-24 px-6 lg:px-24">
+        <div class="max-w-5xl mx-auto text-center mb-16">
+            <span class="text-[12px] font-bold tracking-[0.2em] text-primary uppercase block mb-3">MARGIN RECOVERY</span>
+            <h2 class="display-lg text-ink">Estimate your monthly savings.</h2>
+            <p class="body-large text-slate-600 mt-4 max-w-2xl mx-auto">
+                Adjust the sliders below based on your restaurant's volume to see exactly how much DineWaves recovery engine can add back to your bottom line.
+            </p>
+        </div>
+
+        <!-- Interactive Calculator (Apple Configurator Style) -->
+        <div class="max-w-3xl mx-auto bg-white border border-hairline rounded-3xl p-8 lg:p-12 shadow-product grid grid-cols-1 md:grid-cols-2 gap-12 text-left">
+            <!-- Left Side Inputs -->
+            <div class="space-y-8">
+                <!-- Input 1 -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm font-bold text-ink">
+                        <label for="input-tables">Active Tables:</label>
+                        <span id="val-tables" class="text-primary font-black">30</span>
+                    </div>
+                    <input type="range" id="input-tables" min="10" max="150" value="30" step="5" oninput="calculateSavings()" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" />
+                </div>
+
+                <!-- Input 2 -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm font-bold text-ink">
+                        <label for="input-orders">Daily Orders Per Table:</label>
+                        <span id="val-orders" class="text-primary font-black">6</span>
+                    </div>
+                    <input type="range" id="input-orders" min="2" max="20" value="6" step="1" oninput="calculateSavings()" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" />
+                </div>
+
+                <!-- Input 3 -->
+                <div class="space-y-2">
+                    <div class="flex justify-between text-sm font-bold text-ink">
+                        <label for="input-ticket">Average Ticket Value (₹):</label>
+                        <span id="val-ticket" class="text-primary font-black">₹750</span>
+                    </div>
+                    <input type="range" id="input-ticket" min="300" max="3000" value="750" step="50" oninput="calculateSavings()" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" />
+                </div>
+            </div>
+
+            <!-- Right Side Output -->
+            <div class="bg-slate-50 rounded-2xl p-8 flex flex-col justify-between border border-hairline text-center md:text-left">
+                <div class="space-y-4">
+                    <span class="text-xs text-slate-500 font-black uppercase tracking-wider block">Estimated Monthly Earnings</span>
+                    <h3 id="savings-total" class="font-serif font-black text-4xl lg:text-5xl text-primary transition-all duration-300">₹33,750</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Calculated based on a conservative 2.5% increase in upsells and 15% faster table turnaround times with DineWaves self-ordering.
+                    </p>
+                </div>
+                <a href="#pricing" class="btn-primary mt-8 text-center">Unlock Your Margin</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Flat Pricing (White Canvas / Store Utility Card grid) -->
+    <section id="pricing" class="bg-canvas py-24 px-6 lg:px-24 text-center">
+        <div class="max-w-5xl mx-auto mb-16">
+            <span class="text-[12px] font-bold tracking-[0.2em] text-primary uppercase block mb-3">SIMPLE PLANS</span>
+            <h2 class="display-lg text-ink">Transparent flat pricing.</h2>
+            <p class="body-large text-slate-600 mt-4 max-w-2xl mx-auto">
+                No hidden setup fees, no per-order commission cuts. Select the tier that matches your restaurant's volume.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto text-left">
+            <!-- Plan 1 -->
+            <div class="border border-hairline bg-white rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                <div class="space-y-4">
+                    <h4 class="text-lg font-bold text-slate-400">Starter</h4>
+                    <p class="text-xs text-slate-500">Perfect for small bistros & local bakeries</p>
+                    <div class="py-4 border-y border-slate-100">
+                        <span class="font-serif font-black text-4xl text-ink">₹999</span>
+                        <span class="text-xs text-slate-400 font-bold block mt-1">/ month, billed flat</span>
+                    </div>
+                    <ul class="space-y-3 text-xs text-slate-600 pt-2">
+                        <li>• Unlimited digital menus & PDF layouts</li>
+                        <li>• Custom QR code generator</li>
+                        <li>• Basic insights & analytics</li>
+                    </ul>
+                </div>
+                <button class="btn-primary mt-8 text-center w-full">Choose Starter</button>
+            </div>
+
+            <!-- Plan 2 -->
+            <div class="border-2 border-primary bg-white rounded-3xl p-8 flex flex-col justify-between shadow-lg relative">
+                <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white text-[9px] font-black uppercase px-4 py-1.5 rounded-full tracking-widest">MOST POPULAR</span>
+                <div class="space-y-4">
+                    <h4 class="text-lg font-bold text-primary">Pro Standard</h4>
+                    <p class="text-xs text-slate-500">Complete table-ordering & smart suggestions</p>
+                    <div class="py-4 border-y border-slate-100">
+                        <span class="font-serif font-black text-4xl text-ink">₹2,499</span>
+                        <span class="text-xs text-slate-400 font-bold block mt-1">/ month, billed flat</span>
+                    </div>
+                    <ul class="space-y-3 text-xs text-slate-600 pt-2">
+                        <li>• Everything in Starter</li>
+                        <li>• Full self-ordering with checkout</li>
+                        <li>• Live Kitchen Display Board</li>
+                        <li>• Guest database & CRM logs</li>
+                    </ul>
+                </div>
+                <button class="btn-primary mt-8 text-center w-full">Choose Pro</button>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="border border-hairline bg-white rounded-3xl p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+                <div class="space-y-4">
+                    <h4 class="text-lg font-bold text-slate-400">Enterprise</h4>
+                    <p class="text-xs text-slate-500">For multi-location premium brands</p>
+                    <div class="py-4 border-y border-slate-100">
+                        <span class="font-serif font-black text-4xl text-ink">Custom</span>
+                        <span class="text-xs text-slate-400 font-bold block mt-1">tailored structure</span>
+                    </div>
+                    <ul class="space-y-3 text-xs text-slate-600 pt-2">
+                        <li>• Everything in Pro</li>
+                        <li>• Multi-location unified dashboard</li>
+                        <li>• Advanced CRM & targeting blast</li>
+                        <li>• 24/7 dedicated priority support</li>
+                    </ul>
+                </div>
+                <button class="btn-primary mt-8 text-center w-full">Contact Sales</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-parchment pt-16 pb-12 px-6 lg:px-24 border-t border-hairline text-[#7a7a7a]">
+        <div class="max-w-5xl mx-auto">
+            <p class="fine-print mb-4 leading-relaxed">
+                * Simulated monthly savings based on industry standards (2.5% smart upsells and 15% faster table-turn speed with DineWaves self-checkout system). Actual results vary by region, pricing model, and customer behavior. Billing is processed flat without commissions.
+            </p>
+            <div class="h-[1px] bg-[#e0e0e0] w-full my-6"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-xs space-y-4 md:space-y-0">
+                <span>Copyright © 2026 DineWaves Inc. All rights reserved.</span>
+                <div class="space-x-4">
+                    <a href="#" class="hover:text-ink">Privacy Policy</a>
+                    <a href="#" class="hover:text-ink">Terms of Use</a>
+                    <a href="#" class="hover:text-ink">Sales Policy</a>
+                    <a href="#" class="hover:text-ink">Legal</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Prototype Interactivity Scripts (Self-Contained) -->
+    <script>
+        // Category switching inside Phone Mockup simulator
+        function setMockCategory(cat) {
+            const cats = ['starters', 'mains', 'desserts'];
+            cats.forEach(c => {
+                const btn = document.getElementById('cat-' + c);
+                if (c === cat) {
+                    btn.className = "px-4 py-2 bg-primary text-white rounded-full text-xs font-semibold transition-all btn-press-scale shadow-sm";
+                } else {
+                    btn.className = "px-4 py-2 bg-slate-100 text-ink rounded-full text-xs font-semibold transition-all btn-press-scale hover:bg-slate-200";
+                }
+            });
+
+            const lists = ['starters-list', 'mains-list', 'desserts-list'];
+            lists.forEach(l => {
+                const els = document.getElementsByClassName(l);
+                for (let el of els) {
+                    if (l === cat + '-list') {
+                        el.classList.remove('hidden');
+                    } else {
+                        el.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // Add to Mock Cart
+        let currentMockCartValue = 0;
+        function addToMockCart(itemName, price) {
+            currentMockCartValue += price;
+            
+            // Update labels
+            document.getElementById('cart-item-name').innerText = itemName + " Added";
+            document.getElementById('mock-cart-count').innerText = "₹" + currentMockCartValue;
+            
+            // Micro scaling transform on badge
+            const badge = document.getElementById('mock-cart-count');
+            badge.style.transform = "scale(1.15)";
+            setTimeout(() => {
+                badge.style.transform = "scale(1.0)";
+            }, 150);
+        }
+
+        // Interactive KDS Simulator states
+        function updateKdsState(state) {
+            const statusBlock = document.getElementById('kds-order-status-block');
+            const stateBadge = document.getElementById('kds-state-badge');
+            const orderTime = document.getElementById('kds-order-time');
+            const kpiBadge = document.getElementById('kds-kpi-badge');
+            const pulse = document.getElementById('kds-alert-pulse');
+            const card = document.getElementById('kds-card-container');
+
+            if (state === 'preparing') {
+                stateBadge.innerText = 'COOKING';
+                stateBadge.className = "text-[9px] bg-blue-500/10 text-blue-600 font-extrabold px-2.5 py-1 rounded-full uppercase";
+                statusBlock.className = "bg-blue-50/50 p-4 rounded-2xl flex justify-between items-start border border-blue-100";
+                orderTime.innerText = "Started cooking just now";
+                kpiBadge.innerText = "PREPARING DISHES LIVE";
+                pulse.className = "w-2 h-2 rounded-full bg-blue-500 animate-pulse";
+            } else if (state === 'ready') {
+                stateBadge.innerText = 'READY';
+                stateBadge.className = "text-[9px] bg-green-500/10 text-green-600 font-extrabold px-2.5 py-1 rounded-full uppercase";
+                statusBlock.className = "bg-green-50/50 p-4 rounded-2xl flex justify-between items-start border border-green-100";
+                orderTime.innerText = "Order finalized & ready to serve";
+                kpiBadge.innerText = "Finalized websocket sync";
+                pulse.className = "w-2 h-2 rounded-full bg-green-500";
+                
+                // Success glow effect on card container
+                card.style.boxShadow = "0 30px 60px rgba(34, 197, 94, 0.2)";
+                setTimeout(() => {
+                    card.style.boxShadow = "0 20px 40px rgba(0,0,0,0.12)";
+                }, 1000);
+            }
+        }
+
+        // Real-Time Savings Estimator calculations
+        function calculateSavings() {
+            const tables = parseInt(document.getElementById('input-tables').value);
+            const orders = parseInt(document.getElementById('input-orders').value);
+            const ticket = parseInt(document.getElementById('input-ticket').value);
+
+            // Update visible label values
+            document.getElementById('val-tables').innerText = tables;
+            document.getElementById('val-orders').innerText = orders;
+            document.getElementById('val-ticket').innerText = '₹' + ticket.toLocaleString('en-IN');
+
+            // Calculation logic matching DineWaves savings metric:
+            const dailyRevenue = tables * orders * ticket;
+            const monthlyRevenue = dailyRevenue * 30;
+            const estimatedSavings = Math.round(monthlyRevenue * 0.025);
+
+            // Update Total with formatted currency
+            document.getElementById('savings-total').innerText = '₹' + estimatedSavings.toLocaleString('en-IN');
+        }
+
+        // Initialize savings on page load
+        calculateSavings();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1063 @@
+/* ============================================================
+   DineWaves — UI Polish Layer (additive, non-breaking)
+   Safe, global visual refinements layered on top of existing
+   Tailwind / inline styles. No layout-structural overrides.
+   ============================================================ */
+
+:root {
+  --dw-brand: #a62900;
+  --dw-brand-2: #d1420f;
+  --dw-brand-glow: rgba(166, 41, 0, 0.28);
+}
+
+/* Crisper text rendering everywhere */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Smooth anchor scrolling, but respect reduced-motion users */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Branded text selection */
+::selection {
+  background: var(--dw-brand-glow);
+  color: #3b0900;
+}
+
+/* Modern slim scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(166, 41, 0, 0.45) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--dw-brand), var(--dw-brand-2));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--dw-brand);
+  background-clip: padding-box;
+}
+
+/* Accessible, on-brand focus ring for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--dw-brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Gentle, consistent motion on interactive elements */
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    transition: color .18s ease, background-color .18s ease,
+                border-color .18s ease, box-shadow .22s ease,
+                transform .18s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  /* Subtle lift for primary call-to-action style buttons */
+  button:not(:disabled):hover,
+  a.btn:hover,
+  [role="button"]:not([aria-disabled="true"]):hover {
+    transform: translateY(-1px);
+  }
+  button:not(:disabled):active,
+  a.btn:active,
+  [role="button"]:active {
+    transform: translateY(0);
+  }
+}
+
+/* Softer, richer default shadows for rounded card-like blocks
+   (only applies where a shadow already exists via utility class) */
+.shadow-lg, .shadow-xl, .shadow-2xl {
+  box-shadow: 0 18px 45px -18px rgba(15, 23, 42, 0.30) !important;
+}
+
+/* Images fade/scale nicely on hover inside cards */
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover img,
+  .card:hover img {
+    transform: scale(1.03);
+  }
+  .group img,
+  .card img {
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+/* Nicer disabled state */
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: .65;
+}
+
+/* ==========================================================================
+   Interactive 3D Parallax Scene
+   ========================================================================== */
+.hero__scene {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.hero__scene-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Base layering classes */
+.scene-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Glassmorphism utility card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+}
+
+/* Layer 1: Glow background */
+.scene-glow {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(166, 41, 0, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+/* Layer 2: Dashboard card */
+.scene-layer--dashboard {
+  transform: translate3d(0, 0, 20px);
+  z-index: 2;
+}
+.dashboard-card {
+  width: 280px;
+  padding: 16px;
+  border-radius: 18px;
+  position: absolute;
+  top: 40px;
+  left: -20px;
+  pointer-events: auto;
+}
+.dashboard-card__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 8px;
+}
+.dashboard-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dashboard-card__title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #475569;
+  margin-left: 4px;
+}
+.dashboard-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.dashboard-metric__label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}
+.dashboard-metric__value {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.dashboard-metric__badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #15803d;
+}
+.dashboard-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4px;
+  height: 50px;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.05);
+}
+.chart-bar {
+  flex: 1;
+  background: rgba(166, 41, 0, 0.15);
+  border-radius: 3px 3px 0 0;
+  min-height: 4px;
+}
+.chart-bar--active {
+  background: var(--dw-brand);
+}
+
+/* Layer 3: Phone Mockup */
+.scene-layer--phone {
+  transform: translate3d(0, 0, 60px);
+  z-index: 3;
+}
+.phone-mockup {
+  width: 250px;
+  height: 460px;
+  border-radius: 36px;
+  background: #0f172a;
+  padding: 10px;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.22);
+  pointer-events: auto;
+}
+.phone-mockup__frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fdfdfd;
+  position: relative;
+}
+.phone-mockup__notch {
+  width: 110px;
+  height: 18px;
+  background: #0f172a;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  z-index: 200; /* Float high above the status bar and success overlays */
+}
+.phone-mockup__screen {
+  width: 100%;
+  height: 100%;
+  overflow-y: hidden;
+  position: relative;
+}
+.phone-screen-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 30px; /* Fully clears the 24px status bar with premium breathing room */
+  background: #f8fafc;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.phone-screen-content::-webkit-scrollbar {
+  display: none;
+}
+
+.phone-restaurant-banner {
+  height: 100px;
+  background-size: cover;
+  background-position: center;
+  width: auto;
+  margin: 12px 12px 0 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.03);
+  flex-shrink: 0; /* Prevent compression under flex layout */
+}
+
+.phone-restaurant-card {
+  background: white;
+  margin: 10px 12px 12px 12px; /* Set to clean positive margin to completely eliminate overlap and clipping bugs */
+  padding: 12px 14px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0,0,0,0.03);
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* Prevent compression under flex layout */
+}
+.phone-restaurant-title {
+  font-size: 13px;
+  font-weight: 900;
+  color: #0f172a;
+}
+.phone-restaurant-meta {
+  font-size: 8.5px;
+  color: #64748b;
+  margin-top: 3px;
+  font-weight: 600;
+}
+.phone-restaurant-delivery {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--dw-brand);
+  margin-top: 4px;
+}
+.phone-category-slider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 12px 12px 12px; /* Proper margin top and bottom to avoid category overlaps */
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+  flex-shrink: 0; /* Prevent compression under flex layout */
+}
+.phone-category-slider::-webkit-scrollbar {
+  display: none;
+}
+.phone-category-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  background: white;
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 20px;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.phone-category-pill.active {
+  background: var(--dw-brand);
+  color: white;
+  border-color: var(--dw-brand);
+}
+
+.phone-menu-items-list {
+  padding-bottom: 60px;
+  flex-shrink: 0; /* Prevent compression under flex layout */
+}
+.phone-menu-item-gourmet {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: white;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  transition: background-color 0.2s ease;
+}
+.phone-menu-item-gourmet:hover {
+  background-color: #fafbfc;
+}
+.phone-menu-item__details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.phone-menu-item__tag {
+  font-size: 7.5px;
+  font-weight: 800;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+}
+.phone-menu-item__name {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+}
+.phone-menu-item__price {
+  font-size: 11px;
+  font-weight: 800;
+  color: #334155;
+  margin-top: 4px;
+}
+.phone-menu-item__desc {
+  font-size: 8px;
+  color: #64748b;
+  margin-top: 4px;
+  line-height: 1.3;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.phone-menu-item__right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.phone-menu-item__photo {
+  width: 62px;
+  height: 62px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.phone-status-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-size: 8px;
+  font-weight: 800;
+  color: #0f172a; /* Dark slate color for legibility on light background status bar */
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+.phone-status-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.phone-add-btn-wrapper {
+  position: relative;
+  margin-top: -12px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+}
+.phone-add-btn-premium {
+  width: 58px;
+  height: 22px;
+  background: white;
+  border: 1px solid var(--dw-brand);
+  border-radius: 6px;
+  color: var(--dw-brand);
+  font-size: 9px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(166, 41, 0, 0.12);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+  letter-spacing: 0.5px;
+}
+.phone-add-btn-premium:active {
+  transform: scale(0.9);
+}
+.phone-add-btn-premium.has-qty {
+  background: var(--dw-brand);
+  color: white;
+  justify-content: space-between;
+  padding: 0 6px;
+  width: 64px;
+}
+.phone-qty-btn {
+  font-size: 11px;
+  font-weight: 800;
+  width: 14px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+  transition: opacity 0.15s ease;
+}
+.phone-qty-btn:hover {
+  opacity: 1;
+}
+
+.phone-cart-bar-sliding {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: var(--dw-brand);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(166, 41, 0, 0.35);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 100;
+  transform: translateY(0);
+  cursor: pointer;
+}
+.phone-cart-bar-sliding:active {
+  transform: scale(0.97);
+}
+.phone-cart-bar-sliding.hidden {
+  transform: translateY(60px);
+  opacity: 0;
+  pointer-events: none;
+}
+.phone-cart-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.phone-cart-divider {
+  opacity: 0.5;
+  font-weight: 300;
+}
+
+.phone-success-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scale(0.9) translateY(40px);
+  opacity: 0;
+  pointer-events: none;
+}
+.phone-success-overlay.active {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.phone-success-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  animation: celebrate 0.6s ease infinite alternate;
+}
+@keyframes celebrate {
+  0% { transform: scale(1) rotate(-5deg); }
+  100% { transform: scale(1.15) rotate(5deg); }
+}
+.phone-success-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+.phone-success-subtitle {
+  font-size: 9.5px;
+  color: #64748b;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+.phone-success-btn {
+  background: var(--dw-brand);
+  color: white;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(166, 41, 0, 0.25);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.phone-success-btn:active {
+  transform: scale(0.95);
+}
+
+/* Authentic Veg Indicator (green square with green dot) */
+.veg-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #22c55e;
+  padding: 1.5px;
+  border-radius: 2px;
+  background: white;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.veg-indicator::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* Authentic Non-Veg Indicator (red square with red dot) */
+.nonveg-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #ef4444;
+  padding: 1.5px;
+  border-radius: 2px;
+  background: white;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.nonveg-indicator::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+/* Layer 4: Notifications */
+.scene-layer--notif-1 {
+  transform: translate3d(0, 0, 80px);
+  z-index: 4;
+}
+.scene-layer--notif-2 {
+  transform: translate3d(0, 0, 90px);
+  z-index: 5;
+}
+.notif-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  position: absolute;
+  pointer-events: auto;
+}
+.scene-layer--notif-1 .notif-card {
+  top: 110px;
+  right: -30px;
+}
+.scene-layer--notif-2 .notif-card {
+  bottom: 140px;
+  left: -40px;
+}
+.notif-card__icon {
+  font-size: 18px;
+}
+.notif-card__text {
+  display: flex;
+  flex-direction: column;
+}
+.notif-card__text strong {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #1e293b;
+}
+.notif-card__text span {
+  font-size: 8.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+.notif-card--success {
+  background: rgba(240, 253, 244, 0.85);
+  border-color: rgba(74, 222, 128, 0.4);
+}
+
+/* Layer 5: QR floating element */
+.scene-layer--qr {
+  transform: translate3d(0, 0, 50px);
+  z-index: 3;
+}
+.qr-float {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 18px;
+  position: absolute;
+  bottom: 25px;
+  right: -25px;
+  pointer-events: auto;
+}
+.qr-float span {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #334155;
+}
+
+/* 3D floating keyframe animations (continuous idle movement for maximum realism) */
+@keyframes dashboardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes notif1Float {
+  0%, 100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-12px) rotate(-1deg); }
+}
+@keyframes notif2Float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes qrFloatAnim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-layer--dashboard { animation: dashboardFloat 6s ease-in-out infinite; }
+  .scene-layer--phone { animation: phoneFloat 7s ease-in-out infinite 0.5s; }
+  .scene-layer--notif-1 { animation: notif1Float 8s ease-in-out infinite 0.2s; }
+  .scene-layer--notif-2 { animation: notif2Float 9s ease-in-out infinite 0.7s; }
+  .scene-layer--qr { animation: qrFloatAnim 6.5s ease-in-out infinite 0.3s; }
+}
+
+/* Responsiveness adjustments with premium styling updates for small screens */
+@media (max-width: 640px) {
+  .hero__scene {
+    transform: scale(0.85);
+  }
+}
+@media (max-width: 480px) {
+  .hero__scene {
+    transform: scale(0.75); /* slightly larger for better readability */
+  }
+  /* Enhance mobile visual balance */
+  .dashboard-card {
+    left: -8px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.88); /* higher opacity on mobile for better text contrast */
+  }
+  .phone-mockup {
+    width: 230px; /* slightly more compact on tiny screens */
+    height: 430px;
+    border-radius: 32px;
+  }
+  .scene-layer--notif-1 .notif-card {
+    right: -10px;
+    padding: 8px 12px;
+  }
+  .scene-layer--notif-2 .notif-card {
+    left: -10px;
+    padding: 8px 12px;
+  }
+  .qr-float {
+    right: -10px;
+    padding: 10px;
+  }
+}
+
+/* ============================================================
+   NAVBAR OVERFLOW FIX — prevent 2-line wrap on 900–1200px
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 1279px) {
+  /* Force navbar links to a single line; shrink label spacing */
+  header nav#main-nav {
+    gap: 1.15rem !important;
+    flex-wrap: nowrap !important;
+  }
+  header nav#main-nav a {
+    white-space: nowrap;
+    letter-spacing: 0.08em !important;
+    font-size: 10.5px !important;
+  }
+  /* Hide the "Get Started" duplicate button in this range (Sign Up already in nav) */
+  header .flex.items-center.gap-4 > a[href="/pricing.html"] {
+    display: none !important;
+  }
+  header .flex.items-center.gap-4 { gap: 0.5rem !important; }
+  header > div.flex.justify-between {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  /* Comfortable spacing on real desktops */
+  header nav#main-nav { flex-wrap: nowrap !important; }
+  header nav#main-nav a { white-space: nowrap; }
+}
+
+/* Hide currency dropdown chevron overflow on narrow desktops */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #currency-toggle-btn { display: none !important; }
+}
+
+/* ============================================================
+   FLOATING WHATSAPP BUTTON — inserted via JS on every page
+   ============================================================ */
+.dw-whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #25D366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45), 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  pointer-events: none;
+  overflow: hidden;
+}
+.dw-whatsapp-float.dw-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.dw-whatsapp-float:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 16px 40px rgba(37, 211, 102, 0.55), 0 4px 12px rgba(0,0,0,0.18);
+}
+.dw-whatsapp-float svg {
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  max-width: 30px;
+  max-height: 30px;
+  display: block;
+  color: #ffffff;
+  fill: #ffffff;
+}
+.dw-whatsapp-float svg path { fill: #ffffff; }
+.dw-whatsapp-float .dw-wa-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid rgba(37, 211, 102, 0.5);
+  animation: dw-wa-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes dw-wa-pulse {
+  0%   { transform: scale(0.9); opacity: 0.9; }
+  70%  { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dw-whatsapp-float, .dw-whatsapp-float .dw-wa-pulse { animation: none !important; transition: none !important; }
+}
+@media (max-width: 640px) {
+  .dw-whatsapp-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+  .dw-whatsapp-float svg { width: 26px; height: 26px; min-width: 26px; min-height: 26px; max-width: 26px; max-height: 26px; }
+}
+
+/* Reply-time chip that appears above the WhatsApp button */
+.dw-wa-reply-chip {
+  position: fixed;
+  right: 88px;
+  bottom: 30px;
+  z-index: 60;
+  background: #1a1c1c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+.dw-wa-reply-chip.dw-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (max-width: 640px) {
+  .dw-wa-reply-chip { display: none; }
+}
+
+/* ============================================================
+   COOKIE CONSENT BANNER
+   ============================================================ */
+.dw-cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 70;
+  max-width: 720px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid rgba(133, 28, 0, 0.15);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px -20px rgba(0,0,0,0.25), 0 4px 12px rgba(0,0,0,0.08);
+  padding: 14px 18px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.32s cubic-bezier(.22,1,.36,1), transform 0.32s cubic-bezier(.22,1,.36,1);
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.dw-cookie-banner.dw-cookie-visible { opacity: 1; transform: translateY(0); }
+.dw-cookie-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.dw-cookie-text {
+  flex: 1 1 260px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #1a1c1c;
+}
+.dw-cookie-text strong { color: #851c00; font-weight: 700; }
+.dw-cookie-link {
+  color: #851c00;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dw-cookie-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.dw-cookie-btn {
+  border: none;
+  cursor: pointer;
+  padding: 9px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 9px;
+  font-family: inherit;
+  transition: transform 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+.dw-cookie-btn--primary {
+  background: #851c00;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(133, 28, 0, 0.22);
+}
+.dw-cookie-btn--primary:hover { background: #5a1300; transform: translateY(-1px); }
+.dw-cookie-btn--ghost {
+  background: transparent;
+  color: #59413b;
+  border: 1px solid #e2bfb6;
+}
+.dw-cookie-btn--ghost:hover { background: #faf9f6; color: #1a1c1c; }
+@media (prefers-reduced-motion: reduce) {
+  .dw-cookie-banner, .dw-cookie-btn { transition: none !important; }
+}
+@media (max-width: 480px) {
+  .dw-cookie-banner { padding: 12px 14px; border-radius: 14px; }
+  .dw-cookie-text { font-size: 12.5px; }
+  .dw-cookie-actions { width: 100%; justify-content: flex-end; }
+}
+
+/* ============================================================
+   PERFORMANCE — image defaults for lazy-loaded assets.
+   Any <img loading="lazy"> with explicit width/height auto-gets
+   CLS-safe intrinsic sizing.
+   ============================================================ */
+img[loading="lazy"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+img[fetchpriority="high"] { content-visibility: visible; }
+
+/* ============================================================
+   PRINT MEDIA STYLES — Exclude CTA and interactive items
+   ============================================================ */
+@media print {
+  .dw-whatsapp-float,
+  .dw-wa-reply-chip,
+  .dw-cookie-banner {
+    display: none !important;
+  }
+}
+
+
+
+/* ============================================================
+   SITE FOOTER — brand social buttons
+   Shared by every page so the footer looks identical sitewide.
+   Each button sets its own brand colour via --dw-social-hover.
+   ============================================================ */
+.dw-social {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #64748b;
+  transition: transform .25s ease, box-shadow .25s ease, background .35s ease, color .25s ease;
+}
+
+.dw-social:hover,
+.dw-social:focus-visible {
+  background: var(--dw-social-hover);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -10px rgba(15, 23, 42, .25);
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-social { transition: background .2s ease, color .2s ease; }
+  .dw-social:hover,
+  .dw-social:focus-visible { transform: none; }
+}
