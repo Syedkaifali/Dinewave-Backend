@@ -1107,7 +1107,7 @@ function rsSec(id, btn) {
   document.querySelectorAll('.rs-section').forEach(s => s.classList.remove('active'));
   g('rssec-' + id).classList.add('active');
   if (btn) { document.querySelectorAll('.nb').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
-  const T = { overview: 'Overview', orders: 'Incoming Orders', 'order-history': 'Order History', menu: 'Edit Menu', info: 'Restaurant Info', qr: 'QR Code', team: 'Team Management', settings: 'Settings', customers: 'Customers CRM' };
+  const T = { overview: 'Overview', orders: 'Incoming Orders', 'order-history': 'Order History', menu: 'Edit Menu', info: 'Restaurant Info', themes: 'Menu Themes', qr: 'QR Code', team: 'Team Management', settings: 'Settings', customers: 'Customers CRM' };
   g('rs-bc').textContent = T[id] || id;
   if (id === 'orders') {
     loadActiveOrders();
@@ -1121,6 +1121,7 @@ function rsSec(id, btn) {
   }
   if (id === 'menu') { loadMenu(); initMenuSettingsUI(); }
   if (id === 'info') populateInfoForm();
+  if (id === 'themes') populateThemeSelector();
   if (id === 'qr') {
     genQR('rs-qr-main', menuURL(), 210);
     g('rs-qr-url').textContent = menuURL();
@@ -2407,15 +2408,59 @@ window.handleItemImageUpload = async function(input) {
   }
 };
 
+function populateThemeSelector() {
+  if (!RESTAURANT) return;
+  const currentStyle = RESTAURANT.theme || RESTAURANT.style || 'classic';
+  document.querySelectorAll('#ri-styles .sty').forEach(o => o.classList.toggle('sel', o.dataset.s === currentStyle));
+  const disp = g('ri-current-theme-display');
+  if (disp) {
+    const selEl = document.querySelector('#ri-styles .sty.sel .sty-lbl');
+    disp.textContent = selEl ? selEl.textContent.trim() : (currentStyle.charAt(0).toUpperCase() + currentStyle.slice(1));
+  }
+}
+
 function populateInfoForm() {
   if (!RESTAURANT) return;
   const f = ['name', 'type', 'tagline', 'address', 'phone', 'hours', 'website'];
   f.forEach(k => { const e = g('ri-' + k); if (e) e.value = RESTAURANT[k] || ''; });
   const currentColor = RESTAURANT.brand_color || RESTAURANT.color || '#C8411A';
-  const currentStyle = RESTAURANT.theme || RESTAURANT.style || 'classic';
   document.querySelectorAll('#ri-colors .sw').forEach(d => d.classList.toggle('sel', d.dataset.c === currentColor));
-  document.querySelectorAll('#ri-styles .sty').forEach(o => o.classList.toggle('sel', o.dataset.s === currentStyle));
   document.querySelectorAll('#ri-cur .cur-btn').forEach(b => b.classList.toggle('sel', b.dataset.c === (RESTAURANT.currency || '₹')));
+  populateThemeSelector();
+}
+
+async function saveThemeApi() {
+  if (!RESTAURANT) return;
+  const selectedTheme = document.querySelector('#ri-styles .sty.sel')?.dataset.s || RESTAURANT.theme || 'classic';
+  const name = RESTAURANT.name || v('ri-name') || 'Restaurant';
+  const phone = RESTAURANT.phone || v('ri-phone') || '';
+
+  const data = {
+    name: name.trim(),
+    type: (RESTAURANT.type || v('ri-type') || '').trim(),
+    tagline: (RESTAURANT.tagline || v('ri-tagline') || '').trim(),
+    address: (RESTAURANT.address || v('ri-address') || '').trim(),
+    phone: phone.trim(),
+    hours: (RESTAURANT.hours || v('ri-hours') || '').trim(),
+    website: (RESTAURANT.website || v('ri-website') || '').trim(),
+    currency: document.querySelector('#ri-cur .cur-btn.sel')?.dataset.c || RESTAURANT.currency || '₹',
+    brand_color: document.querySelector('#ri-colors .sw.sel')?.dataset.c || RESTAURANT.brand_color || '#C8411A',
+    theme: selectedTheme
+  };
+
+  try {
+    await api('PUT', `/api/restaurants/${RESTAURANT.id}/info`, data);
+    RESTAURANT = {
+      ...RESTAURANT,
+      ...data,
+      brand_color: data.brand_color,
+      theme: data.theme
+    };
+    populateThemeSelector();
+    toast('Menu theme saved successfully ✓', 'ok');
+  } catch (err) {
+    toast(`Failed to save theme: ${err.message}`, 'err');
+  }
 }
 
 async function saveInfoApi() {

@@ -606,6 +606,12 @@
           </svg>
           Restaurant Info
         </button>
+        <button class="nb" id="rnb-themes" onclick="rsSec('themes',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+          Menu Themes
+        </button>
         <button class="nb" id="rnb-qr" onclick="rsSec('qr',this)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="5" height="5" />
@@ -1337,263 +1343,316 @@
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- RIGHT COLUMN: CHIC MENU THEME PREVIEW & CUSTOMIZER -->
-            <div style="display: flex; flex-direction: column; gap: 20px;">
-              <div class="card" style="border: 1.5px solid var(--border); box-shadow: var(--sh1); border-radius: 16px;">
-                <div class="card-hd" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;">
-                  <span style="font-family:'Playfair Display',serif; font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 8px;">
-                    <span class="material-symbols-outlined" style="color:var(--brand); font-weight: 700;">style</span> Premium Menu Themes
-                  </span>
-                  <span class="pill pill-brand" style="font-size:10px; font-weight:700;">DESIGNER PRESETS ENABLED</span>
-                </div>
-
-                <div class="form-group" style="margin-bottom:0">
-                  <label class="label" style="margin-bottom:12px;">Select custom layout &amp; typography</label>
-                  <div class="style-grid" id="ri-styles" style="grid-template-columns: repeat(3, 1fr) !important; gap: 10px;">
-                    <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#f1f5f9,transparent);">
-                      <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#475569">Starter · Free</span>
-                      <span style="flex:1;height:1px;background:#e2e8f0"></span>
-                      <span style="font:600 10px/1 'Inter',sans-serif;color:#94a3b8;letter-spacing:.12em;text-transform:uppercase">Included with every plan</span>
-                    </div>
-                    <div class="sty" data-s="classic" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#FFF8F0"><span
-                          style="font-family:'Playfair Display',serif;font-size:12px;font-style:italic;color:#5C4520">Classic</span>
-                      </div>
-                      <div class="sty-lbl">🍂 Classic</div>
-                    </div>
-                    <div class="sty" data-s="dark" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#1C1C2E"><span
-                          style="font-family:'Playfair Display',serif;font-size:12px;color:#C0A86E">Dark</span></div>
-                      <div class="sty-lbl">🖤 Dark</div>
-                    </div>
-                    <div class="sty" data-s="minimal" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#fff"><span
-                          style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#1C1A18">MINIMAL</span>
-                      </div>
-                      <div class="sty-lbl">◻ Minimal</div>
-                    </div>
-                    <div class="sty" data-s="rustic" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#F5E6C8"><span
-                          style="font-family:'Playfair Display',serif;font-size:12px;color:#5C3A10">Rustic</span></div>
-                      <div class="sty-lbl">🏡 Rustic</div>
-                    </div>
-                    <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#fef3c7,transparent);">
-                      <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#92400e">Pro · Designer</span>
-                      <span style="flex:1;height:1px;background:#fde68a"></span>
-                      <span style="font:600 10px/1 'Inter',sans-serif;color:#b45309;letter-spacing:.12em;text-transform:uppercase">Pro plan and above</span>
-                    </div>
-                    <div class="sty" data-s="modern-dark" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#0B0E14"><span
-                          style="font-family:'DM Sans',sans-serif;font-size:11px;color:#FFF;font-weight:700">MODERN</span></div>
-                      <div class="sty-lbl">🍔 Modern Dark</div>
-                    </div>
-                    <div class="sty" data-s="vintage-sage" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#F9F6F0"><span
-                          style="font-family:'Playfair Display',serif;font-size:11px;color:#4E6E58;font-weight:700">Sage</span></div>
-                      <div class="sty-lbl">🌿 Vintage Sage</div>
-                    </div>
-                    <div class="sty" data-s="premium-card" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#0D1117"><span
-                          style="font-family:'DM Sans',sans-serif;font-size:10px;color:#FFF;font-weight:700;transform:skewX(-8deg);display:inline-block">PREMIUM</span></div>
-                      <div class="sty-lbl">✨ Premium Card</div>
-                    </div>
-                    <div class="sty" data-s="luxury-cream" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#9A6B56"><span
-                          style="font-family:'Playfair Display',serif;font-size:10px;color:#F9F6F0;font-weight:700;display:inline-block">CREAM</span></div>
-                      <div class="sty-lbl">✨ Luxury Cream</div>
-                    </div>
-                    <div class="sty" data-s="white-glass" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:linear-gradient(135deg,#F0EBE3 0%,#FFFFFF 60%,#F0EBE3 100%);border:1px solid rgba(197,164,126,0.25)"><span
-                          style="font-family:'Cormorant Garamond',serif;font-size:11px;color:#C5A47E;font-weight:700;display:inline-block;text-shadow:0 1px 2px rgba(197,164,126,0.15)">GLASS</span></div>
-                      <div class="sty-lbl">💎 White Glass</div>
-                    </div>
-                    <div class="sty" data-s="sunset-blush" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#1a0f14;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px">
-                        <span style="grid-column:1/-1;height:8px;background:#c8411a;border-radius:2px"></span>
-                        <span style="aspect-ratio:3/4;background:#f4ebe6;border-radius:2px"></span>
-                        <span style="aspect-ratio:3/4;background:#fff9f6;border-radius:2px"></span>
-                      </div>
-                      <div class="sty-lbl">📰 Sunset Blush</div>
-                    </div>
-                    <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#f3e8ff,transparent);">
-                      <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b21a8">Premium · Editorial</span>
-                      <span style="flex:1;height:1px;background:#e9d5ff"></span>
-                      <span style="font:600 10px/1 'Inter',sans-serif;color:#7e22ce;letter-spacing:.12em;text-transform:uppercase">Search · Sort · Filter included</span>
-                    </div>
-                    <div class="sty" data-s="imperial-onyx" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:linear-gradient(180deg,#faf6ee 0%,#f3ecde 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative">
-                        <span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#b89766"></span>
-                        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#0b0b0f;font-weight:600;letter-spacing:.5px">Imperial</span>
-                        <span style="font-family:'Inter',sans-serif;font-size:7px;letter-spacing:3px;color:#b89766;font-weight:600;text-transform:uppercase">ONYX</span>
-                        <span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#b89766"></span>
-                      </div>
-                      <div class="sty-lbl">👑 Imperial Onyx</div>
-                    </div>
-                    <div class="sty" data-s="arabian-nights" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:linear-gradient(160deg,#0d2a35 0%,#134e5e 100%);display:flex;align-items:center;justify-content:center;position:relative">
-                        <span style="font-family:'Cormorant Garamond',serif;font-size:13px;color:#fbf6e9;font-weight:700;letter-spacing:.5px">Layali</span>
-                        <span style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);color:#c9a44c;font-size:9px;letter-spacing:4px">✦ ✧ ✦</span>
-                      </div>
-                      <div class="sty-lbl">🕌 Arabian Nights</div>
-                    </div>
-                    <div class="sty" data-s="cafe-bistro" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#1c2a23;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">
-                        <span style="font-family:'Caveat',cursive;font-size:18px;color:#fbf6ea;font-weight:700;line-height:1">Café</span>
-                        <span style="font-family:'Karla',sans-serif;font-size:7px;letter-spacing:3px;color:#d6a544;font-weight:700">BISTRO</span>
-                      </div>
-                      <div class="sty-lbl">☕ Café Bistro</div>
-                    </div>
-                    <div class="sty" data-s="coastal-resort" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:linear-gradient(180deg,#4fb3b8 0%,#0e3a4a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center">
-                        <span style="font-family:'Marcellus',serif;font-size:13px;color:#fff;letter-spacing:1.5px">COASTAL</span>
-                        <span style="width:18px;height:2px;background:#ef7c5c;margin-top:4px;border-radius:2px"></span>
-                      </div>
-                      <div class="sty-lbl">🌴 Coastal Resort</div>
-                    </div>
-                    <div class="sty" data-s="grand-hotel" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#6b1422;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative">
-                        <span style="position:absolute;top:6px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#d8b56b"></span>
-                        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:#fbf6ec;font-weight:600">Grand</span>
-                        <span style="font-family:'Marcellus',serif;font-size:7px;color:#d8b56b;letter-spacing:4px">HOTEL</span>
-                        <span style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#d8b56b"></span>
-                      </div>
-                      <div class="sty-lbl">🏨 Grand Hotel</div>
-                    </div>
-                    <div class="sty" data-s="tokyo-izakaya" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#1a1815;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative">
-                        <span style="font-family:'Shippori Mincho',serif;font-size:14px;color:#f6f1e6;font-weight:700">Tokyo</span>
-                        <span style="width:22px;height:3px;background:#c2362a;border-radius:1px"></span>
-                        <span style="font-family:'Zen Maru Gothic',sans-serif;font-size:7px;color:rgba(246,241,230,.7);letter-spacing:3px">IZAKAYA</span>
-                      </div>
-                      <div class="sty-lbl">🏮 Tokyo Izakaya</div>
-                    </div>
-                    <div class="sty" data-s="french-patisserie" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:linear-gradient(180deg,#fffaf2 0%,#fbf0e0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0">
-                        <span style="color:#d18585;font-size:12px">✿</span>
-                        <span style="font-family:'Marck Script',cursive;font-size:18px;color:#4a352a;line-height:1">Patisserie</span>
-                      </div>
-                      <div class="sty-lbl">🥐 French Patisserie</div>
-                    </div>
-
-                    <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#e0f2fe,transparent);">
-                      <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#0c4a6e">Premium · Signature</span>
-                      <span style="flex:1;height:1px;background:#bae6fd"></span>
-                      <span style="font:600 10px/1 'Inter',sans-serif;color:#0369a1;letter-spacing:.12em;text-transform:uppercase">Distinct layouts · Table-ordering ready</span>
-                    </div>
-                    <div class="sty" data-s="aurora-glass" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:radial-gradient(circle at 30% 30%,#5b21b6,transparent 60%),radial-gradient(circle at 70% 70%,#db2777,transparent 60%),#0a0a18;display:flex;align-items:center;justify-content:center;position:relative">
-                        <span style="background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:4px 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:#fff">Glass</span>
-                      </div>
-                      <div class="sty-lbl">💠 Aurora Glass</div>
-                    </div>
-                    <div class="sty" data-s="gallery-grid" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#f5f5f5;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px">
-                        <span style="background:#fb7185;border-radius:4px;aspect-ratio:1"></span>
-                        <span style="background:#fdba74;border-radius:4px;aspect-ratio:1"></span>
-                        <span style="background:#a7f3d0;border-radius:4px;aspect-ratio:1"></span>
-                        <span style="background:#93c5fd;border-radius:4px;aspect-ratio:1"></span>
-                      </div>
-                      <div class="sty-lbl">🖼️ Gallery Grid</div>
-                    </div>
-                    <div class="sty" data-s="bento-mosaic" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#f4f1ec;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:6px">
-                        <span style="grid-row:1/-1;background:linear-gradient(135deg,#fb923c,#ff5a36);border-radius:5px"></span>
-                        <span style="background:#fff;border:1px solid #e7e2da;border-radius:5px"></span>
-                        <span style="background:#fff;border:1px solid #e7e2da;border-radius:5px"></span>
-                      </div>
-                      <div class="sty-lbl">🍱 Bento Mosaic</div>
-                    </div>
-                    <div class="sty" data-s="magazine-spread" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#faf6ee;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;position:relative">
-                        <span style="position:absolute;top:0;left:0;right:0;height:2px;background:#181410"></span>
-                        <span style="font-family:'Playfair Display',serif;font-weight:800;font-size:18px;color:#181410;line-height:1">Maison</span>
-                        <span style="font-family:'Inter',sans-serif;font-size:6px;letter-spacing:3px;color:#c33d3d;font-weight:700;margin-top:3px">EDITORIAL</span>
-                      </div>
-                      <div class="sty-lbl">📰 Magazine Spread</div>
-                    </div>
-                    <div class="sty" data-s="bistro-bookfold" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:radial-gradient(ellipse at top,#1e1408,#0a0704);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden">
-                        <!-- Arch shape -->
-                        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:52px;border:1.5px solid rgba(201,165,90,0.6);border-radius:50px 50px 6px 6px;background:linear-gradient(170deg,#fefcf5,#f4edd8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 4px">
-                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#3a0f14;font-weight:700;letter-spacing:.1em;text-transform:uppercase">SOUPE</span>
-                          <span style="width:28px;height:0.5px;background:rgba(201,165,90,0.4)"></span>
-                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#3a0f14;font-weight:700;letter-spacing:.1em;text-transform:uppercase">FOIE GRAS</span>
-                          <span style="width:28px;height:0.5px;background:rgba(201,165,90,0.4)"></span>
-                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#3a0f14;font-weight:700;letter-spacing:.1em;text-transform:uppercase">TARTE</span>
-                        </div>
-                        <!-- Gold glow -->
-                        <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
-                          <span style="width:14px;height:5px;border:1px solid rgba(201,165,90,0.5);border-radius:999px;font-size:3px;color:#c9a55a;display:flex;align-items:center;justify-content:center">Starters</span>
-                          <span style="width:14px;height:5px;border:1px solid rgba(201,165,90,0.5);border-radius:999px;font-size:3px;color:#c9a55a;display:flex;align-items:center;justify-content:center">Mains</span>
-                        </div>
-                      </div>
-                      <div class="sty-lbl">📖 Bistro Bookfold</div>
-                    </div>
-                    <div class="sty" data-s="classic-arched" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:linear-gradient(150deg,#2b1a0c,#0d0905);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
-                        <div style="width:55px;height:58px;border:2px double #b8945a;border-radius:50px 50px 7px 7px;background:#fcfaf5;box-shadow:0 8px 18px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
-                          <span style="font-family:'Cormorant Garamond',serif;font-size:9px;font-weight:700;color:#6b1d0f">MAISON</span><span style="width:30px;height:1px;background:#b8945a"></span><span style="font-family:'Cormorant Garamond',serif;font-size:6px;color:#3a2212">Tap to flip</span>
-                        </div>
-                      </div>
-                      <div class="sty-lbl">📖 Classic Flip Menu</div>
-                    </div>
-                    <div class="sty" data-s="elegant-noir-bookfold" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:linear-gradient(135deg,#f8fafc 0%,#f0f4f8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden">
-                        <!-- Arch shape with blue -->
-                        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:52px;border:1.5px solid rgba(30,90,160,0.6);border-radius:50px 50px 6px 6px;background:linear-gradient(170deg,#f0f4f8,#e8f0f8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 4px">
-                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#0d3a5c;font-weight:700;letter-spacing:.1em;text-transform:uppercase">ENTRÉE</span>
-                          <span style="width:28px;height:0.5px;background:rgba(30,90,160,0.4)"></span>
-                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#0d3a5c;font-weight:700;letter-spacing:.1em;text-transform:uppercase">PLAT</span>
-                          <span style="width:28px;height:0.5px;background:rgba(30,90,160,0.4)"></span>
-                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#0d3a5c;font-weight:700;letter-spacing:.1em;text-transform:uppercase">DESSERT</span>
-                        </div>
-                        <!-- Blue glow -->
-                        <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
-                          <span style="width:14px;height:5px;border:1px solid rgba(30,90,160,0.5);border-radius:999px;font-size:3px;color:#1e5aa0;display:flex;align-items:center;justify-content:center">Starters</span>
-                          <span style="width:14px;height:5px;border:1px solid rgba(30,90,160,0.5);border-radius:999px;font-size:3px;color:#1e5aa0;display:flex;align-items:center;justify-content:center">Mains</span>
-                        </div>
-                      </div>
-                      <div class="sty-lbl">✨ Elegant Noir</div>
-                    </div>
-                    <div class="sty" data-s="warm-cream-bookfold" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:linear-gradient(135deg,#faf6f0 0%,#f5ede3 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden">
-                        <!-- Arch shape with warm brown -->
-                        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:52px;border:1.5px solid rgba(160,120,80,0.6);border-radius:50px 50px 6px 6px;background:linear-gradient(170deg,#fef9f3,#f5ede3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 4px">
-                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#6b5a47;font-weight:700;letter-spacing:.1em;text-transform:uppercase">SOUPE</span>
-                          <span style="width:28px;height:0.5px;background:rgba(160,120,80,0.4)"></span>
-                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#6b5a47;font-weight:700;letter-spacing:.1em;text-transform:uppercase">PLAT</span>
-                          <span style="width:28px;height:0.5px;background:rgba(160,120,80,0.4)"></span>
-                          <span style="font-family:'Playfair Display',serif;font-size:5px;color:#6b5a47;font-weight:700;letter-spacing:.1em;text-transform:uppercase">TARTE</span>
-                        </div>
-                        <!-- Warm brown glow -->
-                        <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
-                          <span style="width:14px;height:5px;border:1px solid rgba(160,120,80,0.5);border-radius:999px;font-size:3px;color:#a0785c;display:flex;align-items:center;justify-content:center">Starters</span>
-                          <span style="width:14px;height:5px;border:1px solid rgba(160,120,80,0.5);border-radius:999px;font-size:3px;color:#a0785c;display:flex;align-items:center;justify-content:center">Mains</span>
-                        </div>
-                      </div>
-                      <div class="sty-lbl">🌾 Warm Cream</div>
-                    </div>
-                    <div class="sty" data-s="street-food-pop" onclick="selSty(this,'ri-styles')">
-                      <div class="sty-prev" style="background:#fff8e7;display:flex;align-items:center;justify-content:center;padding:6px;position:relative">
-                        <span style="position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(45deg,#ff3d00 0 5px,#ffcd00 5px 10px)"></span>
-                        <span style="background:#ffcd00;border:2px solid #1a1a1a;border-radius:8px;padding:4px 10px;font-family:'Karla',sans-serif;font-weight:800;font-size:11px;color:#1a1a1a;text-transform:uppercase;box-shadow:2px 2px 0 #1a1a1a">POP!</span>
-                      </div>
-                      <div class="sty-lbl">🌶️ Street Food Pop</div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-              
-              <!-- Bottom Action Row -->
-              <div style="display:flex; gap:12px; margin-top:10px;">
+              <!-- Action Row -->
+              <div style="display:flex; gap:12px; margin-top:6px;">
                 <button class="btn btn-primary btn-lg" onclick="saveInfoApi()" style="padding: 12px 28px; border-radius: 12px; display: flex; align-items: center; gap: 8px;">
                   <span class="material-symbols-outlined" style="font-size: 18px;">save</span> Save Information
                 </button>
                 <button class="btn btn-secondary btn-lg" onclick="openPublicMenu()" style="padding: 12px 24px; border-radius: 12px; display: flex; align-items: center; gap: 8px;">
                   <span class="material-symbols-outlined" style="font-size: 18px;">open_in_new</span> Preview live menu
+                </button>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: THEME PROMO & SHORTCUT -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              <div class="card" style="border: 1.5px solid var(--border); box-shadow: var(--sh1); border-radius: 16px; background: linear-gradient(145deg, #ffffff 0%, #fdfbf7 100%);">
+                <div class="card-hd" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;">
+                  <span style="font-family:'Playfair Display',serif; font-size: 16px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-outlined" style="color:var(--brand); font-weight: 700;">style</span> Active Theme
+                  </span>
+                  <span class="pill pill-brand" style="font-size:10px; font-weight:700;">DEDICATED THEMES HUB</span>
+                </div>
+                <div style="padding: 4px 0;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                    <div>
+                      <div style="font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Current Layout</div>
+                      <div id="ri-current-theme-display" style="font-size:18px; font-weight:800; color:var(--navy); font-family:'Playfair Display',serif; margin-top:2px;">Classic</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="rsSec('themes', document.getElementById('rnb-themes'))" style="padding:8px 16px; border-radius:10px; display:inline-flex; align-items:center; gap:6px;">
+                      <span class="material-symbols-outlined" style="font-size:16px;">tune</span> Browse All Themes
+                    </button>
+                  </div>
+                  <p style="font-size:13px; color:var(--muted); line-height:1.5; margin:0 0 16px;">Themes have moved to their own dedicated section for faster navigation and full-screen previews.</p>
+                  <div style="background:rgba(200,65,26,0.06); border:1px solid rgba(200,65,26,0.15); border-radius:12px; padding:12px 14px; display:flex; align-items:center; gap:10px;">
+                    <span class="material-symbols-outlined" style="color:var(--brand); font-size:22px;">palette</span>
+                    <span style="font-size:12.5px; color:var(--navy); font-weight:600;">Explore 25+ curated designer layouts, flip menus, dark modes &amp; bookfolds in <strong>Menu Themes</strong>.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEDICATED MENU THEMES SECTION -->
+        <div class="rs-section" id="rssec-themes">
+          <div class="sec-hd" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+            <div>
+              <div class="sec-title" style="display:flex; align-items:center; gap:8px;">
+                <span class="material-symbols-outlined" style="color:var(--brand); font-size:28px;">style</span> Menu Themes &amp; Styling
+              </div>
+              <div class="sec-sub">Select and preview high-end layout styles and typography for your digital guest menu.</div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-primary btn-lg" onclick="saveThemeApi()" style="padding: 10px 24px; border-radius: 12px; display: flex; align-items: center; gap: 8px;">
+                <span class="material-symbols-outlined" style="font-size: 18px;">save</span> Save Theme
+              </button>
+              <button class="btn btn-secondary btn-lg" onclick="openPublicMenu()" style="padding: 10px 20px; border-radius: 12px; display: flex; align-items: center; gap: 8px;">
+                <span class="material-symbols-outlined" style="font-size: 18px;">open_in_new</span> Live Preview
+              </button>
+            </div>
+          </div>
+
+          <div class="card" style="border: 1.5px solid var(--border); box-shadow: var(--sh1); border-radius: 16px; padding: 24px;">
+            <div class="form-group" style="margin-bottom:0">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <label class="label" style="font-size:15px; font-weight:700; color:var(--navy); margin-bottom:0;">Choose Your Menu Experience</label>
+                <span class="pill pill-brand" style="font-size:11px; font-weight:700;">27 DESIGNER PRESETS AVAILABLE</span>
+              </div>
+              
+              <div class="style-grid" id="ri-styles" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important; gap: 14px;">
+                <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#f1f5f9,transparent);">
+                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#475569">Starter · Free</span>
+                  <span style="flex:1;height:1px;background:#e2e8f0"></span>
+                  <span style="font:600 10px/1 'Inter',sans-serif;color:#94a3b8;letter-spacing:.12em;text-transform:uppercase">Included with every plan</span>
+                </div>
+                <div class="sty" data-s="classic" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#FFF8F0"><span
+                      style="font-family:'Playfair Display',serif;font-size:12px;font-style:italic;color:#5C4520">Classic</span>
+                  </div>
+                  <div class="sty-lbl">🍂 Classic</div>
+                </div>
+                <div class="sty" data-s="dark" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#1C1C2E"><span
+                      style="font-family:'Playfair Display',serif;font-size:12px;color:#C0A86E">Dark</span></div>
+                  <div class="sty-lbl">🖤 Dark</div>
+                </div>
+                <div class="sty" data-s="minimal" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#fff"><span
+                      style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#1C1A18">MINIMAL</span>
+                  </div>
+                  <div class="sty-lbl">◻ Minimal</div>
+                </div>
+                <div class="sty" data-s="rustic" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#F5E6C8"><span
+                      style="font-family:'Playfair Display',serif;font-size:12px;color:#5C3A10">Rustic</span></div>
+                  <div class="sty-lbl">🏡 Rustic</div>
+                </div>
+                <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#fef3c7,transparent);">
+                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#92400e">Pro · Designer</span>
+                  <span style="flex:1;height:1px;background:#fde68a"></span>
+                  <span style="font:600 10px/1 'Inter',sans-serif;color:#b45309;letter-spacing:.12em;text-transform:uppercase">Pro plan and above</span>
+                </div>
+                <div class="sty" data-s="modern-dark" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#0B0E14"><span
+                      style="font-family:'DM Sans',sans-serif;font-size:11px;color:#FFF;font-weight:700">MODERN</span></div>
+                  <div class="sty-lbl">🍔 Modern Dark</div>
+                </div>
+                <div class="sty" data-s="vintage-sage" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#F9F6F0"><span
+                      style="font-family:'Playfair Display',serif;font-size:11px;color:#4E6E58;font-weight:700">Sage</span></div>
+                  <div class="sty-lbl">🌿 Vintage Sage</div>
+                </div>
+                <div class="sty" data-s="premium-card" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#0D1117"><span
+                      style="font-family:'DM Sans',sans-serif;font-size:10px;color:#FFF;font-weight:700;transform:skewX(-8deg);display:inline-block">PREMIUM</span></div>
+                  <div class="sty-lbl">✨ Premium Card</div>
+                </div>
+                <div class="sty" data-s="luxury-cream" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#9A6B56"><span
+                      style="font-family:'Playfair Display',serif;font-size:10px;color:#F9F6F0;font-weight:700;display:inline-block">CREAM</span></div>
+                  <div class="sty-lbl">✨ Luxury Cream</div>
+                </div>
+                <div class="sty" data-s="white-glass" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:linear-gradient(135deg,#F0EBE3 0%,#FFFFFF 60%,#F0EBE3 100%);border:1px solid rgba(197,164,126,0.25)"><span
+                      style="font-family:'Cormorant Garamond',serif;font-size:11px;color:#C5A47E;font-weight:700;display:inline-block;text-shadow:0 1px 2px rgba(197,164,126,0.15)">GLASS</span></div>
+                  <div class="sty-lbl">💎 White Glass</div>
+                </div>
+                <div class="sty" data-s="sunset-blush" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#1a0f14;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px">
+                    <span style="grid-column:1/-1;height:8px;background:#c8411a;border-radius:2px"></span>
+                    <span style="aspect-ratio:3/4;background:#f4ebe6;border-radius:2px"></span>
+                    <span style="aspect-ratio:3/4;background:#fff9f6;border-radius:2px"></span>
+                  </div>
+                  <div class="sty-lbl">📰 Sunset Blush</div>
+                </div>
+                <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#f3e8ff,transparent);">
+                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b21a8">Premium · Editorial</span>
+                  <span style="flex:1;height:1px;background:#e9d5ff"></span>
+                  <span style="font:600 10px/1 'Inter',sans-serif;color:#7e22ce;letter-spacing:.12em;text-transform:uppercase">Search · Sort · Filter included</span>
+                </div>
+                <div class="sty" data-s="imperial-onyx" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:linear-gradient(180deg,#faf6ee 0%,#f3ecde 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative">
+                    <span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#b89766"></span>
+                    <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#0b0b0f;font-weight:600;letter-spacing:.5px">Imperial</span>
+                    <span style="font-family:'Inter',sans-serif;font-size:7px;letter-spacing:3px;color:#b89766;font-weight:600;text-transform:uppercase">ONYX</span>
+                    <span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#b89766"></span>
+                  </div>
+                  <div class="sty-lbl">👑 Imperial Onyx</div>
+                </div>
+                <div class="sty" data-s="arabian-nights" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:linear-gradient(160deg,#0d2a35 0%,#134e5e 100%);display:flex;align-items:center;justify-content:center;position:relative">
+                    <span style="font-family:'Cormorant Garamond',serif;font-size:13px;color:#fbf6e9;font-weight:700;letter-spacing:.5px">Layali</span>
+                    <span style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);color:#c9a44c;font-size:9px;letter-spacing:4px">✦ ✧ ✦</span>
+                  </div>
+                  <div class="sty-lbl">🕌 Arabian Nights</div>
+                </div>
+                <div class="sty" data-s="cafe-bistro" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#1c2a23;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">
+                    <span style="font-family:'Caveat',cursive;font-size:18px;color:#fbf6ea;font-weight:700;line-height:1">Café</span>
+                    <span style="font-family:'Karla',sans-serif;font-size:7px;letter-spacing:3px;color:#d6a544;font-weight:700">BISTRO</span>
+                  </div>
+                  <div class="sty-lbl">☕ Café Bistro</div>
+                </div>
+                <div class="sty" data-s="coastal-resort" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:linear-gradient(180deg,#4fb3b8 0%,#0e3a4a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center">
+                    <span style="font-family:'Marcellus',serif;font-size:13px;color:#fff;letter-spacing:1.5px">COASTAL</span>
+                    <span style="width:18px;height:2px;background:#ef7c5c;margin-top:4px;border-radius:2px"></span>
+                  </div>
+                  <div class="sty-lbl">🌴 Coastal Resort</div>
+                </div>
+                <div class="sty" data-s="grand-hotel" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#6b1422;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative">
+                    <span style="position:absolute;top:6px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#d8b56b"></span>
+                    <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:#fbf6ec;font-weight:600">Grand</span>
+                    <span style="font-family:'Marcellus',serif;font-size:7px;color:#d8b56b;letter-spacing:4px">HOTEL</span>
+                    <span style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:24px;height:1px;background:#d8b56b"></span>
+                  </div>
+                  <div class="sty-lbl">🏨 Grand Hotel</div>
+                </div>
+                <div class="sty" data-s="tokyo-izakaya" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#1a1815;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative">
+                    <span style="font-family:'Shippori Mincho',serif;font-size:14px;color:#f6f1e6;font-weight:700">Tokyo</span>
+                    <span style="width:22px;height:3px;background:#c2362a;border-radius:1px"></span>
+                    <span style="font-family:'Zen Maru Gothic',sans-serif;font-size:7px;color:rgba(246,241,230,.7);letter-spacing:3px">IZAKAYA</span>
+                  </div>
+                  <div class="sty-lbl">🏮 Tokyo Izakaya</div>
+                </div>
+                <div class="sty" data-s="french-patisserie" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:linear-gradient(180deg,#fffaf2 0%,#fbf0e0 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0">
+                    <span style="color:#d18585;font-size:12px">✿</span>
+                    <span style="font-family:'Marck Script',cursive;font-size:18px;color:#4a352a;line-height:1">Patisserie</span>
+                  </div>
+                  <div class="sty-lbl">🥐 French Patisserie</div>
+                </div>
+
+                <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#e0f2fe,transparent);">
+                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#0c4a6e">Premium · Signature</span>
+                  <span style="flex:1;height:1px;background:#bae6fd"></span>
+                  <span style="font:600 10px/1 'Inter',sans-serif;color:#0369a1;letter-spacing:.12em;text-transform:uppercase">Distinct layouts · Table-ordering ready</span>
+                </div>
+                <div class="sty" data-s="aurora-glass" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:radial-gradient(circle at 30% 30%,#5b21b6,transparent 60%),radial-gradient(circle at 70% 70%,#db2777,transparent 60%),#0a0a18;display:flex;align-items:center;justify-content:center;position:relative">
+                    <span style="background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:4px 10px;border:1px solid rgba(255,255,255,.3);border-radius:999px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;color:#fff">Glass</span>
+                  </div>
+                  <div class="sty-lbl">💠 Aurora Glass</div>
+                </div>
+                <div class="sty" data-s="gallery-grid" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#f5f5f5;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:6px">
+                    <span style="background:#fb7185;border-radius:4px;aspect-ratio:1"></span>
+                    <span style="background:#fdba74;border-radius:4px;aspect-ratio:1"></span>
+                    <span style="background:#a7f3d0;border-radius:4px;aspect-ratio:1"></span>
+                    <span style="background:#93c5fd;border-radius:4px;aspect-ratio:1"></span>
+                  </div>
+                  <div class="sty-lbl">🖼️ Gallery Grid</div>
+                </div>
+                <div class="sty" data-s="bento-mosaic" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#f4f1ec;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;padding:6px">
+                    <span style="grid-row:1/-1;background:linear-gradient(135deg,#fb923c,#ff5a36);border-radius:5px"></span>
+                    <span style="background:#fff;border:1px solid #e7e2da;border-radius:5px"></span>
+                    <span style="background:#fff;border:1px solid #e7e2da;border-radius:5px"></span>
+                  </div>
+                  <div class="sty-lbl">🍱 Bento Mosaic</div>
+                </div>
+                <div class="sty" data-s="magazine-spread" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#faf6ee;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;position:relative">
+                    <span style="position:absolute;top:0;left:0;right:0;height:2px;background:#181410"></span>
+                    <span style="font-family:'Playfair Display',serif;font-weight:800;font-size:18px;color:#181410;line-height:1">Maison</span>
+                    <span style="font-family:'Inter',sans-serif;font-size:6px;letter-spacing:3px;color:#c33d3d;font-weight:700;margin-top:3px">EDITORIAL</span>
+                  </div>
+                  <div class="sty-lbl">📰 Magazine Spread</div>
+                </div>
+                <div class="sty" data-s="bistro-bookfold" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:radial-gradient(ellipse at top,#1e1408,#0a0704);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden">
+                    <!-- Arch shape -->
+                    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:52px;border:1.5px solid rgba(201,165,90,0.6);border-radius:50px 50px 6px 6px;background:linear-gradient(170deg,#fefcf5,#f4edd8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 4px">
+                      <span style="font-family:'Playfair Display',serif;font-size:5px;color:#3a0f14;font-weight:700;letter-spacing:.1em;text-transform:uppercase">SOUPE</span>
+                      <span style="width:28px;height:0.5px;background:rgba(201,165,90,0.4)"></span>
+                      <span style="font-family:'Playfair Display',serif;font-size:5px;color:#3a0f14;font-weight:700;letter-spacing:.1em;text-transform:uppercase">FOIE GRAS</span>
+                      <span style="width:28px;height:0.5px;background:rgba(201,165,90,0.4)"></span>
+                      <span style="font-family:'Playfair Display',serif;font-size:5px;color:#3a0f14;font-weight:700;letter-spacing:.1em;text-transform:uppercase">TARTE</span>
+                    </div>
+                    <!-- Gold glow -->
+                    <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
+                      <span style="width:14px;height:5px;border:1px solid rgba(201,165,90,0.5);border-radius:999px;font-size:3px;color:#c9a55a;display:flex;align-items:center;justify-content:center">Starters</span>
+                      <span style="width:14px;height:5px;border:1px solid rgba(201,165,90,0.5);border-radius:999px;font-size:3px;color:#c9a55a;display:flex;align-items:center;justify-content:center">Mains</span>
+                    </div>
+                  </div>
+                  <div class="sty-lbl">📖 Bistro Bookfold</div>
+                </div>
+                <div class="sty" data-s="classic-arched" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:linear-gradient(150deg,#2b1a0c,#0d0905);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden">
+                    <div style="width:55px;height:58px;border:2px double #b8945a;border-radius:50px 50px 7px 7px;background:#fcfaf5;box-shadow:0 8px 18px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px">
+                      <span style="font-family:'Cormorant Garamond',serif;font-size:9px;font-weight:700;color:#6b1d0f">MAISON</span><span style="width:30px;height:1px;background:#b8945a"></span><span style="font-family:'Cormorant Garamond',serif;font-size:6px;color:#3a2212">Tap to flip</span>
+                    </div>
+                  </div>
+                  <div class="sty-lbl">📖 Classic Flip Menu</div>
+                </div>
+                <div class="sty" data-s="elegant-noir-bookfold" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:linear-gradient(135deg,#f8fafc 0%,#f0f4f8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden">
+                    <!-- Arch shape with blue -->
+                    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:52px;border:1.5px solid rgba(30,90,160,0.6);border-radius:50px 50px 6px 6px;background:linear-gradient(170deg,#f0f4f8,#e8f0f8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 4px">
+                      <span style="font-family:'Playfair Display',serif;font-size:5px;color:#0d3a5c;font-weight:700;letter-spacing:.1em;text-transform:uppercase">ENTRÉE</span>
+                      <span style="width:28px;height:0.5px;background:rgba(30,90,160,0.4)"></span>
+                      <span style="font-family:'Playfair Display',serif;font-size:5px;color:#0d3a5c;font-weight:700;letter-spacing:.1em;text-transform:uppercase">PLAT</span>
+                      <span style="width:28px;height:0.5px;background:rgba(30,90,160,0.4)"></span>
+                      <span style="font-family:'Playfair Display',serif;font-size:5px;color:#0d3a5c;font-weight:700;letter-spacing:.1em;text-transform:uppercase">DESSERT</span>
+                    </div>
+                    <!-- Blue glow -->
+                    <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
+                      <span style="width:14px;height:5px;border:1px solid rgba(30,90,160,0.5);border-radius:999px;font-size:3px;color:#1e5aa0;display:flex;align-items:center;justify-content:center">Starters</span>
+                      <span style="width:14px;height:5px;border:1px solid rgba(30,90,160,0.5);border-radius:999px;font-size:3px;color:#1e5aa0;display:flex;align-items:center;justify-content:center">Mains</span>
+                    </div>
+                  </div>
+                  <div class="sty-lbl">✨ Elegant Noir</div>
+                </div>
+                <div class="sty" data-s="warm-cream-bookfold" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:linear-gradient(135deg,#faf6f0 0%,#f5ede3 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden">
+                    <!-- Arch shape with warm brown -->
+                    <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:52px;height:52px;border:1.5px solid rgba(160,120,80,0.6);border-radius:50px 50px 6px 6px;background:linear-gradient(170deg,#fef9f3,#f5ede3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 4px">
+                      <span style="font-family:'Playfair Display',serif;font-size:5px;color:#6b5a47;font-weight:700;letter-spacing:.1em;text-transform:uppercase">SOUPE</span>
+                      <span style="width:28px;height:0.5px;background:rgba(160,120,80,0.4)"></span>
+                      <span style="font-family:'Playfair Display',serif;font-size:5px;color:#6b5a47;font-weight:700;letter-spacing:.1em;text-transform:uppercase">PLAT</span>
+                      <span style="width:28px;height:0.5px;background:rgba(160,120,80,0.4)"></span>
+                      <span style="font-family:'Playfair Display',serif;font-size:5px;color:#6b5a47;font-weight:700;letter-spacing:.1em;text-transform:uppercase">TARTE</span>
+                    </div>
+                    <!-- Warm brown glow -->
+                    <div style="position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;gap:4px">
+                      <span style="width:14px;height:5px;border:1px solid rgba(160,120,80,0.5);border-radius:999px;font-size:3px;color:#a0785c;display:flex;align-items:center;justify-content:center">Starters</span>
+                      <span style="width:14px;height:5px;border:1px solid rgba(160,120,80,0.5);border-radius:999px;font-size:3px;color:#a0785c;display:flex;align-items:center;justify-content:center">Mains</span>
+                    </div>
+                  </div>
+                  <div class="sty-lbl">🌾 Warm Cream</div>
+                </div>
+                <div class="sty" data-s="street-food-pop" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-prev" style="background:#fff8e7;display:flex;align-items:center;justify-content:center;padding:6px;position:relative">
+                    <span style="position:absolute;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(45deg,#ff3d00 0 5px,#ffcd00 5px 10px)"></span>
+                    <span style="background:#ffcd00;border:2px solid #1a1a1a;border-radius:8px;padding:4px 10px;font-family:'Karla',sans-serif;font-weight:800;font-size:11px;color:#1a1a1a;text-transform:uppercase;box-shadow:2px 2px 0 #1a1a1a">POP!</span>
+                  </div>
+                  <div class="sty-lbl">🌶️ Street Food Pop</div>
+                </div>
+              </div>
+            </div>
+            
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:24px; padding-top:20px; border-top:1px solid var(--border); flex-wrap:wrap; gap:12px;">
+              <span style="font-size:13px; color:var(--muted);">Selected theme applies immediately to your live digital menu and guest QR orders.</span>
+              <div style="display:flex; gap:12px;">
+                <button class="btn btn-secondary btn-lg" onclick="openPublicMenu()" style="padding: 12px 24px; border-radius: 12px; display: flex; align-items: center; gap: 8px;">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">open_in_new</span> Preview live menu
+                </button>
+                <button class="btn btn-primary btn-lg" onclick="saveThemeApi()" style="padding: 12px 30px; border-radius: 12px; display: flex; align-items: center; gap: 8px;">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">save</span> Save Theme
                 </button>
               </div>
             </div>
