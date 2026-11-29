@@ -47,7 +47,7 @@
 
 const bcrypt = require('bcrypt');
 const { v4: uuidv4 } = require('uuid');
-const { db, logActivity, uniqueSlug } = require('../db');
+const { db, logActivity, uniqueSlug } = require('../config/db');
 const { getTemplateForCuisine } = require('./menuTemplates');
 const { normPeriod } = require('./pricing');
 

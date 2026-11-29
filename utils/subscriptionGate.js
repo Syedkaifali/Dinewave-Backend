@@ -1,4 +1,4 @@
-const { db } = require('../db');
+const { db } = require('../config/db');
 
 // Single source of truth for role taxonomy shared across the app.
 // OWNER_ROLES = restaurant-scoped roles that are subject to the subscription gate.

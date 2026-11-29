@@ -8,7 +8,7 @@ const path = require('path');
 const session = require('express-session');
 const crypto = require('crypto');
 const { onRequest } = require('firebase-functions/v2/https');
-const { initializeDatabase, db, admin } = require('./db');
+const { initializeDatabase, db, admin } = require('./config/db');
 const useMockDB = process.env.USE_LOCAL_MOCK_DB === 'true';
 let FirestoreStore;
 if (!useMockDB) {
@@ -474,7 +474,7 @@ app.post('/api/seed-db', requireAuth('super_admin'), async (req, res) => {
     return res.status(403).json({ error: 'Seeding is disabled. Set ENABLE_SEED_DB=true to enable.' });
   }
   try {
-    const { db } = require('./db');
+    const { db } = require('./config/db');
     const bcrypt = require('bcrypt');
     const crypto = require('crypto');
     const { v4: uuidv4 } = require('uuid');

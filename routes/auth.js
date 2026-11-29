@@ -1,6 +1,6 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
-const { db, logActivity } = require('../db');
+const { db, logActivity } = require('../config/db');
 const { computeSubscriptionStatus, isOwnerRole } = require('../utils/subscriptionGate');
 // Single source of truth for creating a restaurant + owner. Shared with
 // routes/admin.js so every onboarding door produces an identical account.

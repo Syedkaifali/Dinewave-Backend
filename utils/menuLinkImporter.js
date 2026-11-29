@@ -10,7 +10,7 @@
  */
 
 const { v4: uuidv4 } = require('uuid');
-const { db, logActivity } = require('../db');
+const { db, logActivity } = require('../config/db');
 
 // Realistic browser headers to minimize WAF blocks
 const BROWSER_HEADERS = {

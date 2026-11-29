@@ -2,7 +2,7 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const nodemailer = require('nodemailer');
 const { v4: uuidv4 } = require('uuid');
-const { runQuery, runQueryOne, runUpdate, logActivity, db } = require('../db');
+const { runQuery, runQueryOne, runUpdate, logActivity, db } = require('../config/db');
 const { requireAuth } = require('../middleware/auth');
 const { ALL_ROLES } = require('../utils/subscriptionGate');
 // Shared with routes/auth.js — one account shape for every onboarding door.

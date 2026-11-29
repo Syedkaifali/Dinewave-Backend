@@ -37,7 +37,8 @@ if (!useMockDB && (admin.apps ? admin.apps.length === 0 : true)) {
     console.log('✓ Firebase credentials: using Application Default Credentials (Functions runtime)');
   } else {
     // Local development: try to load the service account key file.
-    const serviceAccountPath = process.env.GOOGLE_APPLICATION_CREDENTIALS || './serviceAccountKey.json';
+    const path = require('path');
+    const serviceAccountPath = process.env.GOOGLE_APPLICATION_CREDENTIALS || path.resolve(__dirname, '..', 'serviceAccountKey.json');
     try {
       const serviceAccount = require(serviceAccountPath);
       credential = admin.credential.cert(serviceAccount);

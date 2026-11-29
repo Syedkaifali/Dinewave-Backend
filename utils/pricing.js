@@ -2,7 +2,7 @@
  * Shared plan pricing with Database Support.
  */
 
-const { db } = require('../db');
+const { db } = require('../config/db');
 
 let REGIONAL_PRICING = {
   INR: {

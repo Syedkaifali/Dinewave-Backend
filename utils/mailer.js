@@ -14,7 +14,7 @@
  * single, testable code path.
  */
 
-const { db, admin } = require('../db');
+const { db, admin } = require('../config/db');
 
 const useMockDB = process.env.USE_LOCAL_MOCK_DB === 'true';
 // Emails are simulated when explicitly requested OR whenever we're on the mock DB.

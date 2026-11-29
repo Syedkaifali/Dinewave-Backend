@@ -1,7 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
 const { v4: uuidv4 } = require('uuid');
-const { db, logActivity } = require('../db');
+const { db, logActivity } = require('../config/db');
 const { requireAuth } = require('../middleware/auth');
 const { paymentRequired } = require('../middleware/httpResponse');
 const { isOwnerRole, isSubscriptionActive } = require('../utils/subscriptionGate');

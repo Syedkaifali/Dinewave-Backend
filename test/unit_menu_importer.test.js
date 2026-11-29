@@ -20,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 
-const { initializeDatabase, db } = require('../db');
+const { initializeDatabase, db } = require('../config/db');
 const {
   detectProvider,
   extractSwiggyRestaurantId,

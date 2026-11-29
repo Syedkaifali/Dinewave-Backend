@@ -1,6 +1,6 @@
 const express = require('express');
 const QRCode = require('qrcode');
-const { db } = require('../db');
+const { db } = require('../config/db');
 
 const router = express.Router();
 

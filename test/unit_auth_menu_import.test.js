@@ -34,7 +34,7 @@ const session = require('express-session');
 const cookieParser = require('cookie-parser');
 const { v4: uuidv4 } = require('uuid');
 
-const { db, initializeDatabase } = require('../db');
+const { db, initializeDatabase } = require('../config/db');
 const authRoutes = require('../routes/auth');
 
 let server;

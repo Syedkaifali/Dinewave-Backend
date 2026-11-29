@@ -29,7 +29,7 @@ const express = require('express');
 const session = require('express-session');
 const cookieParser = require('cookie-parser');
 
-const { initializeDatabase, db } = require('../db');
+const { initializeDatabase, db } = require('../config/db');
 const importer = require('../utils/menuLinkImporter');
 const { validateMenuLink, mergeAndDeduplicateMenus, fetchAndMergeMenuLinks } = importer;
 

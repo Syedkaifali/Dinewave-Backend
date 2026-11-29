@@ -1,7 +1,7 @@
 const express = require('express');
 const { v4: uuidv4 } = require('uuid');
 const nodemailer = require('nodemailer');
-const { db, logActivity } = require('../db');
+const { db, logActivity } = require('../config/db');
 const { requireAuth, requireRestaurantAccess, getCachedUser } = require('../middleware/auth');
 const { isSubscriptionActive } = require('../utils/subscriptionGate');
 
