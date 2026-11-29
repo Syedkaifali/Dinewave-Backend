@@ -49,12 +49,17 @@ describe('Milestone 1: Importer Core & Deduplication Engine', () => {
       assert.strictEqual(detectProvider('https://www.swiggy.com/restaurants/truffles-bangalore-219'), 'swiggy');
       assert.strictEqual(detectProvider('https://swiggy.com/city/delhi/rest123'), 'swiggy');
       assert.strictEqual(detectProvider('http://order.swiggy.com/menu/456'), 'swiggy');
+      assert.strictEqual(detectProvider('https://swiggy.onelink.me/1234/share'), 'swiggy');
+      assert.strictEqual(detectProvider('https://link.swiggy.com/share/rest123'), 'swiggy');
     });
 
     test('detects zomato.com URL with various subpaths', () => {
       assert.strictEqual(detectProvider('https://www.zomato.com/ncr/punjabi-by-nature-connaught-place-new-delhi/order'), 'zomato');
       assert.strictEqual(detectProvider('https://zomato.com/bangalore/bistro-order'), 'zomato');
       assert.strictEqual(detectProvider('http://www.zomato.com/mumbai/pizza'), 'zomato');
+      assert.strictEqual(detectProvider('https://zomato.onelink.me/xqzv/wr2hrosb'), 'zomato');
+      assert.strictEqual(detectProvider('https://link.zomato.com/abc/def'), 'zomato');
+      assert.strictEqual(detectProvider('https://zoma.to/r/2600321'), 'zomato');
     });
 
     test('detects mock protocols with strict host and case-insensitivity', () => {

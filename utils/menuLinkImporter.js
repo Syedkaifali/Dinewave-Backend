@@ -52,7 +52,25 @@ const CITY_COORDINATES = {
   'lucknow': { lat: 26.8467, lng: 80.9462 },
   'indore': { lat: 22.7196, lng: 75.8577 },
   'kochi': { lat: 9.9312, lng: 76.2673 },
-  'goa': { lat: 15.2993, lng: 74.1240 }
+  'goa': { lat: 15.2993, lng: 74.1240 },
+  'bhopal': { lat: 23.2599, lng: 77.4126 },
+  'vadodara': { lat: 22.3072, lng: 73.1812 },
+  'nagpur': { lat: 21.1458, lng: 79.0882 },
+  'surat': { lat: 21.1702, lng: 72.8311 },
+  'patna': { lat: 25.5941, lng: 85.1376 },
+  'coimbatore': { lat: 11.0168, lng: 76.9558 },
+  'visakhapatnam': { lat: 17.6868, lng: 83.2185 }
+};
+
+const ZOMATO_CITY_IDS = {
+  '1': 'ncr', '2': 'kolkata', '3': 'mumbai', '4': 'bangalore', '5': 'pune',
+  '6': 'hyderabad', '7': 'chennai', '8': 'lucknow', '9': 'kochi', '10': 'jaipur',
+  '11': 'ahmedabad', '12': 'chandigarh', '13': 'goa', '14': 'indore', '15': 'nashik',
+  '16': 'nagpur', '17': 'agra', '18': 'vadodara', '19': 'surat', '20': 'varanasi',
+  '21': 'patna', '22': 'dehradun', '23': 'ludhiana', '24': 'amritsar', '25': 'kanpur',
+  '26': 'bhopal', '27': 'mysore', '28': 'visakhapatnam', '29': 'guwahati', '30': 'coimbatore',
+  '31': 'ranchi', '32': 'vadodara', '33': 'nagpur', '34': 'surat', '35': 'nashik',
+  '36': 'bhubaneswar', '37': 'mangalore', '38': 'trichy', '39': 'vijayawada', '40': 'madurai'
 };
 
 function resolveCityCoords(url) {
@@ -82,6 +100,23 @@ function isPrivateOrReservedHost(hostname) {
     if (a === 192 && b === 168) return true;
     if (a === 0) return true;
   }
+  return false;
+}
+
+/**
+ * Check if a URL is a mobile short/share link from Swiggy, Zomato, or AppsFlyer OneLink
+ */
+function isShareLink(url) {
+  if (!url || typeof url !== 'string') return false;
+  const trimmed = url.trim().toLowerCase();
+  try {
+    const candidate = trimmed.includes('://') ? trimmed : `https://${trimmed}`;
+    const parsed = new URL(candidate);
+    const host = parsed.hostname.toLowerCase();
+    if (host === 'zomato.onelink.me' || host.endsWith('.onelink.me')) return true;
+    if (host === 'link.zomato.com' || host === 'zoma.to' || host.endsWith('.zoma.to')) return true;
+    if (host === 'link.swiggy.com' || host === 'swiggy.onelink.me') return true;
+  } catch (_) {}
   return false;
 }
 
@@ -125,10 +160,170 @@ function detectProvider(url) {
     if (hostname === 'zomato.com' || hostname.endsWith('.zomato.com')) {
       return 'zomato';
     }
+    if (hostname === 'zomato.onelink.me' || hostname === 'link.zomato.com' || hostname === 'zoma.to' || hostname.endsWith('.zoma.to')) {
+      return 'zomato';
+    }
+    if (hostname === 'swiggy.onelink.me' || hostname === 'link.swiggy.com') {
+      return 'swiggy';
+    }
+    if (hostname.endsWith('.onelink.me')) {
+      if (parsed.pathname.toLowerCase().includes('zomato') || hostname.includes('zomato')) return 'zomato';
+      if (parsed.pathname.toLowerCase().includes('swiggy') || hostname.includes('swiggy')) return 'swiggy';
+    }
   } catch (_) {
     return 'unknown';
   }
   return 'unknown';
+}
+
+function toSlug(str) {
+  if (!str) return '';
+  return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Resolves mobile short/share URLs (AppsFlyer OneLink, link.zomato.com, link.swiggy.com)
+ * into their canonical desktop/ordering restaurant URL.
+ */
+async function resolveShortUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return rawUrl;
+  const cleanUrl = rawUrl.trim();
+
+  // If already standard Swiggy or Zomato web restaurant URL, return as-is
+  if (!isShareLink(cleanUrl)) {
+    return cleanUrl;
+  }
+
+  const provider = detectProvider(cleanUrl);
+
+  // 1. Zomato OneLink / share link resolution
+  if (provider === 'zomato') {
+    try {
+      console.log(`[MenuImporter] Resolving Zomato mobile share link: ${cleanUrl}...`);
+      const botUa = 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)';
+      const res = await fetch(cleanUrl, {
+        headers: {
+          'User-Agent': botUa,
+          'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'
+        },
+        redirect: 'manual'
+      });
+
+      const loc = res.headers.get('location') || '';
+      if (loc && loc.includes('af-preview')) {
+        const u = new URL(loc);
+        const desc = u.searchParams.get('af_og_description') || '';
+        const img = u.searchParams.get('af_og_image') || '';
+        const mId = img.match(/\/(\d{4,10})\//);
+        const resId = mId ? mId[1] : null;
+
+        console.log(`[MenuImporter] Extracted Zomato preview: "${desc}", resId: ${resId}`);
+
+        if (desc) {
+          const candidateCities = [];
+          if (resId) {
+            for (let len = 2; len >= 1; len--) {
+              const p = resId.slice(0, len);
+              if (ZOMATO_CITY_IDS[p] && !candidateCities.includes(ZOMATO_CITY_IDS[p])) {
+                candidateCities.push(ZOMATO_CITY_IDS[p]);
+              }
+            }
+          }
+          for (const c of ['bhopal', 'delhi', 'bangalore', 'mumbai', 'hyderabad', 'pune', 'kolkata', 'chennai', 'indore', 'chandigarh']) {
+            if (!candidateCities.includes(c)) candidateCities.push(c);
+          }
+
+          const parts = desc.split('-').map(s => s.trim());
+          const name = parts[0];
+          const locality = parts.slice(1).join(' ');
+          const nameSlug = toSlug(name);
+          const locSlug = toSlug(locality);
+
+          for (const city of candidateCities) {
+            const searchUrl = `https://www.zomato.com/${city}/delivery?q=${encodeURIComponent(name)}`;
+            try {
+              const searchRes = await fetch(searchUrl, {
+                headers: BROWSER_HEADERS,
+                signal: AbortSignal.timeout(6000)
+              });
+              if (searchRes.status === 200) {
+                const text = await searchRes.text();
+                const re = new RegExp(`/${city}/${nameSlug}[a-zA-Z0-9_\\-]+`, 'g');
+                const matches = text.match(re);
+                if (matches && matches.length > 0) {
+                  const uniqueOutlets = Array.from(new Set(matches));
+                  if (locSlug) {
+                    const matched = uniqueOutlets.find(o => o.includes(locSlug));
+                    if (matched) {
+                      const finalUrl = `https://www.zomato.com${matched}/order`;
+                      console.log(`[MenuImporter] Successfully resolved to canonical Zomato URL: ${finalUrl}`);
+                      return finalUrl;
+                    }
+                  }
+
+                  const firstOutletPage = await fetch(`https://www.zomato.com${uniqueOutlets[0]}`, {
+                    headers: BROWSER_HEADERS,
+                    signal: AbortSignal.timeout(6000)
+                  });
+                  if (firstOutletPage.status === 200) {
+                    const pageText = await firstOutletPage.text();
+                    const chainMatches = pageText.match(re);
+                    if (chainMatches) {
+                      const allChainOutlets = Array.from(new Set(chainMatches));
+                      if (locSlug) {
+                        const locMatched = allChainOutlets.find(o => o.includes(locSlug));
+                        if (locMatched) {
+                          const finalUrl = `https://www.zomato.com${locMatched}/order`;
+                          console.log(`[MenuImporter] Successfully resolved to canonical Zomato URL: ${finalUrl}`);
+                          return finalUrl;
+                        }
+                      }
+                    }
+                  }
+
+                  const finalUrl = `https://www.zomato.com${uniqueOutlets[0]}/order`;
+                  console.log(`[MenuImporter] Successfully resolved to canonical Zomato URL: ${finalUrl}`);
+                  return finalUrl;
+                }
+              }
+            } catch (_) {}
+          }
+        }
+      }
+
+      // Fallback: follow redirects with browser headers
+      const followRes = await fetch(cleanUrl, {
+        headers: BROWSER_HEADERS,
+        redirect: 'follow',
+        signal: AbortSignal.timeout(6000)
+      });
+      if (followRes.url && !followRes.url.includes('onelink.me') && !followRes.url.includes('/mobile')) {
+        return followRes.url;
+      }
+    } catch (err) {
+      console.warn(`[MenuImporter] Zomato short link resolution error: ${err.message}`);
+    }
+  }
+
+  // 2. Swiggy short/share link resolution
+  if (provider === 'swiggy') {
+    try {
+      console.log(`[MenuImporter] Resolving Swiggy mobile share link: ${cleanUrl}...`);
+      const followRes = await fetch(cleanUrl, {
+        headers: BROWSER_HEADERS,
+        redirect: 'follow',
+        signal: AbortSignal.timeout(8000)
+      });
+      if (followRes.url && followRes.url.includes('swiggy.com/restaurants/')) {
+        console.log(`[MenuImporter] Successfully resolved Swiggy share URL: ${followRes.url}`);
+        return followRes.url;
+      }
+    } catch (err) {
+      console.warn(`[MenuImporter] Swiggy short link resolution error: ${err.message}`);
+    }
+  }
+
+  return cleanUrl;
 }
 
 /**
@@ -610,7 +805,13 @@ async function fetchMenuFromUrl(url) {
     return getMockMenu(provider);
   }
 
-  const provider = detectProvider(cleanUrl);
+  // Resolve short / mobile share links (e.g. zomato.onelink.me, link.zomato.com, swiggy.onelink.me)
+  let effectiveUrl = cleanUrl;
+  if (isShareLink(cleanUrl)) {
+    effectiveUrl = await resolveShortUrl(cleanUrl);
+  }
+
+  const provider = detectProvider(effectiveUrl);
   if (provider === 'unknown') {
     return {
       success: false,
@@ -620,12 +821,12 @@ async function fetchMenuFromUrl(url) {
 
   // 2. Swiggy Link Handler
   if (provider === 'swiggy') {
-    const restId = extractSwiggyRestaurantId(cleanUrl);
+    const restId = extractSwiggyRestaurantId(effectiveUrl);
     if (!restId) {
       return { success: false, error: 'Could not extract Swiggy restaurant ID from the provided link.' };
     }
 
-    const coords = resolveCityCoords(cleanUrl);
+    const coords = resolveCityCoords(effectiveUrl);
     const apiUrl = `https://www.swiggy.com/mapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=${coords.lat}&lng=${coords.lng}&restaurantId=${restId}`;
     console.log(`[MenuImporter] Fetching Swiggy menu API for restaurant ${restId} (coords: ${coords.lat}, ${coords.lng})...`);
 
@@ -664,7 +865,7 @@ async function fetchMenuFromUrl(url) {
 
   // 3. Zomato Link Handler
   if (provider === 'zomato') {
-    let targetUrl = cleanUrl.replace(/\/+$/, '');
+    let targetUrl = effectiveUrl.replace(/\/+$/, '');
     // If user provided /menu, /photos, /reviews, etc., switch to /order which contains the live ordering catalog
     if (!targetUrl.endsWith('/order')) {
       targetUrl = targetUrl.replace(/\/(?:menu|photos|reviews|info|book)$/i, '') + '/order';
@@ -840,7 +1041,12 @@ async function validateMenuLink(url) {
     return { valid: false, provider: 'unknown', error: 'Restricted host: Access to private or local network addresses is prohibited.' };
   }
 
-  const provider = detectProvider(cleanUrl);
+  let effectiveUrl = cleanUrl;
+  if (isShareLink(cleanUrl)) {
+    effectiveUrl = await resolveShortUrl(cleanUrl);
+  }
+
+  const provider = detectProvider(effectiveUrl);
   if (provider === 'unknown') {
     return {
       valid: false,
@@ -850,7 +1056,7 @@ async function validateMenuLink(url) {
   }
 
   try {
-    const fetchResult = await fetchMenuFromUrl(cleanUrl);
+    const fetchResult = await fetchMenuFromUrl(effectiveUrl);
     if (!fetchResult || !fetchResult.success || (fetchResult.itemsCount || 0) === 0) {
       return {
         valid: false,
@@ -865,6 +1071,7 @@ async function validateMenuLink(url) {
       valid: true,
       provider: fetchResult.provider || provider,
       restaurantName: fetchResult.restaurant?.name || '',
+      resolvedUrl: effectiveUrl !== cleanUrl ? effectiveUrl : undefined,
       categoriesCount: fetchResult.categoriesCount || fetchResult.categories?.length || 0,
       itemsCount: fetchResult.itemsCount || 0,
       sampleCategories: formatSampleCategories(fetchResult.categories),
@@ -1338,6 +1545,8 @@ async function applyMenuToRestaurant(restaurantId, menuData, options = {}) {
 
 module.exports = {
   detectProvider,
+  isShareLink,
+  resolveShortUrl,
   extractSwiggyRestaurantId,
   parseSwiggyData,
   parseZomatoData,
