@@ -9,7 +9,7 @@ const router = express.Router();
 const SAMPLE_THEMES = new Set([
   'classic', 'dark', 'minimal', 'rustic', 'advanced', 'modern-dark', 'vintage-sage',
   'premium-card', 'luxury-cream', 'white-glass', 'sunset-blush', 'imperial-onyx',
-  'arabian-nights', 'cafe-bistro', 'coastal-resort', 'grand-hotel', 'tokyo-izakaya',
+  'arabian-nights', 'cafe-bistro', 'coastal-resort', 'grand-hotel', 'tokyo-izakaya', 'ember-crust',
   'french-patisserie', 'aurora-glass', 'gallery-grid', 'bento-mosaic', 'magazine-spread',
   'bistro-bookfold', 'elegant-noir-bookfold', 'warm-cream-bookfold', 'street-food-pop', 'classic-arched'
 ]);

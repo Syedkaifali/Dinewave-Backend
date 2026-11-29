@@ -6,20 +6,20 @@ const { db } = require('../db');
 
 let REGIONAL_PRICING = {
   INR: {
-    monthly: [750, 1000, 1500],
-    quarterly: [2025, 2700, 4050],
-    halfyearly: [3825, 5100, 7650],
-    annual: [7200, 9600, 14400]
+    monthly: [599],
+    quarterly: [1617],
+    halfyearly: [3055],
+    annual: [5750]
   },
   USD: {
-    monthly: [10, 15, 23],
-    quarterly: [27, 41, 62],
-    halfyearly: [51, 77, 117],
-    annual: [96, 144, 221]
+    monthly: [8],
+    quarterly: [22],
+    halfyearly: [41],
+    annual: [77]
   }
 };
 
-const PLAN_INDEX = { standard: 0, pro: 1, premium: 2 };
+const PLAN_INDEX = { all_in_one: 0, standard: 0, pro: 0, premium: 0, enterprise: 0 };
 
 function normPeriod(billingPeriod) {
   const p = String(billingPeriod || 'annual').toLowerCase();
@@ -74,8 +74,7 @@ function getPlan(planId, currency = 'INR', billingPeriod = 'annual') {
   }
 
   const periodPricing = currPricing[normPeriod(billingPeriod)] || currPricing.monthly;
-  if (!Array.isArray(periodPricing)) return null;
-  const amount = Number(periodPricing[idx]);
+  const amount = Array.isArray(periodPricing) ? Number(periodPricing[idx] ?? periodPricing[0]) : Number(periodPricing);
   if (!Number.isFinite(amount) || amount <= 0) return null;
   return { amount, currency: resolvedCurrency };
 }

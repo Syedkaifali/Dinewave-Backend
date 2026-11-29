@@ -57,12 +57,8 @@
           "url": "https://www.dinewaves.com/",
           "publisher": { "@id": "https://www.dinewaves.com/#organization" },
           "offers": [
-            { "@type": "Offer", "name": "Standard (INR)", "price": "750", "priceCurrency": "INR", "category": "SaaS subscription" },
-            { "@type": "Offer", "name": "Pro (INR)", "price": "1000", "priceCurrency": "INR", "category": "SaaS subscription" },
-            { "@type": "Offer", "name": "Premium (INR)", "price": "1500", "priceCurrency": "INR", "category": "SaaS subscription" },
-            { "@type": "Offer", "name": "Standard (USD)", "price": "10", "priceCurrency": "USD", "category": "SaaS subscription" },
-            { "@type": "Offer", "name": "Pro (USD)", "price": "15", "priceCurrency": "USD", "category": "SaaS subscription" },
-            { "@type": "Offer", "name": "Premium (USD)", "price": "23", "priceCurrency": "USD", "category": "SaaS subscription" }
+            { "@type": "Offer", "name": "All-in-One Plan (INR)", "price": "599", "priceCurrency": "INR", "category": "SaaS subscription" },
+            { "@type": "Offer", "name": "All-in-One Plan (USD)", "price": "8", "priceCurrency": "USD", "category": "SaaS subscription" }
           ]
         },
         {
@@ -73,7 +69,7 @@
               "name": "How much does DineWaves cost per month?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Three plans. In India (INR): Standard ₹750/mo, Pro ₹1,000/mo, Premium ₹1,500/mo (monthly billing). For international customers (USD): Standard $10/mo, Pro $15/mo, Premium $23/mo. Annual billing saves 20% on every plan. No setup fee, no per-scan charge, no per-order commission. What you see is what you pay."
+                "text": "One simple All-in-One plan: ₹599/mo in India (INR) or $8/mo globally (USD) on monthly billing. Save 10% on Quarterly, 15% on Half-Yearly, and 20% on Annual billing. Every feature is included — no setup fee, no per-scan charge, no per-order commission."
               }
             },
             {
@@ -4389,103 +4385,38 @@
                         <button onclick="setBillingPeriod('annual')" data-period="annual" class="billing-btn is-active bg-primary text-white px-5 py-2.5 rounded-xl text-xs uppercase tracking-widest font-black transition-all duration-300 shadow-md border-0 cursor-pointer">Annual <span class="text-[9px] text-amber-200 block mt-0.5">Save 20%</span></button>
                     </div>
                 </div>
-                <div class="pricing-mobile-tabs" role="tablist" aria-label="Choose a pricing plan">
-                    <button id="pricing-tab-standard" type="button" role="tab" aria-selected="false" aria-controls="pricing-panel-standard" tabindex="-1" onclick="selectPricingPlan(0, this)">Standard</button>
-                    <button id="pricing-tab-pro" type="button" role="tab" aria-selected="true" aria-controls="pricing-panel-pro" tabindex="0" class="is-active" onclick="selectPricingPlan(1, this)">Pro <span>Popular</span></button>
-                    <button id="pricing-tab-premium" type="button" role="tab" aria-selected="false" aria-controls="pricing-panel-premium" tabindex="-1" onclick="selectPricingPlan(2, this)">Premium</button>
-                </div>
-                <div class="pricing-container grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-                    <!-- Standard Plan -->
-                    <div id="pricing-panel-standard" role="tabpanel" aria-labelledby="pricing-tab-standard" class="shrink-0 snap-center min-w-[80vw] sm:min-w-[320px] md:min-w-0 md:shrink bg-white p-8 rounded-3xl border border-slate-200 flex flex-col hover-lux transition-all duration-500 reveal" style="transition-delay: 100ms">
+                <div class="pricing-container max-w-lg mx-auto">
+                    <!-- Single All-in-One Plan -->
+                    <div id="pricing-panel-all_in_one" class="dw-pro-card is-mobile-active text-slate-900 p-8 rounded-3xl border-2 border-primary relative flex flex-col z-10 hover-lux transition-all duration-500 reveal" style="transition-delay: 100ms">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-primary px-5 py-1.5 rounded-full text-[10px] tracking-[0.2em] font-black uppercase shadow-md border border-primary/20">★ All-in-One Plan</div>
                         <div class="mb-6 text-left">
-                            <h3 class="font-serif text-2xl font-bold text-slate-950 mb-2 tracking-tight">Standard</h3>
-                            <p class="text-sm text-slate-500 leading-relaxed">For small cafés and bakeries.</p>
+                            <h3 class="font-serif text-2xl font-bold text-white mb-2 tracking-tight">Everything Included</h3>
+                            <p class="text-sm text-orange-100/80 leading-relaxed">One simple plan with every feature unlocked. No tiers, no limits.</p>
                         </div>
                         <div class="mb-2 text-left">
-                            <span class="text-sm text-slate-400 line-through plan-original-price font-bold" data-base="999">&#8377;999</span>
-                            <span class="plan-savings-badge hidden text-[9px] font-black tracking-wider text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full ml-1 uppercase"></span>
-                        </div>
-                        <div class="mb-1 text-left flex items-baseline gap-1">
-                            <span class="text-5xl font-black font-serif text-slate-900 plan-price" data-base="750" data-tier="0">&#8377;600</span>
-                            <span class="text-xs font-bold text-slate-400 plan-tax-note">/mo</span>
-                        </div>
-                        <div class="mb-2 text-left">
-                            <span class="inline-flex items-center gap-1 bg-amber-500/15 text-amber-900 border border-amber-300/60 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider">⚡ Just &#8377;20 / day</span>
-                        </div>
-                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-6 text-left plan-billed-note">Billed as ₹7,200/year</p>
-                        <ul class="space-y-3.5 mb-8 flex-grow text-left">
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> Digital QR menu</li>
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> Up to 100 menu items</li>
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> QR code generator</li>
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> Basic analytics</li>
-                        </ul>
-                        <a href="/portal/signup?plan=standard&intent=buy" class="w-full bg-slate-900 hover:bg-primary text-white font-black text-xs uppercase tracking-[0.15em] py-3.5 rounded-xl transition-all text-center inline-flex items-center justify-center gap-2">
-                            Choose Standard
-                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                        </a>
-                    </div>
-                    <!-- Pro Plan (Best-Seller) — using deep-burgundy on white for higher legibility than slate-950 -->
-                    <div id="pricing-panel-pro" role="tabpanel" aria-labelledby="pricing-tab-pro" class="dw-pro-card is-mobile-active shrink-0 snap-center min-w-[80vw] sm:min-w-[320px] md:min-w-0 md:shrink text-slate-900 p-8 rounded-3xl border-2 border-primary relative flex flex-col md:scale-105 z-10 hover-lux transition-all duration-500 reveal" style="transition-delay: 200ms">
-                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-primary px-5 py-1.5 rounded-full text-[10px] tracking-[0.2em] font-black uppercase shadow-md border border-primary/20">★ Most Popular</div>
-                        <div class="mb-6 text-left">
-                            <h3 class="font-serif text-2xl font-bold text-white mb-2 tracking-tight">Pro</h3>
-                            <p class="text-sm text-orange-100/80 leading-relaxed">For busy full-service restaurants.</p>
-                        </div>
-                        <div class="mb-2 text-left">
-                            <span class="text-sm text-orange-200/60 line-through plan-original-price font-bold" data-base="1499">&#8377;1,499</span>
+                            <span class="text-sm text-orange-200/60 line-through plan-original-price font-bold" data-base="999">&#8377;999</span>
                             <span class="plan-savings-badge hidden text-[9px] font-black tracking-wider text-amber-300 bg-amber-500/25 px-2 py-0.5 rounded-full ml-1 uppercase"></span>
                         </div>
                         <div class="mb-1 text-left flex items-baseline gap-1">
-                            <span class="text-5xl font-black font-serif text-white plan-price" data-base="1000" data-tier="1">&#8377;800</span>
+                            <span class="text-5xl font-black font-serif text-white plan-price" data-base="599" data-tier="0">&#8377;479</span>
                             <span class="text-xs font-bold text-orange-200/80 plan-tax-note">/mo</span>
                         </div>
                         <div class="mb-2 text-left">
-                            <span class="inline-flex items-center gap-1 bg-amber-400/25 text-amber-200 border border-amber-300/40 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider">⚡ Just &#8377;26 / day</span>
+                            <span class="inline-flex items-center gap-1 bg-amber-400/25 text-amber-200 border border-amber-300/40 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider">⚡ Less than &#8377;20 / day</span>
                         </div>
-                        <p class="text-[10px] text-orange-200/70 font-bold uppercase tracking-wider mb-6 text-left plan-billed-note">Billed as ₹9,600/year</p>
+                        <p class="text-[10px] text-orange-200/70 font-bold uppercase tracking-wider mb-6 text-left plan-billed-note">Billed as ₹5,750/year</p>
                         <ul class="space-y-3.5 mb-8 flex-grow text-left text-orange-50">
-                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Unlimited menu items</li>
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Unlimited menu items &amp; categories</li>
                             <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> All 3 menu types (Digital, PDF, Images)</li>
-                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Custom branding &amp; 10+ themes</li>
-                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Custom QR codes</li>
-                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Table ordering</li>
-                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Kitchen display (KDS)</li>
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Custom branding &amp; 25+ visual themes</li>
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Custom QR codes &amp; table QRs</li>
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Table ordering &amp; Kitchen Display (KDS)</li>
                             <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Online payments (Razorpay/Stripe)</li>
-                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Customer CRM &amp; analytics</li>
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Customer CRM, analytics &amp; team RBAC</li>
+                            <li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-amber-300 text-base" data-icon="check_circle">check_circle</span> Priority support</li>
                         </ul>
-                        <a href="/portal/signup?plan=pro&intent=buy" class="w-full bg-white text-primary font-black text-xs uppercase tracking-[0.15em] py-4 rounded-xl active:scale-95 transition-all duration-200 shadow-xl shadow-primary/25 hover:bg-amber-50 text-center inline-flex items-center justify-center gap-2">
-                            Choose Pro
-                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
-                        </a>
-                    </div>
-                    <!-- Premium Plan -->
-                    <div id="pricing-panel-premium" role="tabpanel" aria-labelledby="pricing-tab-premium" class="shrink-0 snap-center min-w-[80vw] sm:min-w-[320px] md:min-w-0 md:shrink bg-white p-8 rounded-3xl border border-slate-200 flex flex-col hover-lux transition-all duration-500 reveal" style="transition-delay: 300ms">
-                        <div class="mb-6 text-left">
-                            <h3 class="font-serif text-2xl font-bold text-slate-950 mb-2 tracking-tight">Premium</h3>
-                            <p class="text-sm text-slate-500 leading-relaxed">For groups with many outlets.</p>
-                        </div>
-                        <div class="mb-2 text-left">
-                            <span class="text-sm text-slate-400 line-through plan-original-price font-bold" data-base="2499">&#8377;2,499</span>
-                            <span class="plan-savings-badge hidden text-[9px] font-black tracking-wider text-emerald-700 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full ml-1 uppercase"></span>
-                        </div>
-                        <div class="mb-1 text-left flex items-baseline gap-1">
-                            <span class="text-5xl font-black font-serif text-slate-900 plan-price" data-base="1500" data-tier="2">&#8377;1,200</span>
-                            <span class="text-xs font-bold text-slate-400 plan-tax-note">/mo</span>
-                        </div>
-                        <div class="mb-2 text-left">
-                            <span class="inline-flex items-center gap-1 bg-amber-500/15 text-amber-900 border border-amber-300/60 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider">⚡ Just &#8377;40 / day</span>
-                        </div>
-                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-6 text-left plan-billed-note">Billed as ₹14,400/year</p>
-                        <ul class="space-y-3.5 mb-8 flex-grow text-left">
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> Everything in Pro</li>
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> Multi-location dashboard</li>
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> Unlimited restaurants</li>
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> Team roles &amp; access control</li>
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> Cross-location analytics</li>
-                            <li class="flex items-center gap-3 text-sm text-slate-600"><span class="material-symbols-outlined text-green-500 text-base" data-icon="check_circle">check_circle</span> Priority support</li>
-                        </ul>
-                        <a href="/portal/signup?plan=premium&intent=buy" class="w-full bg-slate-900 hover:bg-primary text-white font-black text-xs uppercase tracking-[0.15em] py-3.5 rounded-xl transition-all text-center inline-flex items-center justify-center gap-2">
-                            Choose Premium
+                        <a href="/portal/signup?plan=all_in_one&intent=buy" class="w-full bg-white text-primary font-black text-xs uppercase tracking-[0.15em] py-4 rounded-xl active:scale-95 transition-all duration-200 shadow-xl shadow-primary/25 hover:bg-amber-50 text-center inline-flex items-center justify-center gap-2">
+                            Get Started
                             <span class="material-symbols-outlined text-sm">arrow_forward</span>
                         </a>
                     </div>

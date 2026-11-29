@@ -195,92 +195,36 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-                <!-- Standard Plan -->
-                <div class="bg-white p-10 rounded-3xl border border-gray-100 hover:border-primary/20 hover:shadow-2xl transition-all reveal" style="transition-delay: 100ms" id="card-standard">
+            <div class="max-w-lg mx-auto">
+                <!-- Single All-in-One Plan -->
+                <div class="bg-on-surface p-10 rounded-3xl border-4 border-primary shadow-2xl relative z-10 reveal" style="transition-delay: 100ms" id="card-all_in_one">
+                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-bold px-4 py-2 rounded-full tracking-widest">ALL-IN-ONE PLAN</div>
                     <div class="mb-8">
                         <div class="flex items-center justify-between mb-2">
-                            <h3 class="font-display text-2xl font-bold">Standard</h3>
-                            <span class="savings-badge hidden text-[10px] font-bold px-3 py-1 rounded-full bg-green-100 text-green-700 tracking-wide" id="badge-standard"></span>
+                            <h3 class="font-display text-2xl text-white font-bold">Everything Included</h3>
+                            <span class="savings-badge hidden text-[10px] font-bold px-3 py-1 rounded-full bg-primary/20 text-orange-300 tracking-wide" id="badge-all_in_one"></span>
                         </div>
-                        <p class="text-sm text-gray-400 mb-6">For small cafes and bakeries.</p>
+                        <p class="text-sm text-gray-300 mb-6">One simple plan with every feature unlocked. No hidden tiers or limits.</p>
                         <div class="price-transition">
-                            <p class="price-old text-sm text-gray-400 line-through mb-1" id="old-price-standard">&#8377;999/mo</p>
+                            <p class="price-old text-sm text-gray-400 line-through mb-1" id="old-price-all_in_one">&#8377;999/mo</p>
                             <div class="flex items-baseline gap-1">
-                                <span class="price-amount text-5xl font-bold text-on-surface" id="price-standard">&#8377;600</span>
-                                <span class="text-gray-400 text-sm font-medium">/mo</span>
-                            </div>
-                            <p class="text-xs text-gray-400 mt-2 italic hidden" id="billed-standard"></p>
-                        </div>
-                    </div>
-                    <ul class="space-y-4 mb-10 text-sm">
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> 1 Digital Menu Page</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Up to 50 Menu Items</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> QR Code Generator</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Basic Analytics</li>
-                    </ul>
-                    <button onclick="initiateCheckout('standard')" class="w-full py-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold transition-all inline-flex items-center justify-center gap-2">Choose Plan <span class="material-symbols-outlined text-base">arrow_forward</span></button>
-                </div>
-
-                <!-- Pro Plan -->
-                <div class="bg-on-surface p-10 rounded-3xl border-4 border-primary shadow-2xl relative scale-105 z-10 reveal" style="transition-delay: 200ms" id="card-pro">
-                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] font-bold px-4 py-2 rounded-full tracking-widest">MOST POPULAR</div>
-                    <div class="mb-8">
-                        <div class="flex items-center justify-between mb-2">
-                            <h3 class="font-display text-2xl text-white font-bold">Pro</h3>
-                            <span class="savings-badge hidden text-[10px] font-bold px-3 py-1 rounded-full bg-primary/20 text-orange-300 tracking-wide" id="badge-pro"></span>
-                        </div>
-                        <p class="text-sm text-gray-300 mb-6">Ideal for established restaurants.</p>
-                        <div class="price-transition">
-                            <p class="price-old text-sm text-gray-400 line-through mb-1" id="old-price-pro">&#8377;1,499/mo</p>
-                            <div class="flex items-baseline gap-1">
-                                <span class="price-amount text-5xl font-bold text-white" id="price-pro">&#8377;800</span>
+                                <span class="price-amount text-5xl font-bold text-white" id="price-all_in_one">&#8377;599</span>
                                 <span class="text-gray-300 text-sm font-medium">/mo</span>
                             </div>
-                            <p class="text-xs text-gray-300 mt-2 italic hidden" id="billed-pro"></p>
+                            <p class="text-xs text-gray-300 mt-2 italic hidden" id="billed-all_in_one"></p>
                         </div>
                     </div>
                     <ul class="space-y-4 mb-10 text-sm text-gray-300">
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Unlimited Menu Items</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Unlimited Menu Items &amp; Categories</li>
                         <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> All 3 Menu Types (Digital + PDF + Images)</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Custom Branding & Colors</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> 10+ Visual Themes</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Custom QR Codes (colors + logo)</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Table Ordering System</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Payment Integration (Razorpay/Stripe)</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Customer CRM & Analytics</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Kitchen Display System (KDS)</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Custom Branding, Colors &amp; All 25+ Visual Themes</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Custom QR Codes (Colors + Logo + Table QRs)</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Table Ordering System &amp; Kitchen Display (KDS)</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Online Payment Integration (Razorpay/Stripe)</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Customer CRM, Analytics &amp; Multi-location RBAC</li>
+                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Priority Support</li>
                     </ul>
-                    <button onclick="initiateCheckout('pro')" class="w-full py-4 rounded-xl bg-primary text-white font-bold hover:shadow-lg hover:scale-[1.02] transition-all inline-flex items-center justify-center gap-2">Choose Plan <span class="material-symbols-outlined text-base">arrow_forward</span></button>
-                </div>
-
-                <!-- Premium Plan -->
-                <div class="bg-white p-10 rounded-3xl border border-gray-100 hover:border-primary/20 hover:shadow-2xl transition-all reveal" style="transition-delay: 300ms" id="card-premium">
-                    <div class="mb-8">
-                        <div class="flex items-center justify-between mb-2">
-                            <h3 class="font-display text-2xl font-bold">Premium</h3>
-                            <span class="savings-badge hidden text-[10px] font-bold px-3 py-1 rounded-full bg-green-100 text-green-700 tracking-wide" id="badge-premium"></span>
-                        </div>
-                        <p class="text-sm text-gray-400 mb-6">For multi-location dining groups.</p>
-                        <div class="price-transition">
-                            <p class="price-old text-sm text-gray-400 line-through mb-1" id="old-price-premium">&#8377;2,499/mo</p>
-                            <div class="flex items-baseline gap-1">
-                                <span class="price-amount text-5xl font-bold text-on-surface" id="price-premium">&#8377;1,200</span>
-                                <span class="text-gray-400 text-sm font-medium">/mo</span>
-                            </div>
-                            <p class="text-xs text-gray-400 mt-2 italic hidden" id="billed-premium"></p>
-                        </div>
-                    </div>
-                    <ul class="space-y-4 mb-10 text-sm">
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Everything in Pro</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Multi-location Dashboard</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Unlimited Restaurants</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Advanced Team Management (RBAC)</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Cross-location Analytics</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Activity Logs & Audit Trail</li>
-                        <li class="flex items-center gap-3"><span class="material-symbols-outlined text-green-500 text-lg">check_circle</span> Priority Support</li>
-                    </ul>
-                    <button onclick="initiateCheckout('premium')" class="w-full py-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold transition-all inline-flex items-center justify-center gap-2">Choose Plan <span class="material-symbols-outlined text-base">arrow_forward</span></button>
+                    <button onclick="initiateCheckout('all_in_one')" class="w-full py-4 rounded-xl bg-primary text-white font-bold hover:shadow-lg hover:scale-[1.02] transition-all inline-flex items-center justify-center gap-2">Get Started <span class="material-symbols-outlined text-base">arrow_forward</span></button>
                 </div>
             </div>
 
@@ -427,51 +371,51 @@
         // INR pricing: [standard, pro, premium]
         const pricingData = {
             INR: {
-                original: [999, 1499, 2499],
-                monthly:  { perMonth: [750, 1000, 1500] },
-                quarterly: { perMonth: [675, 900, 1350], total: [2025, 2700, 4050], months: 3, discount: 10 },
-                halfyearly: { perMonth: [637, 850, 1275], total: [3825, 5100, 7650], months: 6, discount: 15 },
-                annual: { perMonth: [600, 800, 1200], total: [7200, 9600, 14400], months: 12, discount: 20 }
+                original: [999],
+                monthly:  { perMonth: [599] },
+                quarterly: { perMonth: [539], total: [1617], months: 3, discount: 10 },
+                halfyearly: { perMonth: [509], total: [3055], months: 6, discount: 15 },
+                annual: { perMonth: [479], total: [5750], months: 12, discount: 20 }
             },
             USD: {
-                original: [13, 19, 29],
-                monthly:  { perMonth: [10, 15, 23] },
-                quarterly: { perMonth: [9, 14, 21], total: [27, 41, 62], months: 3, discount: 10 },
-                halfyearly: { perMonth: [9, 13, 20], total: [51, 77, 117], months: 6, discount: 15 },
-                annual: { perMonth: [8, 12, 18], total: [96, 144, 221], months: 12, discount: 20 }
+                original: [12],
+                monthly:  { perMonth: [8] },
+                quarterly: { perMonth: [7], total: [22], months: 3, discount: 10 },
+                halfyearly: { perMonth: [7], total: [41], months: 6, discount: 15 },
+                annual: { perMonth: [6], total: [77], months: 12, discount: 20 }
             },
             GBP: {
-                original: [15, 22, 33],
-                monthly:  { perMonth: [10, 15, 22] },
-                quarterly: { perMonth: [9, 14, 20], total: [27, 41, 59], months: 3, discount: 10 },
-                halfyearly: { perMonth: [9, 13, 19], total: [51, 77, 112], months: 6, discount: 15 },
-                annual: { perMonth: [8, 12, 18], total: [96, 144, 211], months: 12, discount: 20 }
+                original: [10],
+                monthly:  { perMonth: [7] },
+                quarterly: { perMonth: [6], total: [19], months: 3, discount: 10 },
+                halfyearly: { perMonth: [6], total: [36], months: 6, discount: 15 },
+                annual: { perMonth: [5], total: [67], months: 12, discount: 20 }
             },
             EUR: {
-                original: [18, 28, 43],
-                monthly:  { perMonth: [12, 19, 29] },
-                quarterly: { perMonth: [11, 17, 26], total: [32, 51, 78], months: 3, discount: 10 },
-                halfyearly: { perMonth: [10, 16, 25], total: [61, 97, 148], months: 6, discount: 15 },
-                annual: { perMonth: [10, 15, 23], total: [115, 182, 278], months: 12, discount: 20 }
+                original: [12],
+                monthly:  { perMonth: [8] },
+                quarterly: { perMonth: [7], total: [22], months: 3, discount: 10 },
+                halfyearly: { perMonth: [7], total: [41], months: 6, discount: 15 },
+                annual: { perMonth: [6], total: [77], months: 12, discount: 20 }
             },
             AED: {
-                original: [52, 82, 127],
-                monthly:  { perMonth: [35, 55, 85] },
-                quarterly: { perMonth: [32, 50, 77], total: [95, 149, 230], months: 3, discount: 10 },
-                halfyearly: { perMonth: [30, 47, 72], total: [179, 281, 434], months: 6, discount: 15 },
-                annual: { perMonth: [28, 44, 68], total: [336, 528, 816], months: 12, discount: 20 }
+                original: [45],
+                monthly:  { perMonth: [29] },
+                quarterly: { perMonth: [26], total: [78], months: 3, discount: 10 },
+                halfyearly: { perMonth: [25], total: [148], months: 6, discount: 15 },
+                annual: { perMonth: [23], total: [278], months: 12, discount: 20 }
             },
             SGD: {
-                original: [24, 37, 57],
-                monthly:  { perMonth: [16, 25, 38] },
-                quarterly: { perMonth: [14, 23, 34], total: [43, 68, 103], months: 3, discount: 10 },
-                halfyearly: { perMonth: [14, 21, 32], total: [82, 128, 194], months: 6, discount: 15 },
-                annual: { perMonth: [13, 20, 30], total: [154, 240, 365], months: 12, discount: 20 }
+                original: [16],
+                monthly:  { perMonth: [11] },
+                quarterly: { perMonth: [10], total: [30], months: 3, discount: 10 },
+                halfyearly: { perMonth: [9], total: [56], months: 6, discount: 15 },
+                annual: { perMonth: [9], total: [106], months: 12, discount: 20 }
             }
         };
 
         const symbols = { INR: '₹', USD: '$', AED: 'AED ', GBP: '£', EUR: '€', SGD: 'S$' };
-        const planKeys = ['standard', 'pro', 'premium'];
+        const planKeys = ['all_in_one'];
         let currentPeriod = 'annual';
 
         // ─── Formatting Helpers ─────────────────────────────────────

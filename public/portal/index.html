@@ -377,7 +377,7 @@
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
                 <label class="fg"><span>Restaurant name *</span><input class="input" id="sample-name" required maxlength="120"></label>
                 <label class="fg"><span>Venue *</span><select class="select" id="sample-venue"><option value="restaurant">Restaurant</option><option value="cafe">Café</option><option value="hotel">Hotel</option><option value="bar">Bar</option><option value="casual">Casual</option></select></label>
-                <label class="fg"><span>Theme *</span><select class="select" id="sample-theme"><option value="classic">Classic</option><option value="dark">Dark</option><option value="minimal">Minimal</option><option value="rustic">Rustic</option><option value="advanced">Advanced</option><option value="modern-dark">Modern Dark</option><option value="vintage-sage">Vintage Sage</option><option value="premium-card">Premium Card</option><option value="luxury-cream">Luxury Cream</option><option value="white-glass">White Glass</option><option value="sunset-blush">Sunset Blush</option><option value="imperial-onyx">Imperial Onyx</option><option value="arabian-nights">Arabian Nights</option><option value="cafe-bistro">Café Bistro</option><option value="coastal-resort">Coastal Resort</option><option value="grand-hotel">Grand Hotel</option><option value="tokyo-izakaya">Tokyo Izakaya</option><option value="french-patisserie">French Patisserie</option><option value="aurora-glass">Aurora Glass</option><option value="gallery-grid">Gallery Grid</option><option value="bento-mosaic">Bento Mosaic</option><option value="magazine-spread">Magazine Spread</option><option value="bistro-bookfold">Bistro Bookfold</option><option value="elegant-noir-bookfold">Elegant Noir Bookfold</option><option value="warm-cream-bookfold">Warm Cream Bookfold</option><option value="street-food-pop">Street Food Pop</option><option value="classic-arched">Classic Flip Menu</option></select></label>
+                <label class="fg"><span>Theme *</span><select class="select" id="sample-theme"><option value="classic">Classic</option><option value="dark">Dark</option><option value="minimal">Minimal</option><option value="rustic">Rustic</option><option value="advanced">Advanced</option><option value="modern-dark">Modern Dark</option><option value="vintage-sage">Vintage Sage</option><option value="premium-card">Premium Card</option><option value="luxury-cream">Luxury Cream</option><option value="white-glass">White Glass</option><option value="sunset-blush">Sunset Blush</option><option value="imperial-onyx">Imperial Onyx</option><option value="arabian-nights">Arabian Nights</option><option value="cafe-bistro">Café Bistro</option><option value="ember-crust">Ember Crust</option><option value="coastal-resort">Coastal Resort</option><option value="grand-hotel">Grand Hotel</option><option value="tokyo-izakaya">Tokyo Izakaya</option><option value="french-patisserie">French Patisserie</option><option value="aurora-glass">Aurora Glass</option><option value="gallery-grid">Gallery Grid</option><option value="bento-mosaic">Bento Mosaic</option><option value="magazine-spread">Magazine Spread</option><option value="bistro-bookfold">Bistro Bookfold</option><option value="elegant-noir-bookfold">Elegant Noir Bookfold</option><option value="warm-cream-bookfold">Warm Cream Bookfold</option><option value="street-food-pop">Street Food Pop</option><option value="classic-arched">Classic Flip Menu</option></select></label>
                 <label class="fg"><span>Brand colour *</span><input class="input" id="sample-color" type="color" value="#a62900"></label>
                 <label class="fg" style="grid-column:span 2"><span>Tagline</span><input class="input" id="sample-tagline" maxlength="180" placeholder="A tailored message for this prospect"></label>
                 <label class="fg" style="grid-column:span 2">
@@ -590,6 +590,27 @@
             <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           Order History
+        </button>
+        <button class="nb" id="rnb-pos" onclick="rsSec('pos',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M6 8h.01M10 8h.01M14 8h.01M6 12h12M6 16h8" />
+          </svg>
+          Counter POS
+        </button>
+        <button class="nb" id="rnb-channels" onclick="rsSec('channels',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h7" />
+            <circle cx="18" cy="18" r="3" />
+          </svg>
+          Order Channels
+        </button>
+        <button class="nb" id="rnb-inventory" onclick="rsSec('inventory',this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+            <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+          </svg>
+          Inventory &amp; Stock
         </button>
         <button class="nb" id="rnb-menu" onclick="rsSec('menu',this)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1413,7 +1434,7 @@
               
               <div class="style-grid" id="ri-styles" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)) !important; gap: 14px;">
                 <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:6px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#f1f5f9,transparent);">
-                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#475569">Starter · Free</span>
+                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#475569">Classic</span>
                   <span style="flex:1;height:1px;background:#e2e8f0"></span>
                   <span style="font:600 10px/1 'Inter',sans-serif;color:#94a3b8;letter-spacing:.12em;text-transform:uppercase">Included with every plan</span>
                 </div>
@@ -1478,7 +1499,7 @@
                   <div class="sty-lbl">📰 Sunset Blush</div>
                 </div>
                 <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#f3e8ff,transparent);">
-                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b21a8">Premium · Editorial</span>
+                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#6b21a8">Editorial</span>
                   <span style="flex:1;height:1px;background:#e9d5ff"></span>
                   <span style="font:600 10px/1 'Inter',sans-serif;color:#7e22ce;letter-spacing:.12em;text-transform:uppercase">Search · Sort · Filter included</span>
                 </div>
@@ -1497,6 +1518,13 @@
                     <span style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);color:#c9a44c;font-size:9px;letter-spacing:4px">✦ ✧ ✦</span>
                   </div>
                   <div class="sty-lbl">🕌 Arabian Nights</div>
+                </div>
+                <div class="sty" data-s="ember-crust" onclick="selSty(this,'ri-styles')">
+                  <div class="sty-pv" style="background:#faf6f1;border-bottom:2px solid #8e1b2a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px">
+                    <span style="font-family:'Cormorant Garamond',Georgia,serif;font-size:13px;font-weight:700;color:#1f1416">Ember &amp; Crust</span>
+                    <span style="background:linear-gradient(135deg,#c2303f,#ea580c);color:#fff;font-size:8px;font-weight:700;padding:2px 8px;border-radius:999px">₹599</span>
+                  </div>
+                  <div class="sty-lbl">🔥 Ember Crust</div>
                 </div>
                 <div class="sty" data-s="cafe-bistro" onclick="selSty(this,'ri-styles')">
                   <div class="sty-prev" style="background:#1c2a23;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px">
@@ -1538,7 +1566,7 @@
                 </div>
 
                 <div class="sty-tier-hd" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,#e0f2fe,transparent);">
-                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#0c4a6e">Premium · Signature</span>
+                  <span style="font:700 11px/1 'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#0c4a6e">Signature</span>
                   <span style="flex:1;height:1px;background:#bae6fd"></span>
                   <span style="font:600 10px/1 'Inter',sans-serif;color:#0369a1;letter-spacing:.12em;text-transform:uppercase">Distinct layouts · Table-ordering ready</span>
                 </div>
@@ -2181,6 +2209,125 @@
         </div>
 
         <!-- BILLING & PLAN -->
+        <!-- COUNTER POS -->
+        <div class="rs-section" id="rssec-pos">
+          <div class="ph">
+            <div>
+              <h2>Counter POS</h2>
+              <p>Take dine-in, takeaway and delivery orders. They reach the kitchen instantly.</p>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start" class="pos-grid">
+            <div class="card" style="padding:18px">
+              <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+                <input id="pos-search" class="input" placeholder="Search menu items..." oninput="renderPosMenu()" style="flex:1;min-width:180px">
+                <select id="pos-cat-filter" class="select" onchange="renderPosMenu()" style="width:160px">
+                  <option value="">All Categories</option>
+                </select>
+              </div>
+              <div id="pos-menu-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;max-height:520px;overflow-y:auto"></div>
+            </div>
+            <div class="card" style="padding:18px;position:sticky;top:20px">
+              <div class="card-hd" style="margin-bottom:12px">Current Ticket</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px" id="pos-type-btns">
+                <button type="button" class="btn btn-sm btn-primary" onclick="setPosOrderType('dine_in',this)">Dine-in</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="setPosOrderType('takeaway',this)">Takeaway</button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="setPosOrderType('delivery',this)">Delivery</button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+                <input id="pos-table-num" class="input" placeholder="Table # (e.g. T04)">
+                <input id="pos-cust-name" class="input" placeholder="Guest name">
+              </div>
+              <div id="pos-cart-items" style="min-height:100px;max-height:240px;overflow-y:auto;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:8px 0;margin-bottom:12px">
+                <div style="color:var(--muted);font-size:12.5px;text-align:center;padding:24px 0">Tap items on the left to add to ticket</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;margin-bottom:12px">
+                <span>Total</span>
+                <span id="pos-total">₹0.00</span>
+              </div>
+              <div style="display:flex;gap:8px;margin-bottom:12px">
+                <select id="pos-pay-method" class="select" style="flex:1">
+                  <option value="cash">Cash</option>
+                  <option value="card">Card</option>
+                  <option value="upi">UPI / Online</option>
+                </select>
+                <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600">
+                  <input type="checkbox" id="pos-paid-chk" checked> Paid
+                </label>
+              </div>
+              <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center" onclick="submitPosOrder()">Send to Kitchen ⚡</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDER CHANNELS -->
+        <div class="rs-section" id="rssec-channels">
+          <div class="ph">
+            <div>
+              <h2>Order Channels</h2>
+              <p>Swiggy, Zomato, ONDC, your website, takeaway and delivery — every order in one live feed.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="loadOrderChannels()">↻ Refresh</button>
+          </div>
+          <div id="channels-kpi-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:18px"></div>
+          <div class="card" style="padding:18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase">7-day revenue across channels</div>
+              <div id="channels-7d-rev" style="font-size:28px;font-weight:800;color:var(--navy)">₹0.00</div>
+            </div>
+          </div>
+          <div class="card" style="padding:18px;margin-bottom:18px">
+            <div class="card-hd" style="margin-bottom:12px">Unified order feed</div>
+            <div id="channels-unified-feed" style="display:flex;flex-direction:column;gap:10px"></div>
+          </div>
+          <div class="card" style="padding:18px">
+            <div class="card-hd" style="margin-bottom:8px">Connect your delivery apps</div>
+            <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:12px">
+              Zomato and Swiggy do not give restaurants a public API. Connect through a partner such as UrbanPiper, Petpooja or Dyno and point its order webhook here. Each request must carry an <code>x-tapmenu-signature</code> header (HMAC-SHA256 of the body using your <code>INTEGRATION_WEBHOOK_SECRET</code>).
+            </p>
+            <div id="channels-endpoints-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-bottom:12px;font-size:12px"></div>
+            <pre style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;font-size:11.5px;overflow-x:auto;margin:0">{
+  "restaurant": "<span id="channels-slug-preview">your-slug</span>",
+  "externalId": "SW-48211",
+  "customerName": "Aarav",
+  "paid": true,
+  "items": [{ "name": "Margherita", "qty": 2 }]
+}</pre>
+          </div>
+        </div>
+
+        <!-- INVENTORY & STOCK -->
+        <div class="rs-section" id="rssec-inventory">
+          <div class="ph">
+            <div>
+              <h2>Inventory &amp; stock</h2>
+              <p>Track ingredients and supplies, spot low stock early and keep your kitchen ready.</p>
+            </div>
+            <button class="btn btn-primary" onclick="openInventoryModal()">＋ Add stock item</button>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px">
+            <div class="card" style="padding:16px">
+              <div style="font-size:12px;color:var(--muted);font-weight:700">Stock items</div>
+              <div id="inv-kpi-total" style="font-size:26px;font-weight:800;margin:4px 0">0</div>
+              <div style="font-size:11.5px;color:var(--muted)">Active inventory</div>
+            </div>
+            <div class="card" style="padding:16px">
+              <div style="font-size:12px;color:var(--muted);font-weight:700">Low-stock alerts</div>
+              <div id="inv-kpi-low" style="font-size:26px;font-weight:800;color:#dc2626;margin:4px 0">0</div>
+              <div style="font-size:11.5px;color:var(--muted)">At or below reorder level</div>
+            </div>
+            <div class="card" style="padding:16px">
+              <div style="font-size:12px;color:var(--muted);font-weight:700">Estimated stock value</div>
+              <div id="inv-kpi-value" style="font-size:26px;font-weight:800;color:var(--navy);margin:4px 0">₹0</div>
+              <div style="font-size:11.5px;color:var(--muted)">Based on cost per unit</div>
+            </div>
+          </div>
+          <div id="inv-alert-banner" class="hidden" style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:12px 16px;border-radius:10px;margin-bottom:16px;font-size:13px">
+            <strong id="inv-alert-title">⚠ 0 items need attention</strong> — Review highlighted items and restock before service.
+          </div>
+          <div id="inv-items-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px"></div>
+        </div>
+
         <div class="rs-section" id="rssec-billing">
           <div class="sec-hd" style="margin-bottom: 24px;">
             <div>
@@ -2300,11 +2447,12 @@
             <div style="display: flex; flex-direction: column; gap: 16px;">
               <!-- Target Select Box (Preserved & Styled) -->
               <div class="form-group" style="margin-bottom: 0;">
-                <label class="label" style="font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; display: block;">Selected Target Tier</label>
+                <label class="label" style="font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 6px; display: block;">Select Billing Cycle (All-in-One Plan)</label>
                 <select id="upgrade-plan-select" class="select" onchange="selectBillingPlan(this.value)" style="width: 100%; font-size: 14px; height: 42px;">
-                  <option value="standard">Standard Plan (₹750/mo + GST)</option>
-                  <option value="pro">Pro Plan (₹1,000/mo + GST)</option>
-                  <option value="premium">Premium Plan (₹1,500/mo + GST)</option>
+                  <option value="monthly">Monthly — ₹599 / month</option>
+                  <option value="quarterly">Quarterly — ₹1,617 / 3 months (Save 10%)</option>
+                  <option value="halfyearly">Half-Yearly — ₹3,055 / 6 months (Save 15%)</option>
+                  <option value="annual" selected>Yearly — ₹5,750 / 12 months (Save 20%)</option>
                 </select>
               </div>
 

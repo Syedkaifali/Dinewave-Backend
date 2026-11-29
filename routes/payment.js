@@ -562,16 +562,6 @@ router.post('/create', async (req, res) => {
     if (!ownerDoc.exists) {
       return res.status(403).json({ error: 'Restaurant owner account not found.' });
     }
-    const owner = ownerDoc.data();
-    const plan = String(owner.plan || '').toLowerCase();
-
-    if (plan === 'standard') {
-      return res.status(403).json({ error: 'Online payments are disabled on the Standard Plan. Upgrade to Pro.' });
-    }
-
-    if (plan !== 'pro' && plan !== 'premium' && plan !== 'enterprise') {
-      return res.status(403).json({ error: 'Online payments are disabled on this plan. Upgrade to Pro.' });
-    }
 
     const orderAmountPaise = Math.floor(Number(order.total_amount) * 100);
     if (orderAmountPaise <= 0) {

@@ -1130,6 +1130,9 @@ function rsSec(id, btn) {
   }
   if (id === 'team') loadTeam();
   if (id === 'billing') populateBillingCard();
+  if (id === 'pos') loadPosMenu();
+  if (id === 'channels') loadOrderChannels();
+  if (id === 'inventory') loadInventory();
   if (id === 'settings') populateTableOrderingSettingsFields();
 }
 
@@ -1273,13 +1276,6 @@ window.CRM_STATS = {};
 async function loadCustomers() {
   const lock = g('customers-pro-lock');
   const content = g('customers-content');
-  const plan = ME ? (ME.plan || '').toLowerCase() : 'free';
-  const hasCRM = (plan === 'pro' || plan === 'premium');
-  if (!hasCRM) {
-    if (lock) lock.classList.remove('hidden');
-    if (content) content.classList.add('hidden');
-    return;
-  }
   if (lock) lock.classList.add('hidden');
   if (content) content.classList.remove('hidden');
 
@@ -1776,11 +1772,12 @@ function populateBillingCard() {
     statusPill.className = 'pill ' + (isActive ? 'pill-green' : 'pill-red');
   }
 
-  const activePlan = ME.plan ? ME.plan.charAt(0).toUpperCase() + ME.plan.slice(1) : 'Pro';
-  if (planName) planName.textContent = activePlan + ' Plan';
+  if (planName) planName.textContent = 'All-in-One Plan';
   
   const planSelect = g('upgrade-plan-select');
-  if (planSelect) planSelect.value = ME.plan || 'pro';
+  if (planSelect && !['monthly', 'quarterly', 'halfyearly', 'annual'].includes(planSelect.value)) {
+    planSelect.value = 'annual';
+  }
 
   if (ME.subscription_end_date) {
     const endDate = new Date(ME.subscription_end_date);
@@ -1837,34 +1834,22 @@ function renderPlanDescriptions() {
   const planDesc = g('billing-plan-desc');
   const planSelect = g('upgrade-plan-select');
   if (!planDesc || !planSelect) return;
-  
-  const v = planSelect.value;
-  let html = '';
-  
-  if (v === 'standard') {
-    html = `<strong style="color: var(--brand); font-weight: 700;">Standard Plan Features:</strong><ul style="margin: 8px 0 0 16px; padding: 0;">
-      <li>Up to 50 Menu Items</li>
-      <li>Standard Digital QR Code</li>
-      <li>Basic Theme Customization</li>
-      <li>Standard Email Support</li>
-    </ul>`;
-  } else if (v === 'pro') {
-    html = `<strong style="color: var(--brand); font-weight: 700;">Pro Plan Features:</strong><ul style="margin: 8px 0 0 16px; padding: 0;">
-      <li>Up to 200 Menu Items</li>
-      <li>Premium Dynamic QR Code</li>
-      <li>Advanced Theme Customization</li>
-      <li>Priority Customer Support</li>
-    </ul>`;
-  } else if (v === 'premium') {
-    html = `<strong style="color: var(--brand); font-weight: 700;">Premium Plan Features:</strong><ul style="margin: 8px 0 0 16px; padding: 0;">
-      <li><strong>Unlimited</strong> Menu Items</li>
-      <li>Stunning 3D PDF Menu Flip &amp; Cover Flow</li>
-      <li>Advanced Theme Customization</li>
-      <li>24/7 Dedicated Priority Support</li>
-    </ul>`;
-  }
-  
-  planDesc.innerHTML = html;
+
+  const cycleLabels = {
+    monthly: 'Monthly (₹599/mo)',
+    quarterly: 'Quarterly (₹1,617 / 3 months — Save 10%)',
+    halfyearly: 'Half-Yearly (₹3,055 / 6 months — Save 15%)',
+    annual: 'Yearly (₹5,750 / 12 months — Save 20%)'
+  };
+  const label = cycleLabels[planSelect.value] || cycleLabels.annual;
+
+  planDesc.innerHTML = `<strong style="color: var(--brand); font-weight: 700;">All-in-One Plan — ${label}:</strong><ul style="margin: 8px 0 0 16px; padding: 0;">
+    <li><strong>Unlimited</strong> Menu Items, Categories &amp; Restaurants</li>
+    <li>All 3 Menu Types (Digital, PDF &amp; Image Menus)</li>
+    <li>All 25+ Visual Themes &amp; Custom Branding</li>
+    <li>Table Ordering, KDS, Online Payments &amp; Customer CRM</li>
+    <li>Priority Support</li>
+  </ul>`;
 }
 
 function selectBillingPlan(planId) {
@@ -4112,19 +4097,12 @@ window.initTableQRCodes = function() {
     }
   }
 
-  // Update checkmark toggle state & lock/gate toggle for less tier plans
   const chkTableQr = g('table-qr-enabled-toggle');
   if (chkTableQr) {
     chkTableQr.checked = RESTAURANT?.is_table_qr_enabled !== false;
-    if (!isPremium) {
-      chkTableQr.disabled = true;
-      chkTableQr.parentNode.style.opacity = '0.5';
-      chkTableQr.title = "Upgrade to Pro to enable table-specific prefilling and locking at checkout.";
-    } else {
-      chkTableQr.disabled = false;
-      chkTableQr.parentNode.style.opacity = '1';
-      chkTableQr.title = "";
-    }
+    chkTableQr.disabled = false;
+    chkTableQr.parentNode.style.opacity = '1';
+    chkTableQr.title = "";
   }
 
   // Set visual status based on enabled setting
@@ -4717,4 +4695,327 @@ if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initMenuLinkValidation);
 } else {
   initMenuLinkValidation();
+}
+
+// ══════════════════════════════════════════════════════════════════
+//  COUNTER POS
+// ══════════════════════════════════════════════════════════════════
+let POS_CART = [];
+let POS_ORDER_TYPE = 'dine_in';
+
+function setPosOrderType(type, btn) {
+  POS_ORDER_TYPE = type;
+  const wrap = g('pos-type-btns');
+  if (wrap) {
+    wrap.querySelectorAll('button').forEach(b => {
+      b.className = b === btn ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-ghost';
+    });
+  }
+}
+
+function loadPosMenu() {
+  const catSel = g('pos-cat-filter');
+  if (catSel && typeof CATEGORIES !== 'undefined') {
+    catSel.innerHTML = '<option value="">All Categories</option>' +
+      CATEGORIES.map(c => `<option value="${c.id}">${x(c.name)}</option>`).join('');
+  }
+  renderPosMenu();
+  renderPosCart();
+}
+
+function renderPosMenu() {
+  const grid = g('pos-menu-grid');
+  if (!grid || typeof ITEMS === 'undefined') return;
+  const q = (g('pos-search')?.value || '').toLowerCase().trim();
+  const catId = g('pos-cat-filter')?.value || '';
+  const filtered = ITEMS.filter(it => {
+    if (catId && it.category_id !== catId) return false;
+    if (q && !(it.name || '').toLowerCase().includes(q)) return false;
+    return it.is_available !== false;
+  });
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px">No menu items found.</div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(it => `
+    <button type="button" onclick="addPosItem('${it.id}')" style="text-align:left;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;cursor:pointer;transition:transform .12s">
+      <div style="font-weight:700;font-size:13.5px;color:var(--navy);margin-bottom:4px">${x(it.name)}</div>
+      <div style="font-size:12.5px;font-weight:700;color:var(--brand)">₹${Number(it.price || 0).toFixed(2)}</div>
+    </button>
+  `).join('');
+}
+
+function addPosItem(itemId) {
+  const item = (typeof ITEMS !== 'undefined' ? ITEMS : []).find(i => i.id === itemId);
+  if (!item) return;
+  const existing = POS_CART.find(c => c.id === itemId);
+  if (existing) existing.qty += 1;
+  else POS_CART.push({ id: item.id, name: item.name, price: Number(item.price || 0), qty: 1 });
+  renderPosCart();
+}
+
+function updatePosQty(idx, delta) {
+  if (!POS_CART[idx]) return;
+  POS_CART[idx].qty += delta;
+  if (POS_CART[idx].qty <= 0) POS_CART.splice(idx, 1);
+  renderPosCart();
+}
+
+function renderPosCart() {
+  const wrap = g('pos-cart-items');
+  const totalEl = g('pos-total');
+  if (!wrap || !totalEl) return;
+  if (!POS_CART.length) {
+    wrap.innerHTML = '<div style="color:var(--muted);font-size:12.5px;text-align:center;padding:24px 0">Tap items on the left to add to ticket</div>';
+    totalEl.textContent = '₹0.00';
+    return;
+  }
+  let total = 0;
+  wrap.innerHTML = POS_CART.map((c, idx) => {
+    total += c.price * c.qty;
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px">
+        <div style="flex:1"><strong>${x(c.name)}</strong><div style="font-size:11.5px;color:var(--muted)">₹${c.price.toFixed(2)}</div></div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <button type="button" class="btn btn-xs btn-ghost" onclick="updatePosQty(${idx},-1)">−</button>
+          <span style="min-width:18px;text-align:center;font-weight:700">${c.qty}</span>
+          <button type="button" class="btn btn-xs btn-ghost" onclick="updatePosQty(${idx},1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  totalEl.textContent = `₹${total.toFixed(2)}`;
+}
+
+async function submitPosOrder() {
+  if (!RESTAURANT || !POS_CART.length) {
+    toast('Add at least one item to the ticket', 'err');
+    return;
+  }
+  const total = POS_CART.reduce((s, c) => s + c.price * c.qty, 0);
+  try {
+    toast('Sending order to kitchen...', 'wait');
+    await api('POST', `/api/restaurants/${RESTAURANT.id}/pos-order`, {
+      order_type: POS_ORDER_TYPE,
+      table_number: g('pos-table-num')?.value || '',
+      customer_name: g('pos-cust-name')?.value || 'Walk-in Guest',
+      items: POS_CART,
+      total_amount: total,
+      payment_method: g('pos-pay-method')?.value || 'cash',
+      paid: g('pos-paid-chk')?.checked !== false
+    });
+    POS_CART = [];
+    if (g('pos-table-num')) g('pos-table-num').value = '';
+    if (g('pos-cust-name')) g('pos-cust-name').value = '';
+    renderPosCart();
+    toast('Order sent to kitchen!', 'ok');
+  } catch (err) {
+    toast(err.message || 'Failed to place order', 'err');
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+//  ORDER CHANNELS & INTEGRATIONS
+// ══════════════════════════════════════════════════════════════════
+const CHANNEL_META = [
+  { id: 'swiggy', label: 'Swiggy' },
+  { id: 'zomato', label: 'Zomato' },
+  { id: 'ondc', label: 'ONDC' },
+  { id: 'magicpin', label: 'Magicpin' },
+  { id: 'delivery', label: 'Delivery (POS)' },
+  { id: 'website', label: 'Own website' }
+];
+
+async function loadOrderChannels() {
+  if (!RESTAURANT) return;
+  const slugEl = g('channels-slug-preview');
+  if (slugEl) slugEl.textContent = RESTAURANT.slug || RESTAURANT.id;
+
+  const epList = g('channels-endpoints-list');
+  if (epList) {
+    const origin = window.location.origin;
+    epList.innerHTML = CHANNEL_META.map(ch => `
+      <div style="background:var(--cream);padding:8px 10px;border-radius:8px;border:1px solid var(--border)">
+        <code>POST ${origin}/api/integrations/${ch.id}</code> · <strong>${ch.label}</strong>
+      </div>
+    `).join('');
+  }
+
+  try {
+    const res = await api('GET', `/api/integrations/feed/${RESTAURANT.id}`);
+    const stats = res.stats || {};
+    const kpiGrid = g('channels-kpi-grid');
+    if (kpiGrid) {
+      kpiGrid.innerHTML = CHANNEL_META.filter(c => c.id !== 'website').map(ch => {
+        const s = stats[ch.id] || { count: 0, revenue: 0 };
+        return `
+          <div class="card" style="padding:16px">
+            <div style="font-weight:700;font-size:14px;color:var(--navy)">${ch.label}</div>
+            <div style="font-size:26px;font-weight:800;margin:4px 0">${s.count}</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:10px">orders · ₹${Number(s.revenue || 0).toFixed(2)} (7 days)</div>
+            <button type="button" class="btn btn-xs btn-ghost" onclick="simulateChannelOrder('${ch.id}')">▶ Simulate order</button>
+          </div>
+        `;
+      }).join('');
+    }
+    const revEl = g('channels-7d-rev');
+    if (revEl) revEl.textContent = `₹${Number(res.totalRevenue7d || 0).toFixed(2)}`;
+
+    const feedEl = g('channels-unified-feed');
+    if (feedEl) {
+      const feed = res.feed || [];
+      if (!feed.length) {
+        feedEl.innerHTML = '<div style="color:var(--muted);font-size:13px">No orders yet. Click "▶ Simulate order" on any channel above to test.</div>';
+      } else {
+        feedEl.innerHTML = feed.map(o => {
+          const itemsTxt = (o.items || []).map(i => `${i.qty || 1}× ${x(i.name)}`).join(', ');
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--cream);border-radius:10px;border:1px solid var(--border)">
+              <div>
+                <div style="font-weight:700;font-size:13px">${x((o.channel || 'website').toUpperCase())} <span style="color:var(--muted)">#${x(o.order_number)}</span></div>
+                <div style="font-size:12.5px;color:var(--mid)">${itemsTxt || 'Order'}</div>
+              </div>
+              <div style="text-align:right">
+                <span class="pill ${o.status === 'cancelled' ? 'pill-red' : 'pill-green'}" style="font-size:10px">${x(o.status)}</span>
+                <div style="font-weight:700;font-size:13px;margin-top:4px">₹${Number(o.total_amount || 0).toFixed(2)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+  } catch (err) {
+    toast(err.message || 'Failed to load channels', 'err');
+  }
+}
+
+async function simulateChannelOrder(channel) {
+  if (!RESTAURANT) return;
+  try {
+    toast(`Simulating ${channel} order...`, 'wait');
+    await api('POST', '/api/integrations/simulate', { restaurantId: RESTAURANT.id, channel });
+    toast(`Simulated ${channel} order added!`, 'ok');
+    loadOrderChannels();
+  } catch (err) {
+    toast(err.message || 'Simulation failed', 'err');
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+//  INVENTORY & STOCK
+// ══════════════════════════════════════════════════════════════════
+let INVENTORY_ITEMS = [];
+
+async function loadInventory() {
+  if (!RESTAURANT) return;
+  try {
+    const res = await api('GET', `/api/restaurants/${RESTAURANT.id}/inventory`);
+    INVENTORY_ITEMS = res.items || [];
+    renderInventory();
+  } catch (err) {
+    toast(err.message || 'Failed to load inventory', 'err');
+  }
+}
+
+function renderInventory() {
+  const totalEl = g('inv-kpi-total');
+  const lowEl = g('inv-kpi-low');
+  const valEl = g('inv-kpi-value');
+  const banner = g('inv-alert-banner');
+  const alertTitle = g('inv-alert-title');
+  const grid = g('inv-items-grid');
+
+  const lowItems = INVENTORY_ITEMS.filter(i => Number(i.quantity) <= Number(i.reorder_level || 5));
+  const totalValue = INVENTORY_ITEMS.reduce((s, i) => s + (Number(i.quantity || 0) * Number(i.cost_per_unit || 0)), 0);
+
+  if (totalEl) totalEl.textContent = INVENTORY_ITEMS.length;
+  if (lowEl) lowEl.textContent = lowItems.length;
+  if (valEl) valEl.textContent = `₹${Math.round(totalValue).toLocaleString('en-IN')}`;
+
+  if (banner && alertTitle) {
+    if (lowItems.length > 0) {
+      banner.classList.remove('hidden');
+      alertTitle.textContent = `⚠ ${lowItems.length} items need attention`;
+    } else {
+      banner.classList.add('hidden');
+    }
+  }
+
+  if (!grid) return;
+  if (!INVENTORY_ITEMS.length) {
+    grid.innerHTML = '<div class="card" style="grid-column:1/-1;padding:32px;text-align:center;color:var(--muted)">No stock items yet. Click "＋ Add stock item" to start tracking.</div>';
+    return;
+  }
+
+  grid.innerHTML = INVENTORY_ITEMS.map(it => {
+    const isLow = Number(it.quantity) <= Number(it.reorder_level || 5);
+    return `
+      <div class="card" style="padding:16px;border:${isLow ? '1.5px solid #fca5a5' : '1px solid var(--border)'}">
+        <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px">
+          <div>
+            <div style="font-weight:700;font-size:15px">📦 ${x(it.name)}</div>
+            <div style="font-size:12px;color:var(--muted)">Cost / unit: ₹${Number(it.cost_per_unit || 0).toFixed(2)}</div>
+          </div>
+          ${isLow ? '<span class="pill pill-red" style="font-size:10px">Low stock</span>' : '<span class="pill pill-green" style="font-size:10px">In stock</span>'}
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin:10px 0;padding:8px;background:var(--cream);border-radius:8px">
+          <div><div style="color:var(--muted)">Available quantity</div><strong>${Number(it.quantity || 0)} ${x(it.unit || 'pcs')}</strong></div>
+          <div style="text-align:right"><div style="color:var(--muted)">Reorder at</div><strong>${Number(it.reorder_level || 5)} ${x(it.unit || 'pcs')}</strong></div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn btn-xs btn-ghost" onclick="adjustInventoryStock('${it.id}', 1)">＋1</button>
+          <button type="button" class="btn btn-xs btn-ghost" onclick="adjustInventoryStock('${it.id}', -1)">−1</button>
+          <button type="button" class="btn btn-xs btn-ghost" style="margin-left:auto;color:#dc2626" onclick="deleteInventoryItem('${it.id}')">Delete</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function openInventoryModal() {
+  if (!RESTAURANT) return;
+  const name = prompt('Stock item name (e.g. Mozzarella Cheese):');
+  if (!name || !name.trim()) return;
+  const qty = Number(prompt('Initial quantity:', '10') || 0);
+  const unit = prompt('Unit (e.g. pcs, kg, L):', 'pcs') || 'pcs';
+  const reorder = Number(prompt('Reorder alert level:', '5') || 5);
+  const cost = Number(prompt('Cost per unit (₹):', '0') || 0);
+
+  try {
+    await api('POST', `/api/restaurants/${RESTAURANT.id}/inventory`, {
+      name: name.trim(),
+      quantity: qty,
+      unit,
+      reorder_level: reorder,
+      cost_per_unit: cost
+    });
+    toast('Stock item added', 'ok');
+    loadInventory();
+  } catch (err) {
+    toast(err.message || 'Failed to add stock item', 'err');
+  }
+}
+
+async function adjustInventoryStock(itemId, delta) {
+  const it = INVENTORY_ITEMS.find(i => i.id === itemId);
+  if (!it || !RESTAURANT) return;
+  const nextQty = Math.max(0, Number(it.quantity || 0) + delta);
+  try {
+    await api('PUT', `/api/restaurants/${RESTAURANT.id}/inventory/${itemId}`, { quantity: nextQty });
+    it.quantity = nextQty;
+    renderInventory();
+  } catch (err) {
+    toast(err.message || 'Failed to update stock', 'err');
+  }
+}
+
+async function deleteInventoryItem(itemId) {
+  if (!RESTAURANT || !confirm('Delete this stock item?')) return;
+  try {
+    await api('DELETE', `/api/restaurants/${RESTAURANT.id}/inventory/${itemId}`);
+    toast('Stock item deleted', 'ok');
+    loadInventory();
+  } catch (err) {
+    toast(err.message || 'Failed to delete stock item', 'err');
+  }
 }

@@ -332,6 +332,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/cron', cronRoutes);
 app.use('/api/sample-previews', samplePreviewRoutes);
+app.use('/api/integrations', require('./routes/integrations'));
 app.post('/api/menu-links/validate', async (req, res) => {
   try {
     const { url } = req.body || {};

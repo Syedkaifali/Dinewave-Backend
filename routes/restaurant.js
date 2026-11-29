@@ -212,7 +212,7 @@ const multipartParser = (req, res, next) => {
 const THEMES = new Set([
   'classic', 'dark', 'minimal', 'rustic', 'advanced', 'modern-dark',
   'vintage-sage', 'premium-card', 'luxury-cream', 'white-glass', 'sunset-blush',
-  'imperial-onyx', 'arabian-nights', 'cafe-bistro', 'coastal-resort', 'grand-hotel',
+  'imperial-onyx', 'arabian-nights', 'cafe-bistro', 'coastal-resort', 'grand-hotel', 'ember-crust',
   'tokyo-izakaya', 'french-patisserie', 'aurora-glass', 'gallery-grid', 'bento-mosaic',
   'magazine-spread', 'bistro-bookfold', 'elegant-noir-bookfold', 'warm-cream-bookfold', 'street-food-pop', 'classic-arched'
 ]);
@@ -780,17 +780,8 @@ router.get('/:id/customers', restaurantAccess, async (req, res) => {
   try {
     const { id } = req.params;
     
-    // Check Pro plan
     const restDoc = await db.collection('restaurants').doc(id).get();
     if (!restDoc.exists) return res.status(404).json({ error: 'Not found' });
-    
-    const ownerId = restDoc.data().owner_id;
-    const ownerDoc = await db.collection('users').doc(ownerId).get();
-    const ownerPlan = ownerDoc.exists ? (ownerDoc.data().plan || 'standard') : 'standard';
-    
-    if (ownerPlan !== 'pro' && ownerPlan !== 'premium') {
-      return res.status(403).json({ error: 'Pro plan required for CRM feature' });
-    }
 
     // Fetch all orders for this restaurant (in a real production app with millions of orders, 
     // we would use a dedicated customers collection that is updated on each order via Cloud Functions)
@@ -1030,6 +1021,111 @@ router.post('/:id/import-menu-link/apply', restaurantAccess, async (req, res) =>
   } catch (err) {
     console.error('[Menu Link Import Apply Error]:', err);
     res.status(500).json({ error: err.message });
+  }
+});
+
+// ── INVENTORY & STOCK ──────────────────────────────────────────
+router.get('/:id/inventory', restaurantAccess, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const snap = await db.collection('inventory').where('restaurant_id', '==', id).get();
+    const items = [];
+    snap.forEach(doc => items.push({ id: doc.id, ...doc.data() }));
+    items.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    res.json({ items });
+  } catch (err) {
+    console.error('Error fetching inventory:', err);
+    res.status(500).json({ error: 'Failed to load inventory' });
+  }
+});
+
+router.post('/:id/inventory', restaurantAccess, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name, quantity, unit, reorder_level, cost_per_unit } = req.body || {};
+    if (!name || !String(name).trim()) {
+      return res.status(400).json({ error: 'Item name is required' });
+    }
+    const item = {
+      restaurant_id: id,
+      name: String(name).trim(),
+      quantity: Number(quantity) || 0,
+      unit: String(unit || 'pcs').trim(),
+      reorder_level: Number(reorder_level) ?? 5,
+      cost_per_unit: Number(cost_per_unit) || 0,
+      updated_at: new Date().toISOString()
+    };
+    const ref = await db.collection('inventory').add(item);
+    res.status(201).json({ id: ref.id, ...item });
+  } catch (err) {
+    console.error('Error adding inventory item:', err);
+    res.status(500).json({ error: 'Failed to add inventory item' });
+  }
+});
+
+router.put('/:id/inventory/:itemId', restaurantAccess, async (req, res) => {
+  try {
+    const { itemId } = req.params;
+    const { name, quantity, unit, reorder_level, cost_per_unit } = req.body || {};
+    const updates = { updated_at: new Date().toISOString() };
+    if (name !== undefined) updates.name = String(name).trim();
+    if (quantity !== undefined) updates.quantity = Number(quantity);
+    if (unit !== undefined) updates.unit = String(unit).trim();
+    if (reorder_level !== undefined) updates.reorder_level = Number(reorder_level);
+    if (cost_per_unit !== undefined) updates.cost_per_unit = Number(cost_per_unit);
+
+    await db.collection('inventory').doc(itemId).update(updates);
+    res.json({ success: true, id: itemId, ...updates });
+  } catch (err) {
+    console.error('Error updating inventory item:', err);
+    res.status(500).json({ error: 'Failed to update inventory item' });
+  }
+});
+
+router.delete('/:id/inventory/:itemId', restaurantAccess, async (req, res) => {
+  try {
+    await db.collection('inventory').doc(req.params.itemId).delete();
+    res.json({ success: true });
+  } catch (err) {
+    console.error('Error deleting inventory item:', err);
+    res.status(500).json({ error: 'Failed to delete inventory item' });
+  }
+});
+
+// ── COUNTER POS ORDER ──────────────────────────────────────────
+router.post('/:id/pos-order', restaurantAccess, async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { order_type, table_number, customer_name, items, total_amount, payment_method, paid } = req.body || {};
+    if (!Array.isArray(items) || items.length === 0) {
+      return res.status(400).json({ error: 'Order must contain at least one item' });
+    }
+    const type = String(order_type || 'dine_in').toLowerCase();
+    const channel = type === 'delivery' ? 'delivery' : (type === 'takeaway' ? 'takeaway' : 'dine_in');
+    const orderNum = String(Math.floor(100 + Math.random() * 900));
+    const orderDoc = {
+      restaurant_id: id,
+      order_number: orderNum,
+      channel,
+      order_type: type,
+      table_number: table_number ? String(table_number) : null,
+      customer_name: customer_name ? String(customer_name).trim() : 'Walk-in Guest',
+      items: items.map(it => ({
+        name: String(it.name || 'Item'),
+        qty: Number(it.qty || 1),
+        price: Number(it.price || 0)
+      })),
+      total_amount: Number(total_amount) || items.reduce((s, it) => s + (Number(it.price || 0) * Number(it.qty || 1)), 0),
+      payment_method: payment_method || 'cash',
+      paid: paid !== false,
+      status: 'pending',
+      created_at: new Date().toISOString()
+    };
+    const ref = await db.collection('orders').add(orderDoc);
+    res.status(201).json({ success: true, id: ref.id, order: { id: ref.id, ...orderDoc } });
+  } catch (err) {
+    console.error('Counter POS order error:', err);
+    res.status(500).json({ error: 'Failed to place POS order' });
   }
 });
 

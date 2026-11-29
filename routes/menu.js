@@ -7,7 +7,7 @@ const router = express.Router();
 const THEMES = new Set([
   'classic', 'dark', 'minimal', 'rustic', 'advanced', 'modern-dark',
   'vintage-sage', 'premium-card', 'luxury-cream', 'white-glass', 'sunset-blush',
-  'imperial-onyx', 'arabian-nights', 'cafe-bistro', 'coastal-resort', 'grand-hotel',
+  'imperial-onyx', 'arabian-nights', 'cafe-bistro', 'coastal-resort', 'grand-hotel', 'ember-crust',
   'tokyo-izakaya', 'french-patisserie', 'aurora-glass', 'gallery-grid', 'bento-mosaic',
   'magazine-spread', 'bistro-bookfold', 'elegant-noir-bookfold', 'warm-cream-bookfold', 'street-food-pop', 'classic-arched'
 ]);
@@ -4944,6 +4944,35 @@ router.get('/:slug', async (req, res) => {
     body.theme-cafe-bistro .footer { background: #111a15; }
     body.theme-cafe-bistro .add-to-cart-btn { background: #f5b041; color: #111a15; border: 1px solid #f5b041; font-weight: 700; border-radius: 8px; }
 
+    /* Ember Crust — Warm Ivory & Deep Burgundy Editorial Theme (Distinct Layout) */
+    body.theme-ember-crust { background: #faf6f1; color: #1f1416; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body.theme-ember-crust .menu-container,
+    body.theme-ember-crust main { max-width: 840px; margin: 0 auto; padding: 0 20px; }
+    body.theme-ember-crust .header { background: radial-gradient(80% 70% at 50% -10%, rgba(142, 27, 42, 0.20), transparent 70%), #faf6f1; border-bottom: none; padding: 52px 20px 28px; text-align: left; max-width: 840px; margin: 0 auto; }
+    body.theme-ember-crust .header h1 { font-family: 'Cormorant Garamond', Georgia, serif; color: #1f1416; font-size: clamp(2.6rem, 7vw, 4.2rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.02em; margin: 0; }
+    body.theme-ember-crust .header .tagline { color: #7a6a6c; font-style: italic; font-size: 1.05rem; margin-top: 10px; }
+    body.theme-ember-crust .search-bar-wrap,
+    body.theme-ember-crust .menu-search-wrap { max-width: 840px; margin: 0 auto 16px; padding: 0 20px; }
+    body.theme-ember-crust .search-bar-wrap input,
+    body.theme-ember-crust .menu-search-wrap input { background: rgba(255,255,255,0.85); border: 1px solid rgba(80, 20, 30, 0.14); border-radius: 999px; color: #1f1416; }
+    body.theme-ember-crust .section { background: transparent; border: none; box-shadow: none; margin-bottom: 42px; padding: 0; }
+    body.theme-ember-crust .section-title { color: #1f1416; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; font-weight: 600; border-bottom: 1px solid rgba(80, 20, 30, 0.12); padding-bottom: 10px; margin-bottom: 20px; }
+    body.theme-ember-crust .section-items { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 640px) {
+      body.theme-ember-crust .section-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    }
+    body.theme-ember-crust .menu-item { background: #ffffff; border: 1px solid rgba(80, 20, 30, 0.12); border-radius: 24px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 20px rgba(31, 20, 22, 0.04); transition: transform 0.25s ease, box-shadow 0.25s ease; margin: 0; }
+    body.theme-ember-crust .menu-item:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -24px rgba(142, 27, 42, 0.32); }
+    body.theme-ember-crust .item-image,
+    body.theme-ember-crust .menu-item img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; margin-bottom: 14px; }
+    body.theme-ember-crust .item-name { color: #1f1416; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 1.4rem; line-height: 1.1; }
+    body.theme-ember-crust .item-desc { color: #7a6a6c; font-size: 0.9rem; line-height: 1.55; margin-top: 6px; }
+    body.theme-ember-crust .item-price { background: linear-gradient(135deg, #c2303f, #ea580c); color: #ffffff; font-size: 0.9rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: none; font-variant-numeric: tabular-nums; display: inline-block; }
+    body.theme-ember-crust .item-price .currency { color: #ffffff; }
+    body.theme-ember-crust .item-badge { background: #8e1b2a; color: #ffffff; font-weight: 600; border-radius: 999px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+    body.theme-ember-crust .footer { background: #faf6f1; color: #7a6a6c; border-top: 1px solid rgba(80, 20, 30, 0.12); max-width: 840px; margin: 0 auto; }
+    body.theme-ember-crust .add-to-cart-btn { background: linear-gradient(135deg, #c2303f, #ea580c); color: #ffffff; border: none; font-weight: 600; border-radius: 999px; padding: 9px 18px; }
+
     /* Coastal Resort */
     body.theme-coastal-resort { background: #f4fbfb; color: #0b313d; font-family: 'Karla', sans-serif; }
     body.theme-coastal-resort .header { background: #3fa1a6; color: #fff; border-bottom: 4px solid #f3704b; text-align: center; padding: 50px 20px; }
@@ -5028,6 +5057,10 @@ router.get('/:slug', async (req, res) => {
     body.theme-cafe-bistro .category-chip.active, body.theme-cafe-bistro .category-chip:hover { background: #f5b041; color: #111a15; border-color: #f5b041; }
     body.theme-cafe-bistro .category-chip span { color: #f5b041; opacity: 0.8; }
     body.theme-cafe-bistro .category-chip.active span, body.theme-cafe-bistro .category-chip:hover span { color: #111a15; opacity: 1; }
+    body.theme-ember-crust .menu-nav-wrap { background: rgba(250, 246, 241, 0.85); backdrop-filter: blur(16px); border-top: 1px solid rgba(80, 20, 30, 0.12); border-bottom: 1px solid rgba(80, 20, 30, 0.12); }
+    body.theme-ember-crust .category-chip { background: transparent; color: #7a6a6c; border: none; border-bottom: 2px solid transparent; border-radius: 0; font-weight: 500; padding: 10px 14px; }
+    body.theme-ember-crust .category-chip.active, body.theme-ember-crust .category-chip:hover { background: transparent; color: #1f1416; border-bottom: 2px solid #8e1b2a; }
+    body.theme-ember-crust .category-chip span { color: #8e1b2a; opacity: 0.8; }
 
     body.theme-coastal-resort .menu-nav-wrap { background: rgba(244,251,251,0.95); border-bottom: 2px solid #3fa1a6; }
     body.theme-coastal-resort .category-chip { background: #ffffff; color: #0b313d; border: 1px solid #e0f2f3; }
