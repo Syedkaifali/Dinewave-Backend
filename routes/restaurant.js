@@ -6,7 +6,7 @@ const busboy = require('busboy');
 const path = require('path');
 const { db, logActivity } = require('../db');
 const { requireAuth, requireRestaurantAccess } = require('../middleware/auth');
-const { TEMPLATES } = require('../templates');
+const { TEMPLATES } = require('../utils/templates');
 const https = require('https');
 const http = require('http');
 

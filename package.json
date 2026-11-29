@@ -10,7 +10,7 @@
     "css:build": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o public/css/tailwind.min.css --minify",
     "css:watch": "tailwindcss -c tailwind.config.js -i tailwind.input.css -o public/css/tailwind.min.css --watch",
     "sales-kit": "node scripts/generate-sales-kit.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/unit_menu_importer.test.js test/unit_auth_menu_import.test.js test/e2e_menu_importer.test.js"
   },
   "keywords": [],
   "author": "",
