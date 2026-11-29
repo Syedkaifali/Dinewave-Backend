@@ -32,3 +32,6 @@ drafts/
 # Stale secret backups
 serviceAccountKey-old.json
 *serviceAccountKey*old*.json
+
+*.zip
+updates code/
